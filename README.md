@@ -83,3 +83,5 @@ npm run build
 CROK is released under the [MIT License](LICENSE). Copyright (c) 2026 Passive Aggressive Solutions LLC.
 
 Commercial migration and integration services are available for businesses adopting CROK.
+
+Built by Passive Aggressive Solutions LLC — also behind the engineering workplace comic [PhDoug](https://phdoug.com).
