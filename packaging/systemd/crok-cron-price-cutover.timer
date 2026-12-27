@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK scheduled job price-cutover (daily price cutover)
+
+[Timer]
+OnCalendar=*-*-* 04:05:00 UTC
+Persistent=true
+Unit=crok-cron@price-cutover.service
+
+[Install]
+WantedBy=timers.target

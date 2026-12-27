@@ -1,0 +1,37 @@
+[Unit]
+Description=CROK background jobs (mail and deferred AI)
+After=network-online.target postgresql.service crok.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=crok
+Group=crok
+WorkingDirectory=/opt/crok/app
+EnvironmentFile=-/etc/crok/crok.env
+EnvironmentFile=-/etc/crok/env.d/*.env
+Environment=NODE_ENV=production
+ExecStart=/opt/crok/bin/crok-node --experimental-strip-types --no-warnings /opt/crok/app/scripts/crok-worker.mjs
+Restart=on-failure
+RestartSec=30
+# The process handles SIGTERM and exits within about 10s. This is the backstop.
+TimeoutStopSec=60
+KillSignal=SIGTERM
+KillMode=control-group
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0027
+ReadWritePaths=/var/lib/crok /var/log/crok
+StateDirectory=crok
+LogsDirectory=crok
+
+[Install]
+WantedBy=multi-user.target

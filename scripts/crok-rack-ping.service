@@ -1,0 +1,11 @@
+[Unit]
+Description=CROK rack ping sweep
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/crok-rack-ping.sh --loop
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

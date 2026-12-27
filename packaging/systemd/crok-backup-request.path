@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for a CROK backup request
+
+[Path]
+PathExistsGlob=/var/lib/crok/backup-requests/*.request
+Unit=crok-backup-request.service
+
+[Install]
+WantedBy=multi-user.target

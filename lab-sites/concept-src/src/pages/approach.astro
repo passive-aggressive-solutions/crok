@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+---
+<Base title="Our approach">
+  <PageHero eyebrow="Approach" title="Engineering you can audit, maintain and own." lede="Security-first, open where it counts, and no subscription traps. The way the division works is as important as what it builds." img="network" />
+  <section>
+    <div class="wrap grid g3 principles">
+      <div class="principle"><h3>Ownership</h3><p>You receive commented source, as-built drawings, network documents and every credential at closeout. No locked code, no license held hostage.</p></div>
+      <div class="principle"><h3>Open standards</h3><p>OPC UA, MQTT, EtherNet/IP and well-documented data models, so the next system can talk to this one without a gateway fee.</p></div>
+      <div class="principle"><h3>Open-source friendly</h3><p>Where a mature open-source tool is the best fit, for historians, dashboards, vision or version control, we use it and self-host it.</p></div>
+      <div class="principle"><h3>Security by design</h3><p>Zones and conduits, least-privilege accounts, phishing-resistant sign-in for remote access and tested backups, guided by ISA/IEC 62443 practice.</p></div>
+      <div class="principle"><h3>Stability first</h3><p>Change control, staged rollouts and a rollback for every cutover. Nothing goes live without a way back.</p></div>
+      <div class="principle"><h3>Teach, then leave</h3><p>Standards, training and documentation that make your own team stronger. Success is a plant that calls us for new work, not for the same fault.</p></div>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap split" style="align-items:start">
+      <div><p class="eyebrow">How a project runs</p><h2>Plain steps, visible to you.</h2><p class="muted">Every step has an owner, a document and a sign-off, and you can see all of it.</p></div>
+      <ol class="ticks" style="list-style:none">
+        <li><b>Assess:</b> walk the line, read the code, list the risks.</li>
+        <li><b>Design:</b> I/O, safety, network and HMI standards reviewed with your engineers.</li>
+        <li><b>Build:</b> panels and code under version control, tested against a simulation.</li>
+        <li><b>Prove:</b> factory and site acceptance tests with written results.</li>
+        <li><b>Launch:</b> start-up crews on every shift until production is stable.</li>
+        <li><b>Hand over:</b> source, drawings, credentials and training.</li>
+      </ol>
+    </div>
+  </section>
+  <Cta />
+</Base>

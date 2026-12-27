@@ -1,0 +1,23 @@
+[Unit]
+Description=CROK demo (Node server, local Postgres)
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=crok
+Group=crok
+WorkingDirectory=/opt/crok-demo
+EnvironmentFile=/etc/crok-demo/crok-demo.env
+ExecStart=/usr/bin/node --experimental-strip-types --no-warnings scripts/demo/start.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/crok-demo
+
+[Install]
+WantedBy=multi-user.target

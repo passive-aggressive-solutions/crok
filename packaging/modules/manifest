@@ -1,0 +1,10 @@
+# CROK module services (installer phase 5). One module per line, fields split by "|":
+#   id | default status | apt packages | systemd units | crok timers | env keys | notes
+# id and default status match MODULE_REGISTRY in src/lib/modules.ts (Company Modules overrides win).
+# "manual" in the apt field means the stack is not apt-installable yet: crok module enable only
+# points at the runbook. Disabling a module stops and disables its units; packages and data stay.
+recruit|beta|clamav-daemon clamav-freshclam|clamav-daemon clamav-freshclam|crok-cron-recruit-scan.timer crok-cron-seeker-sweep.timer crok-cron-job-feed.timer|CLAMD_SOCKET|Resume virus scan on local clamd + hourly scan sweep (staff + careers resume bank) + nightly public job feed
+chat|live|coturn|coturn||TURN_SECRET TURN_URLS|TURN relay for calls (UDP/TCP 3478, TCP 5349, UDP 49160-49200 must reach this box)
+windows|beta|manual|||GUAC_URL GUAC_JSON_SECRET|Guacamole stack: see ops/guacamole/README.md
+local-ai|beta|manual|||LOCAL_AI_URL|AnythingLLM: runs on its own host, set its URL in Settings
+engineering|planned|libredwg-tools||||DWG preview runs dwg2dxf from libredwg-tools as a separate process. GPLv3. Not linked into CROK.

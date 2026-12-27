@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK scheduled job job-feed (nightly public job listings; Recruit module)
+
+[Timer]
+OnCalendar=*-*-* 08:15:00
+Persistent=true
+Unit=crok-cron@job-feed.service
+
+[Install]
+WantedBy=timers.target

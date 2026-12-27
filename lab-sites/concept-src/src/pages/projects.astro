@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pic from '../components/Pic.astro';
+import Cta from '../components/Cta.astro';
+import { projects } from '../data/site';
+---
+<Base title="Projects">
+  <PageHero eyebrow="Projects" title="Representative work." lede="Generalized project profiles showing the kind of work the division takes on. Client names and identifying details are withheld." img="scada" />
+  <section>
+    <div class="wrap grid g3">
+      {projects.map(p => (
+        <article class="card project"><Pic name={p.img} alt="" sizes="(max-width: 860px) 100vw, 33vw" />
+          <div class="card-b"><div class="meta"><span class="pill">{p.tag}</span><span class="pill">{p.place}</span></div><h3>{p.title}</h3>
+            <dl><dt>Challenge</dt><dd>{p.challenge}</dd><dt>Approach</dt><dd>{p.approach}</dd><dt>Outcome</dt><dd>{p.outcome}</dd></dl></div></article>
+      ))}
+    </div>
+    <div class="wrap"><p class="note" style="margin-top:2rem">Profiles are representative and generalized for this concept site. They are not client references.</p></div>
+  </section>
+  <Cta title="Have a project like one of these?" />
+</Base>

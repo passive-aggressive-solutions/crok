@@ -1,0 +1,16 @@
+---
+/**
+ * A placeholder a teammate fills later. data-slot is the id to search for; swap the whole element for the real asset.
+ * kind: what goes here. owner: who supplies it.
+ */
+const { id, kind, owner, ratio = '16 / 9', note = '' } = Astro.props;
+const isDash = id.startsWith('dash-');
+---
+<figure class={'slot ' + (isDash ? 'slot-dash' : 'slot-3d')} data-slot={id} data-slot-kind={kind} data-slot-owner={owner} style={`aspect-ratio:${ratio}`}>
+  {isDash ? (
+    <svg class="slot-art" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"><rect x="12" y="14" width="92" height="44" rx="4"/><rect x="114" y="14" width="92" height="44" rx="4"/><rect x="216" y="14" width="92" height="44" rx="4"/><rect x="12" y="70" width="194" height="96" rx="4"/><rect x="216" y="70" width="92" height="96" rx="4"/><path d="M22 150l26-30 22 12 30-40 26 18 30-28 40 20"/><path d="M228 150v-20M246 150v-44M264 150v-30M282 150v-58M300 150v-36" stroke-width="6" stroke-linecap="round"/></g></svg>
+  ) : (
+    <svg class="slot-art" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"><path d="M160 22l70 38v62l-70 38-70-38V60z"/><path d="M90 60l70 38 70-38M160 98v62"/><path d="M40 160h240M60 150l-20 10 20 10M260 150l20 10-20 10" stroke-dasharray="4 4"/></g></svg>
+  )}
+  <figcaption><span class="slot-tag">Slot · {id}</span><strong>{kind}</strong><span>Coming from: {owner}{note ? ' · ' + note : ''}</span></figcaption>
+</figure>

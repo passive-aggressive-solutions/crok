@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Render from '../../components/Render.astro';
+import Dash from '../../components/Dash.astro';
+import Cta from '../../components/Cta.astro';
+import { services } from '../../data/site';
+export function getStaticPaths() { return services.map(s => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const others = services.filter(o => o.slug !== s.slug);
+---
+<Base title={s.title} description={s.short}>
+  <PageHero eyebrow={s.code + ' · Service'} title={s.title} lede={s.lede} img={s.img} />
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div><h2>What we offer</h2><ul class="ticks">{s.offers.map(o => <li>{o}</li>)}</ul></div>
+      <div class="card"><div class="card-b"><p class="eyebrow eyebrow-dark">What you keep</p><ul class="ticks">{s.deliverables.map(d => <li>{d}</li>)}</ul><p class="note">Every project closes out with source, drawings, credentials and data handed to your team.</p></div></div>
+    </div>
+  </section>
+  {s.slot && <section class="alt"><div class="wrap"><Render id={s.slot.id} name="3d-panel" w={973} h={549} sizes="(max-width: 1240px) 100vw, 1200px" alt="3D render of an open control panel with a PLC, drives, terminal blocks, wire ducts and neatly routed wiring" /></div></section>}
+  {s.slug === 'plc-hmi-scada' && <section><div class="wrap"><div class="sec-head"><h2>Dashboards on your servers</h2><p>Line data collected over OPC UA and MQTT, stored on-prem, shown without per-seat fees.</p></div><Dash id="dash-line-oee" file="dash-line-oee.html" title="Demo dashboard: line OEE, downtime reasons and station status (sample data)" /></div></section>}
+  <section class="dark">
+    <div class="wrap"><div class="sec-head"><p class="eyebrow">Related services</p><h2>Works well with</h2></div>
+      <div class="grid g3">{others.slice(0, 3).map(o => <a class="card" href={`/services/${o.slug}/`} style="text-decoration:none;color:inherit"><div class="card-b"><span class="code">{o.code}</span><h3>{o.title}</h3><p>{o.short}</p><span class="more">Explore →</span></div></a>)}</div>
+    </div>
+  </section>
+  <Cta />
+</Base>

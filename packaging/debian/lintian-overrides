@@ -1,0 +1,13 @@
+# Upstream official Node.js binary, bundled as-is (checksum-verified) so installs never depend on distro node.
+crok: unstripped-binary-or-object [opt/crok/node/bin/node]
+crok: hardening-no-pie [opt/crok/node/bin/node]
+# Package is not built with debhelper; maintainer scripts guard systemctl with /run/systemd/system.
+crok: maintainer-script-calls-systemctl *
+# Bundled third-party code inside the Nitro server output.
+crok: embedded-javascript-library *
+# Self-contained app under /opt/crok by design (bundled runtime, single-tree upgrades and rollback).
+crok: dir-or-file-in-opt *
+# zlib is statically linked into the upstream Node.js binary.
+crok: embedded-library zlib [opt/crok/node/bin/node]
+# Scripts are always run through /opt/crok/bin/crok-node (the bundled node), never executed directly.
+crok: script-not-executable [opt/crok/app/scripts/*]

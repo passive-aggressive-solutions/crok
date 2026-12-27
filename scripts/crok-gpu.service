@@ -1,0 +1,12 @@
+[Unit]
+Description=CROK GPU heartbeat (node1 nvidia-smi -> crok.us.com/api/gpu)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# CROK_DESK_URL is not set here. The script defaults to https://crok.us.com.
+# /etc/crok-ingest.env can point the heartbeat at another desk.
+EnvironmentFile=-/etc/crok-ingest.env
+ExecStart=/usr/local/bin/crok-gpu-push.sh
+TimeoutStartSec=60

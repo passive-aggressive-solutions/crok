@@ -1,0 +1,19 @@
+# Seeding only (seed-verdaccio.sh, on a connected build host). Same as config.yaml plus
+# the npmjs uplink, bound to loopback. Never use this file on the closed network.
+storage: __STORAGE__
+auth:
+  htpasswd:
+    file: ./htpasswd
+    max_users: -1
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+    cache: true
+packages:
+  "@*/*":
+    access: $all
+    proxy: npmjs
+  "**":
+    access: $all
+    proxy: npmjs
+log: { type: stdout, format: pretty, level: warn }

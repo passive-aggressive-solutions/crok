@@ -1,0 +1,51 @@
+name: Security
+
+# Open-source scanners only. Not one of the seven merge checks in ci.yml.
+# Pull requests and pushes to main. Not the merge queue.
+# Semgrep is the Community Edition scan command: no account and no upload.
+# On a pull request Semgrep scans only the files the PR changed (the gate falls back
+# to the full scan when the scan itself changes). Pushes to main scan everything.
+# Docs: docs/ci-self-hosted-runner.md
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A new push cancels the older scan for that pull request or for main.
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Security scan
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, crok-ci]
+    timeout-minutes: 20
+    steps:
+      # The workspace is empty until checkout. Full history stays small and
+      # gives Gitleaks the pull-request base and the previous main tip.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          clean: true
+          persist-credentials: false
+          fetch-depth: 0
+
+      # Node runs the gate only. Dependencies are not installed.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Install scanners
+        run: bash scripts/security-tools.sh
+
+      - name: Scan
+        env:
+          SECURITY_EVENT: ${{ github.event_name }}
+          SECURITY_BASE: ${{ github.event.pull_request.base.sha }}
+          SECURITY_BEFORE: ${{ github.event.before }}
+        run: node scripts/security-gate.mjs

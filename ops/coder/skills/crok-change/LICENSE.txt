@@ -1,0 +1,7 @@
+CROK original skill.
+
+This file is original work in the CROK repository. It is not an upstream
+skill and it is not covered by the Apache License notices on the vendored
+skills beside it.
+
+You may use, copy, and modify it as part of CROK.

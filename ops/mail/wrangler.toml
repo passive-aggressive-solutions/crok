@@ -1,0 +1,10 @@
+# Email Worker for lab.crok.us.com inbound. Deploy: npx wrangler deploy (after the owner approves Email Routing).
+# Secrets: npx wrangler secret put CF_ACCESS_CLIENT_ID / CF_ACCESS_CLIENT_SECRET / INGEST_KEY
+name = "crok-mail-inbound"
+main = "email-worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+INGEST_URL = "https://mail-in-lab.crok.us.com/ingest"

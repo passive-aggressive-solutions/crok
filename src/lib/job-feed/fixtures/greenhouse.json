@@ -1,0 +1,34 @@
+{
+  "jobs": [
+    {
+      "id": 8172508,
+      "title": "Electrician",
+      "company_name": "Stripe",
+      "absolute_url": "https://boards.greenhouse.io/stripe/jobs/8172508",
+      "first_published": "2026-09-03T13:32:53-04:00",
+      "updated_at": "2026-10-22T09:16:15-04:00",
+      "location": { "name": "Austin, TX" },
+      "departments": [{ "id": 1, "name": "Field operations" }],
+      "metadata": [{ "name": "Salary", "value": "$42 - $55 per hour", "value_type": "text" }],
+      "content": "&lt;h2&gt;About the role&lt;/h2&gt;&lt;p&gt;Run conduit and pull wire in commercial buildings. &lt;script&gt;alert(1)&lt;/script&gt;This sentence is only a short summary fixture.&lt;/p&gt;"
+    },
+    {
+      "id": 1002,
+      "title": "Support specialist",
+      "company_name": "Stripe",
+      "absolute_url": "https://boards.greenhouse.io/stripe/jobs/1002",
+      "first_published": "2026-08-01T00:00:00Z",
+      "location": { "name": "Dublin" },
+      "content": "<p>Europe office.</p>"
+    },
+    {
+      "id": 1003,
+      "title": "Remote designer",
+      "absolute_url": "https://boards.greenhouse.io/stripe/jobs/1003",
+      "first_published": "2026-10-01T00:00:00Z",
+      "location": { "name": "Remote - United States" },
+      "departments": [{ "name": "Design" }],
+      "content": "<p>Design screens for the public site.</p>"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+#!/bin/sh
+# crok postinst: user, directories, /etc/crok/crok.env from the template, service enablement.
+set -e
+case "$1" in configure) ;; *) exit 0 ;; esac
+
+if ! getent group crok >/dev/null; then addgroup --system crok >/dev/null; fi
+# Create the home dir first so adduser doesn't warn that it can't be accessed.
+install -d -m 750 /var/lib/crok
+if ! getent passwd crok >/dev/null; then
+  adduser --system --ingroup crok --home /var/lib/crok --no-create-home --shell /usr/sbin/nologin --gecos "CROK" crok >/dev/null 2>&1
+fi
+
+install -d -m 750 -o crok -g crok /var/lib/crok /var/lib/crok/files /var/lib/crok/backups /var/lib/crok/backup-requests /var/log/crok
+# Deploy uploads land here. Root-owned until the deploy user is given the directory.
+install -d -m 700 /var/lib/crok/incoming
+install -d -m 750 -o root -g crok /etc/crok
+install -d -m 750 -o root -g crok /etc/crok/env.d
+# Trust anchor for later deploys. Copied once; upgrades do not replace it.
+if [ ! -e /etc/crok/crok-release.asc ] && [ -f /usr/share/crok/crok-release.asc ]; then
+  cp /usr/share/crok/crok-release.asc /etc/crok/crok-release.asc
+  chown root:root /etc/crok/crok-release.asc
+  chmod 644 /etc/crok/crok-release.asc
+fi
+
+# Settings: only created on first install, never overwritten on upgrade.
+# A secret already set in /etc/crok/env.d/*.env is not generated again.
+# The secret is written straight to the file; it is never printed.
+. /opt/crok/lib/env-secrets.sh
+if [ ! -e /etc/crok/crok.env ]; then
+  umask 027
+  if should_generate_secret BETTER_AUTH_SECRET /etc/crok/crok.env /etc/crok/env.d; then
+    secret=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
+  else
+    secret=CHANGE_ME
+  fi
+  sed "s#^BETTER_AUTH_SECRET=CHANGE_ME\$#BETTER_AUTH_SECRET=$secret#" /usr/share/crok/crok.env.template > /etc/crok/crok.env
+  unset secret
+  chown root:crok /etc/crok/crok.env
+  chmod 640 /etc/crok/crok.env
+fi
+
+ln -sfn /opt/crok/bin/crok /usr/bin/crok
+
+# Scheduler: loopback cron calls authenticate with CRON_SECRET. Never printed.
+# Skip when env.d or crok.env already has a real value. Do not append a second line.
+if should_generate_secret CRON_SECRET /etc/crok/crok.env /etc/crok/env.d; then
+  cron_secret=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
+  if grep -q '^CRON_SECRET=' /etc/crok/crok.env; then
+    sed -i "s#^CRON_SECRET=.*#CRON_SECRET=${cron_secret}#" /etc/crok/crok.env
+  else
+    printf '\n# Scheduled jobs (crok-cron-*.timer) call the app on 127.0.0.1 with this secret.\nCRON_SECRET=%s\n' "$cron_secret" >> /etc/crok/crok.env
+  fi
+  unset cron_secret
+fi
+
+if [ -d /run/systemd/system ]; then
+  systemctl daemon-reload >/dev/null || true
+  systemctl enable crok.service crok-worker.service >/dev/null 2>&1 || true
+  if [ -r /etc/crok/demo.conf ]; then
+    # Demo install (crok setup demo): no backups or real-service jobs; nightly reset instead.
+    systemctl enable crok-demo-reset.timer >/dev/null 2>&1 || true
+  else
+    systemctl enable --now crok-backup.timer crok-backup-request.path >/dev/null 2>&1 || true
+    # Core scheduled jobs. Module jobs (recruit-scan) are switched by crok module enable/disable.
+    systemctl enable --now crok-cron-price-cutover.timer crok-cron-pid-step.timer crok-cron-telemetry-prune.timer crok-cron-knox-sweep.timer crok-cron-demo-wipe.timer >/dev/null 2>&1 || true
+  fi
+fi
+
+# Upgrade with a configured database: back up, then migrate, before the new code starts.
+# Either step failing stops the upgrade with the reason and how to recover.
+# Production keeps DATABASE_URL in /etc/crok/env.d/database.env; a local install keeps it in crok.env.
+db_url_configured() {
+  grep -q '^DATABASE_URL=' /etc/crok/crok.env 2>/dev/null && return 0
+  for f in /etc/crok/env.d/*.env; do
+    [ -f "$f" ] || continue
+    grep -q '^DATABASE_URL=' "$f" && return 0
+  done
+  return 1
+}
+if [ -n "$2" ] && db_url_configured; then
+  if [ "${CROK_SKIP_UPGRADE_BACKUP:-0}" = 1 ]; then
+    echo "crok: CROK_SKIP_UPGRADE_BACKUP=1, no backup before migrating."
+  else
+    echo "crok: backing up the database before upgrading from $2 ..."
+    if ! /opt/crok/bin/crok backup --label "pre-upgrade-$(printf '%s' "$2" | tr -c 'A-Za-z0-9.\n' '_')"; then
+      echo "crok: UPGRADE STOPPED: the pre-upgrade backup failed, so no migrations ran." >&2
+      echo "crok: fix the cause (is PostgreSQL running? disk space?) and run: sudo dpkg --configure -a" >&2
+      echo "crok: (or set CROK_SKIP_UPGRADE_BACKUP=1 to upgrade without a backup)" >&2
+      exit 1
+    fi
+  fi
+  if [ -x /opt/crok/lib/setup-app-role.sh ]; then
+    /opt/crok/lib/setup-app-role.sh --ensure-role
+  fi
+  if ! /opt/crok/bin/crok migrate; then
+    echo "crok: UPGRADE STOPPED: a database migration failed (see the [migrate] lines above)." >&2
+    echo "crok: the running CROK process was left in place. The new version was not started." >&2
+    echo "crok: each migration runs in its own transaction, so the failed one left no changes." >&2
+    echo "crok: fix it and run: sudo crok migrate && sudo systemctl restart crok" >&2
+    echo "crok: or go back: sudo crok update rollback --yes" >&2
+    echo "crok: list backups with: sudo crok backup list" >&2
+    exit 1
+  fi
+  # The previous package's crok update does not know this table yet. Record the
+  # install here. A crok update that already opened a running row is left alone.
+  if [ -f /opt/crok/app/scripts/deploy-record.mjs ] && [ -r /opt/crok/build-info.json ]; then
+    # shellcheck disable=SC1091
+    . /opt/crok/lib/load-env.sh
+    crok_load_env || true
+    via=manual
+    actor=${SUDO_USER:-root}
+    if [ "$actor" = crokdeploy ]; then via=gate; fi
+    /opt/crok/bin/crok-node /opt/crok/app/scripts/deploy-record.mjs note \
+      --result ok --build-info /opt/crok/build-info.json --via "$via" \
+      --version "$(cat /opt/crok/VERSION 2>/dev/null || true)" --actor "$actor" \
+      --line "Recorded when the package was installed." || true
+  fi
+  # Local Postgres only. A remote database host creates the role itself.
+  # This writes the app URL and leaves the owner URL out of env.d.
+  if [ -x /opt/crok/lib/setup-app-role.sh ]; then
+    /opt/crok/lib/setup-app-role.sh --apply
+  fi
+fi
+
+if [ -d /run/systemd/system ]; then
+  if [ -n "$2" ]; then
+    # crok update installs the package and then restarts crok itself, and it
+    # checks that restart (a failed restart rolls the update back). If this
+    # script also restarted crok, every update would restart it twice: the new
+    # process would start and be stopped again about a tenth of a second later.
+    # crok update sets CROK_UPDATE_OWNS_RESTART=1 so this script leaves crok
+    # alone. A plain dpkg/apt install still restarts it here.
+    if [ "${CROK_UPDATE_OWNS_RESTART:-0}" = 1 ]; then
+      echo "crok: crok update will restart crok.service after the install; not restarting it here."
+    else
+      systemctl try-restart crok.service || true
+    fi
+    systemctl try-restart crok-worker.service || true
+  else
+    systemctl start crok.service || true
+    systemctl start crok-worker.service || true
+  fi
+fi
+
+# Refresh the caddy drop-in when a proxy is already configured. Restart caddy
+# only when that file changed, so a routine upgrade does not bounce it.
+if [ -f /etc/crok/proxy.conf ] && [ -x /opt/crok/lib/setup-proxy.sh ]; then
+  dropin_state=$(/opt/crok/lib/setup-proxy.sh --install-caddy-dropin || true)
+  if [ "$dropin_state" = updated ] && [ -d /run/systemd/system ]; then
+    systemctl try-restart caddy >/dev/null 2>&1 || true
+  fi
+fi
+
+cat <<'MSG'
+
+CROK is installed.
+  Settings: /etc/crok/crok.env
+  Database: sudo crok setup db      (bootstrap.sh does this for you)
+  HTTPS:    sudo crok setup proxy [--hostname NAME] [--tls internal|acme|file]
+            (Let's Encrypt: --tls acme --email you@example.com; BYO: --tls file --cert … --key …)
+  Tunnel:   sudo crok setup tunnel --token-file /path (optional Cloudflare Tunnel)
+  Data:     /var/lib/crok
+  Backups:  /var/lib/crok/backups (nightly; sudo crok backup / crok restore FILE --yes)
+  Deploy:   /var/lib/crok/incoming/crok.deb via /opt/crok/lib/deploy-gate.sh
+  Jobs:     crok-worker.service (mail and deferred AI; same env files as crok)
+  Status:   crok status
+  Modules:  crok module list   (optional services: sudo crok module enable recruit|chat)
+  Setup:    crok setup interview   (or: crok admin create-owner --email <email> --confirm <email>)
+MSG
+exit 0

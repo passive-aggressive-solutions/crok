@@ -1,0 +1,13 @@
+---
+import { company } from '../data/site';
+---
+<section class="trio" aria-labelledby="trio-h">
+  <div class="wrap">
+    <h2 id="trio-h" class="sr-only">Contact details</h2>
+    <div class="trio-grid">
+      <div class="trio-card"><h3>Send us an email</h3><p>Questions about a line, a quote or a service plan? Write to us.</p><p><a href={'mailto:'+company.email}>{company.email}</a></p></div>
+      <div class="trio-card"><h3>Give us a call</h3><p>Support line staffed around the clock (sample text).</p><p><a href={company.phoneHref}>{company.phone}</a></p></div>
+      <div class="trio-card"><h3>Visit our office</h3><p>Stop by for a plant-floor planning session.</p><p>{company.address}</p></div>
+    </div>
+  </div>
+</section>

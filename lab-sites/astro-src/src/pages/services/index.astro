@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import ContactTrio from '../../components/ContactTrio.astro';
+import Cta from '../../components/Cta.astro';
+const blocks = [
+  { slug:'control-engineering', title:'Control Engineering', tone:'b', intro:'Controls solutions that improve your operation through proven technology and careful implementation.', items:[['System Design & Integration','From concept to completion, control systems designed around your process.'],['Automation & Optimization','Raise efficiency and cut downtime with tuned, well-documented automation.'],['Installation & Commissioning','Careful startup so equipment moves smoothly into production.']] },
+  { slug:'control-engineering', title:'PLC and HMI', tone:'a', intro:'Programming for PLCs and operator screens, matched to how your people really work.', items:[['Custom Program Development','Structured, readable code built to your specification.'],['Troubleshooting & Support','Fast diagnosis and repair to keep lines running.'],['Interface Design & Integration','Clear operator screens that connect cleanly to the rest of the plant.']] },
+  { slug:'robotics', title:'Robotics', tone:'c', intro:'Robot cells delivered from layout to lifecycle support.', items:[['Wiring & Installation','Precise setup of robot systems and their safety circuits.'],['Custom Programming','Application software for your cycle, product and tooling.'],['Lifecycle Service Programs','Ongoing maintenance that extends equipment life.']] },
+];
+---
+<Base title="Services" description="Sample services overview: control engineering, PLC and HMI, robotics.">
+  <PageHero eyebrow="Services" title="Smarter manufacturing, less downtime" lede="System integration, PLC programming, HMI development, industrial networking, machine upgrades and process automation. (Sample copy.)" />
+  {blocks.map((b,i) => (
+    <section class={i % 2 === 0 ? '' : 'alt'}>
+      <div class={'wrap split' + (i % 2 ? ' rev' : '')}>
+        <div>
+          <h2>{b.title}</h2><p>{b.intro}</p>
+          <ul class="checks">{b.items.map(([t,d]) => <li><strong>{t}</strong>{d}</li>)}</ul>
+          <p style="margin-top:1.25rem"><a class="btn" href={'/services/'+b.slug+'/'}>Learn more</a></p>
+        </div>
+        <div class="img"><Placeholder w={800} h={600} label={b.title + ' image'} tone={b.tone} /></div>
+      </div>
+    </section>
+  ))}
+  <Cta />
+  <ContactTrio />
+</Base>

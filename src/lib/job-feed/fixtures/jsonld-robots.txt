@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /CSUSAKY/
+Disallow: /refreshFacet/
+Disallow: /secret

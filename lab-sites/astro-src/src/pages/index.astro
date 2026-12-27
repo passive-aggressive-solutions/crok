@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ContactTrio from '../components/ContactTrio.astro';
+import Cta from '../components/Cta.astro';
+import { company, services, challenges, faqs } from '../data/site';
+---
+<Base title="Industrial automation integrator">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Sample industrial automation</p>
+        <h1>Complex control systems, made simple to run</h1>
+        <p class="lede">We design, build and support the controls behind your production lines, so your team can focus on making product. (Sample copy.)</p>
+        <div class="actions"><a class="btn" href="/free-consultation/">Book a free call</a><a class="btn btn-ghost" href="/services/">Explore services</a></div>
+      </div>
+      <div class="hero-art"><Placeholder w={800} h={600} label="Hero image placeholder" tone="b" /></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head"><h2>Our services</h2><p>From first walk-through to long-term support, we deliver reliable systems that cut downtime and keep quality steady. (Sample copy.)</p></div>
+      <div class="cards">
+        {services.map(s => (
+          <article class="card">
+            <div class="img"><Placeholder w={640} h={400} label={s.title + ' image'} tone={s.tone} /></div>
+            <div class="body"><h3>{s.title}</h3><p>{s.blurb}</p><a class="more" href={'/services/'+s.slug+'/'}>Learn more<span class="sr-only"> about {s.title}</span> &rarr;</a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Key challenges facing industrial operations</h2><p>The problems we hear most often (sample list).</p></div>
+      <div class="challenges">
+        {challenges.map((c,i) => (<div class="chal"><div class="ico" aria-hidden="true">{i+1}</div><h3>{c.title}</h3><p>{c.text}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="img"><Placeholder w={800} h={600} label="Team on the plant floor" tone="a" /></div>
+      <div>
+        <h2>Why choose us</h2>
+        <p>{company.name} keeps automation straightforward and dependable. We handle installation, programming and setup so a system performs from day one. (Sample copy.)</p>
+        <ul class="checks"><li><strong>Fixed-phase quotes</strong>No open-ended hours.</li><li><strong>Clear drawings</strong>Documentation you can actually follow.</li><li><strong>Support after startup</strong>A named contact and written response targets.</li></ul>
+        <p style="margin-top:1.5rem"><a class="btn" href="/about/">About us</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Frequently asked questions</h2></div>
+      <div class="faq">{faqs.map(f => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}</div>
+    </div>
+  </section>
+
+  <Cta title="Ready to improve your operation?" text="Contact us today to schedule your free discovery call." />
+  <ContactTrio />
+</Base>

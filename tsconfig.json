@@ -1,0 +1,52 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    // `src/lib/db.ts` imports scripts/migration-plan.mjs; checkJs types the
+    // implementation itself instead of a hand-written declaration beside it.
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "types": [
+      "vite/client",
+      "node"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@crok/module-host": [
+        "./packages/module-host/src/index.ts"
+      ],
+      "@crok/globe": [
+        "./packages/globe/src/index.ts"
+      ],
+      "@crok/globe/react": [
+        "./packages/globe/src/react.ts"
+      ],
+      "@crok/globe/element": [
+        "./packages/globe/src/element.ts"
+      ],
+      "@crok/globe/landmarks": [
+        "./packages/globe/src/landmarks.ts"
+      ]
+    },
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "src",
+    "server",
+    "packages"
+  ]
+}

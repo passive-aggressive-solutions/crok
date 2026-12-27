@@ -1,0 +1,9 @@
+---
+const { title = 'Have a line, a launch or a problem that will not stay fixed?', text = 'Tell us what you are working on. An engineer, not a sales script, will call you back.' } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta-in">
+    <div><h2>{title}</h2><p>{text}</p></div>
+    <div class="cta-actions"><a class="btn" href="/contact/">Start a conversation</a><a class="btn btn-line" href="/projects/">See the work</a></div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+# /etc/nftables.d/crok-lockdown.nft on the GPU container (loaded by crok-lockdown.service).
+# GPU gateway TLS (11443) is reachable from the shop LAN.
+# Image gateway TLS (11445) is only the CROK app hosts: prod the app container and staging the staging container.
+# Image plain HTTP (11444) is loopback only, and dropped here if it is ever published.
+table inet crok_lockdown
+delete table inet crok_lockdown
+table inet crok_lockdown {
+  chain input {
+    type filter hook input priority filter; policy accept;
+    iif "lo" accept
+    ct state established,related accept
+    tcp dport 11443 ip saddr 192.0.2.0/24 accept
+    tcp dport 11445 ip saddr { 192.0.2.32, 192.0.2.34 } accept
+    tcp dport { 80, 2019, 3001, 5555, 6333, 6334, 8888, 11434, 11435, 11443, 11444, 11445 } counter drop
+  }
+}

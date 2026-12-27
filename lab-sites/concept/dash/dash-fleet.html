@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Fleet · Autonomous Mower Telemetry (Sample data)</title>
+<style>
+:root{
+  --bg:#0a1628; --panel:#0e1d34; --panel2:#12243f; --line:#1d3354; --line2:#27436b;
+  --amber:#ffb000; --amber-dim:rgba(255,176,0,.14);
+  --text:#e6edf7; --muted:#8aa0bd; --dim:#5d7394;
+  --ok:#35d07f; --warn:#ffb000; --bad:#ff5a5f; --info:#4fb3ff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans)}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 600px at 80% -10%,#12284a 0%,var(--bg) 60%);}
+.frame{width:100%;aspect-ratio:21/9;max-height:100vh;max-width:calc(100vh*21/9);
+  display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:14px 18px;position:relative;overflow:hidden}
+.frame::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:36px 36px}
+.frame>*{position:relative}
+
+header{display:flex;align-items:center;gap:22px;padding:6px 4px 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border:2px solid var(--amber);border-radius:6px;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;color:var(--amber);font-size:14px;letter-spacing:.05em;background:var(--amber-dim)}
+.brand h1{margin:0;font-size:19px;font-weight:650}
+.brand .sub{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.meta{display:flex;gap:26px;margin-left:auto;align-items:center}
+.meta .kv{display:flex;flex-direction:column;gap:2px}
+.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta .kv b{font-family:var(--mono);font-size:15px;font-weight:600}
+.live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ok);
+  border:1px solid rgba(53,208,127,.4);padding:5px 10px;border-radius:999px;background:rgba(53,208,127,.08)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,208,127,.55)}70%{box-shadow:0 0 0 8px rgba(53,208,127,0)}100%{box-shadow:0 0 0 0 rgba(53,208,127,0)}}
+
+main{display:grid;grid-template-columns:.95fr 1.35fr 1.15fr;grid-template-rows:auto 1fr 1fr;gap:12px;min-height:0}
+.kpis{grid-column:1 / span 3;grid-row:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;display:flex;flex-direction:column;min-height:0;min-width:0;position:relative}
+.panel::after{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;background:linear-gradient(90deg,var(--amber),transparent 60%);opacity:.7;border-radius:2px}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ph h2{margin:0;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#c6d4e8}
+.ph .note{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+
+.kpi{flex-direction:row;align-items:center;gap:16px;padding:12px 16px}
+.kpi .k-main{flex:1;min-width:0}
+.kpi .val{font-family:var(--mono);font-weight:700;font-size:clamp(26px,2.3vw,44px);line-height:1.05;letter-spacing:-.02em}
+.kpi .val small{font-size:.45em;color:var(--muted);font-weight:500;margin-left:3px}
+.kpi .sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.03em}
+.kpi .sub .up{color:var(--ok)} .kpi .sub .dn{color:var(--bad)}
+.kpi .spark{width:38%;height:58px;flex:none}
+.kpi .spark svg{width:100%;height:100%;display:block}
+.dots{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.dots i{width:14px;height:8px;border-radius:2px;background:var(--ok);display:inline-block}
+.dots i.off{background:#2a3f60} .dots i.chg{background:var(--info)} .dots i.stp{background:var(--bad)}
+.ringmini{width:74px;height:74px;flex:none;position:relative}
+.ringmini svg{width:100%;height:100%}
+.ringmini b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px}
+
+.map{grid-column:1;grid-row:2 / span 2}
+.events{grid-column:3;grid-row:2 / span 2}
+.chart{flex:1;min-height:0;width:100%}
+.chart svg{width:100%;height:100%;display:block}
+svg text{font-family:var(--mono)}
+.legend{display:flex;gap:12px;font-family:var(--mono);font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.units{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;justify-content:space-between}
+.u{display:grid;grid-template-columns:52px 64px 1fr 58px 54px;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;
+  padding:4px 8px;border:1px solid transparent;border-radius:6px;background:rgba(0,0,0,.14)}
+.u.hd{background:none;color:var(--dim);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding-bottom:0}
+.u .id{font-weight:700;letter-spacing:.04em}
+.u .stt{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.u .stt.ok{color:var(--ok)} .u .stt.chg{color:var(--info)} .u .stt.stp{color:var(--bad)} .u .stt.off{color:var(--muted)}
+.cam{display:flex;gap:4px}
+.cam i{flex:1;height:9px;border-radius:2px;background:var(--ok);max-width:22px}
+.cam i.deg{background:var(--amber)} .cam i.flt{background:var(--bad)} .cam i.na{background:#2a3f60}
+.u .camtxt{font-size:11px;color:var(--muted);text-align:right}
+.bat{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.bat .bar{width:46px;height:12px;border:1px solid var(--line2);border-radius:3px;padding:1.5px;position:relative}
+.bat .bar::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:var(--line2)}
+.bat .bar i{display:block;height:100%;border-radius:1px;background:var(--ok)}
+.bat .pct{width:36px;text-align:right;font-size:11.5px}
+
+.causes{flex:1;min-height:0;display:flex;flex-direction:column}
+.causes svg{width:100%;flex:1;min-height:0;display:block}
+.ev{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow:hidden}
+.e{display:grid;grid-template-columns:58px 52px 1fr auto;gap:10px;align-items:center;padding:5px 9px;border-left:3px solid var(--bad);
+  background:rgba(0,0,0,.16);border-radius:0 6px 6px 0;font-size:12.5px}
+.e.warn{border-left-color:var(--amber)} .e.info{border-left-color:var(--info)}
+.e .tm{font-family:var(--mono);color:var(--muted);font-size:11.5px}
+.e .un{font-family:var(--mono);font-weight:700}
+.e .rs{color:#d5dfec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e .du{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.evsum{display:flex;gap:8px;margin-top:8px}
+.evsum div{flex:1;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:rgba(0,0,0,.14)}
+.evsum b{display:block;font-family:var(--mono);font-size:17px;margin-top:2px}
+
+footer{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--dim);
+  letter-spacing:.08em;padding:2px 4px 0;border-top:1px solid var(--line)}
+footer .sample{color:var(--muted);border:1px dashed var(--line2);padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.16em}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+
+@media (max-width:1500px){
+  body{align-items:flex-start}
+  .frame{aspect-ratio:auto;max-height:none;max-width:none;overflow:visible}
+  main{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .kpis{grid-column:1 / span 2}
+  .map{grid-column:auto;grid-row:auto;min-height:420px}
+  .events{grid-column:auto;grid-row:auto}
+  .causes svg{min-height:150px;flex:none}
+  .chart{min-height:240px}
+}
+@media (max-width:900px){
+  .frame{padding:10px}
+  header{flex-wrap:wrap;gap:12px}
+  .meta{margin-left:0;flex-wrap:wrap;gap:14px;width:100%}
+  main{grid-template-columns:1fr}
+  .kpis{grid-column:auto;grid-template-columns:repeat(2,1fr)}
+  footer{flex-direction:column;gap:6px;align-items:flex-start}
+}
+@media (max-width:520px){
+  .kpis{grid-template-columns:1fr}
+  .u{grid-template-columns:48px 58px 1fr 50px;gap:6px;padding:4px 6px}
+  .u .camtxt{display:none}
+  .map{min-height:300px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <h1>Autonomous Mower · Test Fleet Telemetry</h1>
+        <div class="sub">Northline Integration · Controls Division · Test Site B</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="kv"><span class="lbl">Site</span><b>Test Site B · 3 fields</b></div>
+      <div class="kv"><span class="lbl">Firmware</span><b>v2.4.1-rc3</b></div>
+      <div class="kv"><span class="lbl">Weather</span><b>Dry · 71°F</b></div>
+      <div class="kv"><span class="lbl">Clock</span><b id="clock">--:--:--</b></div>
+      <div class="live"><i></i>LIVE</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpis">
+      <section class="panel kpi">
+        <div class="k-main">
+          <div class="lbl">Units Online</div>
+          <div class="val"><span id="kOnline">10</span><small>/ 12</small></div>
+          <div class="dots" id="dots"></div>
+          <div class="sub">8 mowing · 1 charging · 1 safety stop · 2 offline</div>
+        </div>
+        <div class="ringmini"><svg id="onlineRing" viewBox="0 0 80 80"></svg><b id="onlinePct">83%</b></div>
+      </section>
+      <section class="panel kpi">
+        <div class="k-main">
+          <div class="lbl">Acres Covered · Today</div>
+          <div class="val"><span id="kAcres">38.6</span><small>ac</small></div>
+          <div class="sub"><span class="up">▲ 6.2%</span> vs yesterday · plan 52.0 ac</div>
+        </div>
+        <div class="spark"><svg id="sparkAcres" viewBox="0 0 200 70" preserveAspectRatio="none"></svg></div>
+      </section>
+      <section class="panel kpi">
+        <div class="k-main">
+          <div class="lbl">Safety Stops · Today</div>
+          <div class="val" style="color:var(--amber)"><span id="kStops">7</span></div>
+          <div class="sub">0.18 per acre · <span class="up">▼ 3</span> vs yesterday</div>
+        </div>
+        <div class="spark"><svg id="sparkStops" viewBox="0 0 200 70" preserveAspectRatio="none"></svg></div>
+      </section>
+      <section class="panel kpi">
+        <div class="k-main">
+          <div class="lbl">Camera Health · Fleet</div>
+          <div class="val"><span id="kCam">94</span><small>%</small></div>
+          <div class="sub">45 / 48 cameras nominal · 2 degraded · 1 fault</div>
+        </div>
+        <div class="ringmini"><svg id="camRing" viewBox="0 0 80 80"></svg><b>45/48</b></div>
+      </section>
+    </div>
+
+    <section class="panel map">
+      <div class="ph"><h2>Field Map · Live Positions</h2>
+        <div class="legend"><span><i style="background:var(--ok)"></i>Mowing</span><span><i style="background:var(--info)"></i>Charging</span>
+          <span><i style="background:var(--bad)"></i>Safety stop</span><span><i style="background:var(--dim)"></i>Offline</span></div></div>
+      <div class="chart"><svg id="fieldmap" viewBox="0 0 760 560" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2>Acres Covered · Last 14 Days</h2><span class="note">FLEET TOTAL PER DAY</span></div>
+      <div class="chart"><svg id="acresTrend" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2>Unit Health · Cameras &amp; Battery</h2><span class="note">4 CAMERAS PER UNIT</span></div>
+      <div class="units" id="units"></div>
+    </section>
+
+    <section class="panel events">
+      <div class="ph"><h2>Recent Safety Stops</h2><span class="note">LAST 24 H</span></div>
+      <div class="ev" id="events"></div>
+      <div class="causes"><div class="lbl" style="margin:12px 0 6px">Stops by Cause · Today</div><svg id="causes" viewBox="0 0 520 170" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="evsum">
+        <div><span class="lbl">Avg resume</span><b>41 s</b></div>
+        <div><span class="lbl">Auto-resumed</span><b>6 / 7</b></div>
+        <div><span class="lbl">Operator</span><b>1</b></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>NORTHLINE INTEGRATION · CONTROLS DIVISION · CONCEPT DASHBOARD</span>
+    <span class="sample">Sample data</span>
+    <span>TELEMETRY 1 Hz · SIMULATED</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+  function txt(p,a,s){var t=el("text",a,p);t.textContent=s;return t;}
+  var C={amber:"#ffb000",ok:"#35d07f",bad:"#ff5a5f",info:"#4fb3ff",grid:"#1d3354",muted:"#8aa0bd",dim:"#5d7394",text:"#e6edf7"};
+
+  /* ---------- sample fleet ---------- */
+  var units=[
+    {id:"M-01",st:"ok", cam:["ok","ok","ok","ok"],  bat:82, x:150,y:150, f:1},
+    {id:"M-02",st:"ok", cam:["ok","ok","ok","ok"],  bat:67, x:250,y:215, f:1},
+    {id:"M-03",st:"ok", cam:["ok","deg","ok","ok"], bat:54, x:185,y:300, f:1},
+    {id:"M-04",st:"ok", cam:["ok","ok","ok","ok"],  bat:91, x:470,y:140, f:2},
+    {id:"M-05",st:"stp",cam:["ok","ok","ok","ok"],  bat:73, x:560,y:230, f:2},
+    {id:"M-06",st:"ok", cam:["ok","ok","ok","ok"],  bat:45, x:505,y:320, f:2},
+    {id:"M-07",st:"ok", cam:["ok","ok","flt","ok"], bat:38, x:610,y:150, f:2},
+    {id:"M-08",st:"chg",cam:["ok","ok","ok","ok"],  bat:23, x:95, y:480, f:0},
+    {id:"M-09",st:"ok", cam:["ok","ok","ok","deg"], bat:60, x:250,y:420, f:3},
+    {id:"M-10",st:"ok", cam:["ok","ok","ok","ok"],  bat:77, x:360,y:470, f:3},
+    {id:"M-11",st:"off",cam:["na","na","na","na"],  bat:100,x:640,y:470, f:0},
+    {id:"M-12",st:"off",cam:["na","na","na","na"],  bat:12, x:690,y:470, f:0}
+  ];
+  var stColor={ok:C.ok,chg:C.info,stp:C.bad,off:"#6b7f9c"};
+  var stName={ok:"Mowing",chg:"Charging",stp:"Stopped",off:"Offline"};
+
+  /* ---------- KPI rings ---------- */
+  function ring(id,v,color){
+    var s=document.getElementById(id); s.innerHTML=""; var r=32, c=2*Math.PI*r;
+    el("circle",{cx:40,cy:40,r:r,fill:"none",stroke:"#1a2f4e","stroke-width":7},s);
+    el("circle",{cx:40,cy:40,r:r,fill:"none",stroke:color,"stroke-width":7,"stroke-linecap":"round",transform:"rotate(-90 40 40)",
+      "stroke-dasharray":c.toFixed(2),"stroke-dashoffset":(c*(1-v/100)).toFixed(2)},s);
+  }
+  function dots(){
+    var d=document.getElementById("dots"); d.innerHTML="";
+    units.forEach(function(u){ var i=document.createElement("i"); if(u.st!=="ok") i.className=u.st; i.title=u.id+" · "+stName[u.st]; d.appendChild(i); });
+  }
+
+  /* ---------- sparks ---------- */
+  var acresHour=[0.0,0.0,0.0,0.0,0.0,0.4,2.1,4.6,7.8,11.3,14.9,18.2,20.4,23.9,27.5,31.0,34.2,36.8,38.6];
+  function spark(id,vals,color,bars){
+    var s=document.getElementById(id); s.innerHTML=""; var W=200,H=70,pad=4;
+    if(bars){
+      var mx=Math.max.apply(null,vals)||1, bw=W/vals.length;
+      vals.forEach(function(v,i){ var h=(H-2*pad)*v/mx; el("rect",{x:i*bw+bw*0.18,y:H-pad-h,width:bw*0.64,height:Math.max(h,1),rx:1.5,fill:v?color:"#22375a",opacity:.9},s); });
+      return;
+    }
+    var mx=Math.max.apply(null,vals)||1;
+    var pts=vals.map(function(v,i){return (pad+(W-2*pad)*i/(vals.length-1)).toFixed(1)+","+(H-pad-(H-2*pad)*v/mx).toFixed(1);});
+    el("polygon",{points:pad+","+(H-pad)+" "+pts.join(" ")+" "+(W-pad)+","+(H-pad),fill:color,opacity:.15},s);
+    el("polyline",{points:pts.join(" "),fill:"none",stroke:color,"stroke-width":2.2,"vector-effect":"non-scaling-stroke"},s);
+    var last=pts[pts.length-1].split(",");
+    el("circle",{cx:last[0],cy:last[1],r:3,fill:color},s);
+  }
+  var stopsHour=[0,0,0,0,0,0,1,0,2,0,1,0,0,1,0,0,1,1,0];
+
+  /* ---------- field map ---------- */
+  var fields=[
+    {n:"FIELD 1 · NORTH", d:"M60 60 L330 50 L345 330 L80 345 Z"},
+    {n:"FIELD 2 · EAST",  d:"M395 70 L720 60 L730 360 L410 350 Z"},
+    {n:"FIELD 3 · SOUTH", d:"M120 380 L520 370 L530 540 L110 545 Z"}
+  ];
+  function drawMap(){
+    var s=document.getElementById("fieldmap"); s.innerHTML="";
+    
+    var defs=el("defs",{},s);
+    var pat=el("pattern",{id:"mow",width:14,height:14,patternUnits:"userSpaceOnUse",patternTransform:"rotate(8)"},defs);
+    el("rect",{width:14,height:14,fill:"#0f2a22"},pat);
+    el("rect",{width:7,height:14,fill:"#123326"},pat);
+    fields.forEach(function(f){
+      el("path",{d:f.d,fill:"url(#mow)",stroke:"#2f6b4f","stroke-width":2},s);
+    });
+    txt(s,{x:72,y:82,"font-size":12,fill:"#6fa98a","letter-spacing":"1.5"},fields[0].n);
+    txt(s,{x:408,y:92,"font-size":12,fill:"#6fa98a","letter-spacing":"1.5"},fields[1].n);
+    txt(s,{x:134,y:402,"font-size":12,fill:"#6fa98a","letter-spacing":"1.5"},fields[2].n);
+    /* boundary / geofence */
+    el("rect",{x:24,y:24,width:716,height:522,rx:10,fill:"none",stroke:C.amber,"stroke-width":1.4,"stroke-dasharray":"8 6",opacity:.55},s);
+    txt(s,{x:34,y:42,"font-size":10.5,fill:C.amber,opacity:.8},"GEOFENCE");
+    /* paths between fields */
+    el("path",{d:"M345 190 L395 190",stroke:"#3a5578","stroke-width":6,opacity:.6},s);
+    el("path",{d:"M300 338 L300 372",stroke:"#3a5578","stroke-width":6,opacity:.6},s);
+    el("path",{d:"M470 355 L470 372",stroke:"#3a5578","stroke-width":6,opacity:.6},s);
+    /* charging / service pad */
+    el("rect",{x:50,y:440,width:60,height:90,rx:6,fill:"#132744",stroke:"#35527c","stroke-width":1.5},s);
+    txt(s,{x:80,y:432,"text-anchor":"middle","font-size":10.5,fill:C.muted},"DOCK");
+    el("rect",{x:620,y:440,width:95,height:80,rx:6,fill:"#132744",stroke:"#35527c","stroke-width":1.5},s);
+    txt(s,{x:667,y:432,"text-anchor":"middle","font-size":10.5,fill:C.muted},"SERVICE BAY");
+    /* obstacle */
+    el("circle",{cx:290,cy:120,r:16,fill:"#1b2c45",stroke:"#4a6490","stroke-width":1.5},s);
+    txt(s,{x:290,y:124,"text-anchor":"middle","font-size":9.5,fill:C.muted},"TREE");
+
+    units.forEach(function(u){
+      var g=el("g",{"class":"unit",transform:"translate("+u.x+" "+u.y+")"},s);
+      var col=stColor[u.st];
+      /* coverage trail for mowing units */
+      if(u.st==="ok"){
+        var trail=""; for(var k=0;k<5;k++){ var yy= -60 + k*14; trail += (k?"L":"M")+(k%2? 40:-40)+" "+yy+" "; }
+        el("path",{d:trail,fill:"none",stroke:col,"stroke-width":1.2,opacity:.22},g);
+      }
+      if(u.st==="stp"){
+        el("circle",{r:24,fill:"none",stroke:C.bad,"stroke-width":1.5,opacity:.7,"stroke-dasharray":"3 3"},g);
+      }
+      el("circle",{r:15,fill:col,opacity:u.st==="off"?.18:.16},g);
+      el("rect",{x:-9,y:-7,width:18,height:14,rx:3,fill:u.st==="off"?"#3a4e6c":col,stroke:"#0a1628","stroke-width":1.5},g);
+      el("circle",{r:2.5,fill:"#0a1628"},g);
+      var lab=el("g",{transform:"translate(0 -20)"},g);
+      el("rect",{x:-22,y:-11,width:44,height:15,rx:3,fill:"#0a1628",opacity:.82,stroke:col,"stroke-width":.8},lab);
+      txt(lab,{x:0,y:0.5,"text-anchor":"middle","font-size":10.5,fill:u.st==="off"?C.muted:C.text,"font-weight":600},u.id);
+    });
+    /* scale bar */
+    el("line",{x1:560,x2:640,y1:535,y2:535,stroke:C.muted,"stroke-width":2},s);
+    el("line",{x1:560,x2:560,y1:530,y2:540,stroke:C.muted,"stroke-width":2},s);
+    el("line",{x1:640,x2:640,y1:530,y2:540,stroke:C.muted,"stroke-width":2},s);
+    txt(s,{x:600,y:528,"text-anchor":"middle","font-size":10.5,fill:C.muted},"50 m");
+  }
+  function moveUnits(){
+    units.forEach(function(u){
+      if(u.st!=="ok") return;
+      u.x += (Math.random()-0.5)*6; u.y += (Math.random()-0.5)*3;
+    });
+    drawMap();
+  }
+
+  /* ---------- acres trend ---------- */
+  var days=["11/30","12/01","12/02","12/03","12/04","12/05","12/06","12/07","12/08","12/09","12/10","12/11","12/12","12/13"];
+  var acresDay=[44.1,47.8,41.2,0,49.5,51.3,46.0,48.7,52.4,45.9,50.1,47.2,36.3,38.6];
+  function drawAcres(){
+    var s=document.getElementById("acresTrend"); s.innerHTML="";
+    var L=40,R=12,T=14,B=40,W=640,H=240,pw=W-L-R,ph=H-T-B, mx=60;
+    for(var g=0; g<=mx; g+=20){
+      var y=T+ph-ph*g/mx;
+      el("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:C.grid,"stroke-width":1},s);
+      txt(s,{x:L-6,y:y+4,"text-anchor":"end","font-size":10.5,fill:C.dim},g);
+    }
+    var bw=pw/days.length;
+    acresDay.forEach(function(v,i){
+      var x=L+i*bw+bw*0.2, w=bw*0.6, h=ph*v/mx, today=i===days.length-1;
+      el("rect",{x:x,y:T+ph-h,width:w,height:h,rx:2,fill:today?C.amber:"#3c6ea8",opacity:today?1:.85},s);
+      if(v===0) txt(s,{x:x+w/2,y:T+ph-6,"text-anchor":"middle","font-size":9.5,fill:C.dim},"RAIN");
+      var t=txt(s,{x:L+i*bw+bw/2,y:T+ph+16,"text-anchor":"middle","font-size":10,fill:today?C.amber:C.muted},days[i]);
+    });
+    /* plan line */
+    var yp=T+ph-ph*52/mx;
+    el("line",{x1:L,x2:W-R,y1:yp,y2:yp,stroke:C.text,"stroke-width":1,"stroke-dasharray":"4 4",opacity:.5},s);
+    txt(s,{x:W-R-4,y:yp-5,"text-anchor":"end","font-size":10,fill:C.muted},"PLAN 52 ac");
+    /* today partial marker */
+    var i=days.length-1, x=L+i*bw+bw*0.2, w=bw*0.6;
+    txt(s,{x:x+w/2,y:T+ph-ph*38.6/mx-6,"text-anchor":"middle","font-size":10.5,fill:C.amber,"font-weight":700},"38.6");
+    txt(s,{x:L,y:H-6,"font-size":10,fill:C.dim},"TODAY IN PROGRESS");
+  }
+
+  /* ---------- unit health table ---------- */
+  function drawUnits(){
+    var box=document.getElementById("units"); box.innerHTML="";
+    var hd=document.createElement("div"); hd.className="u hd";
+    hd.innerHTML='<span>Unit</span><span>State</span><span>Cameras F·R·L·R</span><span></span><span style="text-align:right">Battery</span>';
+    box.appendChild(hd);
+    units.forEach(function(u){
+      var okc=u.cam.filter(function(c){return c==="ok";}).length;
+      var bc = u.bat>50?C.ok : u.bat>25?C.amber : C.bad;
+      var d=document.createElement("div"); d.className="u";
+      d.innerHTML='<span class="id">'+u.id+'</span><span class="stt '+u.st+'">'+stName[u.st]+'</span>'+
+        '<span class="cam">'+u.cam.map(function(c){return '<i class="'+(c==="ok"?"":c)+'"></i>';}).join("")+'</span>'+
+        '<span class="camtxt">'+(u.st==="off"?"n/a":okc+" / 4")+'</span>'+
+        '<span class="bat"><span class="bar"><i style="width:'+u.bat+'%;background:'+bc+'"></i></span><span class="pct">'+Math.round(u.bat)+'%</span></span>';
+      box.appendChild(d);
+    });
+  }
+
+  /* ---------- events ---------- */
+  var events=[
+    {t:"16:42",u:"M-05",r:"Obstacle detected · front camera",d:"active",k:""},
+    {t:"15:58",u:"M-03",r:"Bumper contact · resumed auto",d:"22 s",k:"warn"},
+    {t:"14:37",u:"M-09",r:"Geofence proximity · slowed, resumed",d:"9 s",k:"info"},
+    {t:"13:21",u:"M-07",r:"Lift sensor trip · operator reset",d:"3 m 10 s",k:""},
+    {t:"11:46",u:"M-02",r:"Obstacle detected · person in zone",d:"48 s",k:"warn"},
+    {t:"10:12",u:"M-06",r:"Tilt limit exceeded · resumed auto",d:"31 s",k:"warn"},
+    {t:"08:55",u:"M-01",r:"E-stop test (planned)",d:"1 m 04 s",k:"info"}
+  ];
+  var causes=[["Obstacle detected",3],["Bumper contact",1],["Geofence proximity",1],["Lift sensor trip",1],["Tilt limit",1]];
+  function drawCauses(){
+    var s=document.getElementById("causes"); s.innerHTML=""; var W=520,H=170,L=190,R=40, rh=H/causes.length, mx=3;
+    causes.forEach(function(c,i){
+      var y=i*rh+rh*0.22, h=rh*0.56, w=(W-L-R)*c[1]/mx;
+      txt(s,{x:L-10,y:y+h/2+4,"text-anchor":"end","font-size":12,fill:C.muted},c[0]);
+      el("rect",{x:L,y:y,width:W-L-R,height:h,rx:3,fill:"#16294a"},s);
+      el("rect",{x:L,y:y,width:w,height:h,rx:3,fill:i===0?C.amber:"#8a6a1e"},s);
+      txt(s,{x:L+w+8,y:y+h/2+4,"font-size":12,fill:C.text,"font-weight":600},c[1]);
+    });
+  }
+  function drawEvents(){
+    var box=document.getElementById("events"); box.innerHTML="";
+    events.forEach(function(e){
+      var d=document.createElement("div"); d.className="e "+e.k;
+      d.innerHTML='<span class="tm">'+e.t+'</span><span class="un">'+e.u+'</span><span class="rs">'+e.r+'</span><span class="du">'+e.d+'</span>';
+      box.appendChild(d);
+    });
+  }
+
+  function clock(){
+    var d=new Date(), p=function(n){return (n<10?"0":"")+n;};
+    document.getElementById("clock").textContent=p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+  }
+  var acres=38.6;
+  function tick(){
+    acres=Math.min(52, acres + Math.random()*0.06);
+    acresHour[acresHour.length-1]=acres;
+    document.getElementById("kAcres").textContent=acres.toFixed(1);
+    units.forEach(function(u){
+      if(u.st==="ok") u.bat=Math.max(15,u.bat-Math.random()*0.25);
+      if(u.st==="chg") u.bat=Math.min(100,u.bat+Math.random()*0.6);
+    });
+    drawUnits(); moveUnits(); spark("sparkAcres",acresHour,C.amber,false);
+  }
+
+  ring("onlineRing",10/12*100,C.ok); ring("camRing",45/48*100,C.info);
+  dots(); spark("sparkAcres",acresHour,C.amber,false); spark("sparkStops",stopsHour,C.amber,true);
+  drawMap(); drawAcres(); drawUnits(); drawEvents(); drawCauses(); clock();
+  setInterval(clock,1000);
+  var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce) setInterval(tick,3000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Generated files. A commit that touches only these fails the job.
+src/routeTree.gen.ts
+src/lib/build-info.generated.ts
+src/lib/build-info.generated.json
+src/lib/build-info.generated.*
+
+# Session files and shop secrets. Aider must not read or edit them.
+.aider.*
+.env
+.env.*
+**/.env
+**/.env.*
+
+# The headless OpenCode agent cannot edit these. Aider stays inside the same fence.
+# AGENTS.md stays readable. The skill tells the model to follow it.
+.github/
+migrations/
+opencode.json

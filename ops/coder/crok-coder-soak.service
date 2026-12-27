@@ -1,0 +1,22 @@
+[Unit]
+Description=CROK coder soak (one canned edit on a local soak branch; no push, no pull request, no desk call)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=opencode
+Group=opencode
+WorkingDirectory=/home/opencode/work/CROK
+Environment=PATH=/home/opencode/.opencode/bin:/home/opencode/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=NODE_EXTRA_CA_CERTS=/etc/ssl/certs/crok-gpu-ca.pem
+Environment=CROK_CODER_REPO=/home/opencode/work/CROK
+EnvironmentFile=/home/opencode/.config/opencode/gateway.env
+EnvironmentFile=-/etc/crok/coder-soak.env
+ExecStart=/usr/local/bin/node --experimental-strip-types /home/opencode/work/CROK/scripts/coder-soak.mjs
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=no
+UMask=0022
+TimeoutStartSec=5h

@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK scheduled job telemetry-prune (hourly hardware chart retention)
+
+[Timer]
+OnCalendar=*-*-* *:30:00
+Persistent=true
+Unit=crok-cron@telemetry-prune.service
+
+[Install]
+WantedBy=timers.target

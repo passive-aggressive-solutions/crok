@@ -1,0 +1,23 @@
+[Unit]
+Description=CROK GPU gateway token forwarder (127.0.0.1:11436 -> the GPU container gateway, pinned TLS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/crok-gpu-gateway-client.env
+Environment=FWD_LISTEN=127.0.0.1:11436
+Environment=FWD_UPSTREAM=https://192.0.2.31:11443
+Environment=FWD_CA=/etc/crok-gpu-gateway/ca.crt
+ExecStart=/usr/bin/python3 /usr/local/bin/crok-gpu-gateway-fwd.py
+DynamicUser=yes
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+IPAddressDeny=any
+IPAddressAllow=localhost 192.0.2.31
+
+[Install]
+WantedBy=multi-user.target

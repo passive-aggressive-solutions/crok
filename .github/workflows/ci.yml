@@ -1,0 +1,160 @@
+name: CI
+
+# Merge check. The required status is the aggregating job named
+# "typecheck · test · build" (middle dot). Do not rename that job.
+# The parts run as separate jobs on runners labelled crok-ci so they overlap.
+# Fork pull requests are not scheduled onto those runners.
+# Docs: docs/ci-self-hosted-runner.md
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # A merge queue runs these same seven checks. Do not rename a job for this.
+  merge_group:
+  workflow_dispatch:
+
+# A new push to a pull request cancels that PR's older run.
+# A new push to main cancels the older main run. A manual run on another ref keeps going.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+env:
+  # Playwright is a devDependency. These jobs do not launch a browser.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+jobs:
+  typecheck:
+    name: Typecheck
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, crok-ci]
+    timeout-minutes: 30
+    steps:
+      # The workspace is empty until checkout, so a local action cannot be first.
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+          persist-credentials: false
+
+      - uses: ./.github/actions/ci-setup
+
+      # A pull request from a coder/ branch must carry a risk level and a rollback plan.
+      # The body reaches the script through env only. Other branches pass. Runs after ci-setup (Node 22).
+      - name: Coder pull request risk and rollback
+        if: github.event_name == 'pull_request'
+        env:
+          CROK_PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          CROK_PR_BODY: ${{ github.event.pull_request.body }}
+        run: node --experimental-strip-types --no-warnings scripts/coder-pr-check.mjs
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Remove build leftovers
+        if: always()
+        run: rm -rf node_modules .output .vercel dist || true
+
+  drift:
+    name: Schema drift
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, crok-ci]
+    timeout-minutes: 30
+    steps:
+      # The workspace is empty until checkout, so a local action cannot be first.
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+          persist-credentials: false
+
+      - uses: ./.github/actions/ci-setup
+
+      - name: Schema drift
+        run: node --experimental-strip-types --import ./scripts/register-pglite-close.mjs --test scripts/schema-drift.test.mjs
+
+      - name: Remove build leftovers
+        if: always()
+        run: rm -rf node_modules .output .vercel dist || true
+
+  tests:
+    name: Tests (${{ matrix.shard }})
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, crok-ci]
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/3", "2/3", "3/3"]
+    steps:
+      # The workspace is empty until checkout, so a local action cannot be first.
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+          persist-credentials: false
+
+      - uses: ./.github/actions/ci-setup
+
+      # Schema drift has its own job. Exclude it here so the shards still
+      # partition every other app test exactly once. Do not also pass
+      # --test-shard; test-app.mjs already filtered the file list.
+      - name: Tests
+        run: npm run test:app -- --shard ${{ matrix.shard }} --exclude scripts/schema-drift.test.mjs
+
+      - name: Remove build leftovers
+        if: always()
+        run: rm -rf node_modules .output .vercel dist || true
+
+  build:
+    name: Production build
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, crok-ci]
+    timeout-minutes: 30
+    steps:
+      # The workspace is empty until checkout, so a local action cannot be first.
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+          persist-credentials: false
+
+      - uses: ./.github/actions/ci-setup
+
+      - name: Production build
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+      - name: Remove build leftovers
+        if: always()
+        run: rm -rf node_modules .output .vercel dist || true
+
+  # This name is the branch-protection required check. It must fail, not skip,
+  # when any part fails. `always()` keeps it from being skipped after a failed
+  # need; `!cancelled()` keeps a superseded pull-request run from taking a runner.
+  gate:
+    name: typecheck · test · build
+    needs: [typecheck, drift, tests, build]
+    if: ${{ always() && !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: [self-hosted, linux, crok-ci]
+    timeout-minutes: 10
+    steps:
+      - name: Fail unless every part succeeded
+        env:
+          TYPECHECK: ${{ needs.typecheck.result }}
+          DRIFT: ${{ needs.drift.result }}
+          TESTS: ${{ needs.tests.result }}
+          BUILD: ${{ needs.build.result }}
+        run: |
+          set -euo pipefail
+          echo "typecheck=$TYPECHECK schema-drift=$DRIFT tests=$TESTS build=$BUILD"
+          bad=0
+          for pair in "typecheck:$TYPECHECK" "schema drift:$DRIFT" "tests:$TESTS" "production build:$BUILD"; do
+            name="${pair%%:*}"
+            result="${pair#*:}"
+            if [ "$result" != "success" ]; then
+              echo "::error::${name} finished as ${result}"
+              bad=1
+            fi
+          done
+          exit "$bad"

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../data/site';
+---
+<Base title="Contact">
+  <PageHero eyebrow="Contact" title="Talk to an engineer." lede="Tell us about the line, the launch or the fault that keeps coming back. You will hear from someone who can actually answer." />
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <form class="form" action="/thanks/" method="get" data-demo>
+        <div class="row"><label>Name<input name="name" autocomplete="name" required /></label><label>Company<input name="company" autocomplete="organization" /></label></div>
+        <div class="row"><label>Email<input name="email" type="email" autocomplete="email" required /></label><label>Phone<input name="phone" type="tel" autocomplete="tel" /></label></div>
+        <label>What do you need?<select name="topic"><option>Plant-floor controls</option><option>PLC, HMI or SCADA</option><option>Robotics or vision</option><option>Edge AI or autonomy</option><option>OT networks and security</option><option>Lifecycle support or parts</option><option>Something else</option></select></label>
+        <label>Details<textarea name="details" rows="5"></textarea></label>
+        <button class="btn" type="submit">Send</button>
+        <p class="form-note">Demo form: it sends nothing and stores nothing.</p>
+      </form>
+      <div class="contact-cards">
+        <div><b>Email</b><a href={'mailto:' + company.email}>{company.email}</a></div>
+        <div><b>Phone</b><a href={company.phoneHref}>{company.phone}</a></div>
+        {company.offices.map(o => <div><b>{o.name} office</b>{o.address}</div>)}
+      </div>
+    </div>
+  </section>
+</Base>

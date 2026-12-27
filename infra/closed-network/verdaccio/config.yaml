@@ -1,0 +1,21 @@
+# Verdaccio for a closed network: serves only what is already in storage. No uplink, so it
+# never reaches the public registry. Open source (MIT): https://verdaccio.org
+# Point npm at it with: npm config set registry http://<mirror-host>:4873/
+storage: /var/lib/verdaccio/storage
+auth:
+  htpasswd:
+    file: /var/lib/verdaccio/htpasswd
+    max_users: -1
+uplinks: {}
+packages:
+  "@*/*":
+    access: $all
+    publish: $authenticated
+  "**":
+    access: $all
+    publish: $authenticated
+listen:
+  - 0.0.0.0:4873
+log: { type: stdout, format: pretty, level: warn }
+publish:
+  allow_offline: true

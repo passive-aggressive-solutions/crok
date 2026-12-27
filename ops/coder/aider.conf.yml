@@ -1,0 +1,32 @@
+# Headless Aider for the CROK coder runner.
+# The runner passes the same switches on the command line. This file is the
+# policy for that run: local model, no analytics, no update check, no browser.
+# OLLAMA_API_BASE comes from gateway.env. No key belongs in this file.
+
+model: ollama_chat/qwen3-coder-30b-q4
+editor-model: ollama_chat/qwen3-coder-30b-q4
+weak-model: ollama_chat/qwen3-coder-30b-q4
+architect: true
+editor-edit-format: diff
+auto-commits: false
+dirty-commits: false
+gitignore: false
+analytics: false
+check-update: false
+show-release-notes: false
+detect-urls: false
+gui: false
+yes-always: true
+auto-lint: false
+auto-test: true
+test-cmd: npm run typecheck
+suggest-shell-commands: false
+fancy-input: false
+pretty: false
+show-model-warnings: false
+check-model-accepts-settings: false
+restore-chat-history: false
+disable-playwright: true
+model-settings-file: ops/coder/aider.model.settings.yml
+aiderignore: .aiderignore
+env-file: ops/coder/aider.env

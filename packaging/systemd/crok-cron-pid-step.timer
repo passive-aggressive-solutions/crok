@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK scheduled job pid-step (hourly PID step)
+
+[Timer]
+OnCalendar=*-*-* *:00:00
+Persistent=true
+Unit=crok-cron@pid-step.service
+
+[Install]
+WantedBy=timers.target

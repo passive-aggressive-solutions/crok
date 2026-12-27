@@ -1,0 +1,4 @@
+# Removed test fixture. The file is not in the current tree.
+# CI scans the pull request range and the push range, not every old commit.
+# This fingerprint keeps a full-history scan from reporting that one line again.
+75a4cb7b861d91d58af7907d11f027eb13485b4a:src/lib/api/module-api.test.ts:generic-api-key:22

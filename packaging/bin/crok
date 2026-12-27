@@ -1,0 +1,199 @@
+#!/bin/sh
+# CROK server CLI (installed at /usr/bin/crok -> /opt/crok/bin/crok).
+#   crok admin create-owner|reset-owner|adopt-sample|clear-estimating-upload|create-test-shop|remove-test-shop ...   offline owner bootstrap, recovery, sample seat, unfinished estimating upload, staging test shop (root)
+#   crok admin active-sessions [--window 30m] [--exclude-email EMAIL] [--json]   read-only signed-in list (root)
+#   crok admin patch-notice on [--ttl 2h] | off | status   system patch banner (root)
+#   crok admin guest-members keygen --out DIR | check   CROK guest membership key pair and config check (root)
+#   crok migrate                              apply pending database migrations
+#   crok developers seed --email ADDR         grant the stored Developer flag (root)
+#   crok seed-sample [--replace --confirm EMAIL]  load Harbor & Pine, seat the owner, or replace an older sample (root)
+#   crok backup [--label NAME] [--prune] | backup list | backup prune [--dry-run]  dumps in /var/lib/crok/backups (root)
+#   crok restore FILE --yes                   replace the database with a backup (root)
+#   crok setup db | proxy | tunnel | interview  local PostgreSQL / HTTPS / tunnel / setup wizard (root)
+#   crok db tune                              Postgres visibility drop-in; does not restart (root)
+#   crok setup demo [--reset|--status]      throwaway demo: sample data, nightly reset (root)
+#   crok module list|enable|disable|sync    optional module services: clamav, coturn (root)
+#   crok update [--check] [--yes] [--deb F|--url U] | update rollback --yes | update history  (root)
+#   crok cron NAME                           run one scheduled job (price-cutover|pid-step|telemetry-prune|recruit-scan|seeker-sweep|knox-sweep|demo-wipe)
+#   crok mail test --to ADDR [--careers]     send one SMTP test (SYSTEM_* or, with --careers, CAREERS_*)
+#   crok doctor [--all] [--strict-volumes] [--strict-math]   configuration names, backup row-security, file-volume coverage, and read-only money counts
+#   crok status | restart | logs [N]          service, database and app health
+#   crok version
+# Every subcommand exits non-zero on failure.
+set -u
+APP=/opt/crok/app
+NODE=/opt/crok/bin/crok-node
+LIB=/opt/crok/lib
+ENV=/etc/crok/crok.env
+load_env() { . "$LIB/load-env.sh"; crok_load_env; }
+need_root() { [ "$(id -u)" = 0 ] || { echo "crok: '$1' must run as root (sudo)." >&2; exit 1; }; }
+cmd=${1:-help}
+# Every subcommand except help loads crok.env, then env.d/*.env, same as systemd.
+case "$cmd" in
+  help|-h|--help) ;;
+  *) load_env ;;
+esac
+case "$cmd" in
+  admin)   need_root admin; cd "$APP" || exit 1; "$NODE" "$APP/scripts/crok-admin.mjs" "$@"; exit $? ;;
+  developers) need_root developers; cd "$APP" || exit 1; "$NODE" "$APP/scripts/crok-developers.mjs" "$@"; exit $? ;;
+  migrate) need_root migrate; cd "$APP" || exit 1; "$NODE" "$APP/scripts/migrate.mjs"; exit $? ;;
+  seed-sample) need_root seed-sample; shift; cd "$APP" || exit 1; "$NODE" "$APP/scripts/seed-sample.mjs" "$@"; exit $? ;;
+  backup)
+    need_root backup; shift
+    case "${1:-}" in
+      list|prune) sub=$1; shift; sh "$LIB/backup.sh" "$sub" "$@"; exit $? ;;
+      *) sh "$LIB/backup.sh" backup "$@"; exit $? ;;
+    esac ;;
+  restore) need_root restore; shift; sh "$LIB/backup.sh" restore "$@"; exit $? ;;
+  db)
+    need_root db; shift
+    case "${1:-}" in
+      tune) shift; sh "$LIB/db-tune.sh" "$@"; exit $? ;;
+      *)
+        echo "usage: crok db tune" >&2
+        echo "  Writes conf.d/crok-visibility.conf. Does not restart Postgres." >&2
+        echo "  Prints whether a restart or a reload is required." >&2
+        exit 2 ;;
+    esac ;;
+  setup)
+    need_root setup; shift
+    case "${1:-}" in
+      db) shift; sh "$LIB/setup-db.sh" "$@"; exit $? ;;
+      app-role) shift; sh "$LIB/setup-app-role.sh" "$@"; exit $? ;;
+      proxy) shift; sh "$LIB/setup-proxy.sh" "$@"; exit $? ;;
+      tunnel) shift; sh "$LIB/setup-tunnel.sh" "$@"; exit $? ;;
+      demo) shift; sh "$LIB/setup-demo.sh" "$@"; exit $? ;;
+      interview)
+        shift; cd "$APP" || exit 1
+        if [ -r /etc/crok/demo.conf ]; then echo "crok setup interview: this is a demo install (no owner setup; sudo crok setup demo --status)." >&2; exit 1; fi
+        "$NODE" "$APP/scripts/crok-setup-interview.mjs" "$@"; exit $? ;;
+      *)
+        echo "usage: crok setup db" >&2
+        echo "       crok setup app-role [--rotate]" >&2
+        echo "       crok setup proxy [--hostname NAME] [--tls internal|acme|file] [--email ADDR] [--cert PATH --key PATH] [--lan] [--rotate-secret]" >&2
+        echo "       crok setup tunnel --token TOKEN|--token-file PATH [--hostname NAME]" >&2
+        echo "       crok setup interview [--status]" >&2
+        echo "       crok setup demo [--hostname NAME] [--mail console|smtp] | --reset | --status" >&2
+        echo "  (module services: crok module list)" >&2
+        exit 2 ;;
+    esac ;;
+  module|modules)
+    shift
+    case "${1:-list}" in list|status|help|-h|--help) ;; *) need_root module ;; esac
+    sh "$LIB/modules.sh" "$@"; exit $? ;;
+  update) need_root update; shift; sh "$LIB/update.sh" "$@"; exit $? ;;
+  cron)
+    case "${2:-}" in price-cutover|pid-step|telemetry-prune|recruit-scan|seeker-sweep|knox-sweep|demo-wipe) ;; *) echo "usage: crok cron price-cutover|pid-step|telemetry-prune|recruit-scan|seeker-sweep|knox-sweep|demo-wipe" >&2; exit 2 ;; esac
+    [ -n "${CRON_SECRET:-}" ] || { echo "crok cron: CRON_SECRET missing in $ENV or /etc/crok/env.d/*.env" >&2; exit 1; }
+    CROK_CRON_JOB=$2 "$NODE" -e '
+      const job = process.env.CROK_CRON_JOB, port = process.env.PORT || 3000;
+      fetch(`http://127.0.0.1:${port}/api/${job}`, { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` }, signal: AbortSignal.timeout(300000) })
+        .then(async (r) => { console.log(`[cron ${job}] ${r.status} ${(await r.text()).slice(0, 300)}`); process.exit(r.ok ? 0 : 1); })
+        .catch((e) => { console.error(`[cron ${job}] ${e.message}`); process.exit(1); });'
+    exit $? ;;
+  status)
+    rc=0
+    printf 'Version:  %s\n' "$(cat /opt/crok/VERSION 2>/dev/null || echo unknown)"
+    printf 'Commit:   %s\n' "$(cat /opt/crok/SHA 2>/dev/null || echo unknown)"
+    svc=$(systemctl is-active crok 2>/dev/null || true); printf 'Service:  %s\n' "${svc:-unknown}"
+    [ "$svc" = active ] || rc=1
+    if [ -n "${DATABASE_URL:-}" ]; then
+      db=$(cd "$APP" && "$NODE" "$APP/scripts/crok-dbcheck.mjs") || rc=1
+    else db="DATABASE_URL isn't set in $ENV or /etc/crok/env.d/*.env"; rc=1; fi
+    printf 'Database: %s\n' "$db"
+    code=$("$NODE" -e 'const h={};const s=process.env.CROK_INGRESS_SECRET||"";if(s&&s!=="CHANGE_ME")h["X-CROK-Ingress"]=s;fetch(`http://127.0.0.1:${process.env.PORT||3000}/login`,{headers:h,signal:AbortSignal.timeout(5000)}).then(r=>console.log(r.status)).catch(()=>console.log("no answer"))' 2>/dev/null)
+    case "$code" in 2??|3??) printf 'App:      ok (/login %s)\n' "$code" ;; *) printf 'App:      FAILED (/login %s)\n' "$code"; rc=1 ;; esac
+    printf 'URL:      %s\n' "${BETTER_AUTH_URL:-not set}"
+    # Phase 3: proxy / TLS / tunnel
+    if [ -r /etc/crok/proxy.conf ]; then
+      caddy_svc=$(systemctl is-active caddy 2>/dev/null || echo off)
+      tls_mode=$(grep -E '^TLS_MODE=' /etc/crok/proxy.conf 2>/dev/null | head -n1 | cut -d= -f2-)
+      proxy_host=$(grep -E '^HOSTNAME=' /etc/crok/proxy.conf 2>/dev/null | head -n1 | cut -d= -f2-)
+      printf 'HTTPS:    %s (%s, caddy %s)\n' "${tls_mode:-?}" "${proxy_host:-?}" "$caddy_svc"
+    else
+      caddy_svc=$(systemctl is-active caddy 2>/dev/null || true)
+      if [ -n "$caddy_svc" ] && [ "$caddy_svc" != unknown ]; then
+        printf 'HTTPS:    caddy %s (run: sudo crok setup proxy)\n' "$caddy_svc"
+      else
+        printf 'HTTPS:    not set up (sudo crok setup proxy)\n'
+      fi
+    fi
+    if [ -r /etc/crok/tunnel.conf ]; then
+      tun_svc=$(systemctl is-active cloudflared 2>/dev/null || echo off)
+      tun_host=$(grep -E '^HOSTNAME=' /etc/crok/tunnel.conf 2>/dev/null | head -n1 | cut -d= -f2-)
+      printf 'Tunnel:   cloudflared %s%s\n' "$tun_svc" "${tun_host:+ ($tun_host)}"
+    else
+      printf 'Tunnel:   not set up (optional: sudo crok setup tunnel)\n'
+    fi
+    # Phase 4: setup interview (phase 8: a demo install has no owner setup)
+    if [ -r /etc/crok/demo.conf ]; then
+      dr=$(systemctl is-enabled crok-demo-reset.timer 2>/dev/null || echo unknown)
+      dlast=$(systemctl show crok-demo-reset.service -p ExecMainExitTimestamp --value 2>/dev/null || true)
+      dres=$(systemctl show crok-demo-reset.service -p Result --value 2>/dev/null || true)
+      printf 'Demo:     on (nightly reset %s; last %s %s)\n' "$dr" "${dlast:-never}" "${dres:-}"
+      [ "${CROK_DEMO_MODE:-}" = 1 ] || { printf 'Demo:     FAILED (CROK_DEMO_MODE=1 missing in %s or /etc/crok/env.d)\n' "$ENV"; rc=1; }
+      [ "$dres" = "" ] || [ "$dres" = success ] || rc=1
+    elif [ -n "${DATABASE_URL:-}" ] && [ -d "$APP" ]; then
+      setup_line=$("$NODE" "$APP/scripts/crok-setup-interview.mjs" --status 2>/dev/null | head -n1 || true)
+      if [ -n "$setup_line" ]; then
+        printf '%s\n' "$setup_line"
+        echo "$setup_line" | grep -qi 'complete' || rc=1
+      else
+        printf 'Setup:    unknown (sudo crok setup interview --status)\n'
+      fi
+    else
+      printf 'Setup:    run: sudo crok setup interview\n'
+      rc=1
+    fi
+    # Phase 5: module services
+    if [ -r /etc/crok/modules.conf ]; then
+      mods=$(grep -E '=on$' /etc/crok/modules.conf | cut -d= -f1 | tr '\n' ' ')
+      printf 'Modules:  %s\n' "${mods:-none on} (crok module list)"
+    else
+      printf 'Modules:  no module services (crok module list)\n'
+    fi
+    jobs=$(systemctl list-timers --all 'crok-cron-*' --no-legend 2>/dev/null | grep -c . || true)
+    printf 'Jobs:     %s scheduled (systemctl list-timers crok-cron-*)\n' "${jobs:-0}"
+    worker=$(systemctl is-active crok-worker 2>/dev/null || true)
+    printf 'Worker:   %s\n' "${worker:-not installed}"
+    last=$(ls -1t "${CROK_BACKUP_DIR:-/var/lib/crok/backups}"/crok-*.dump 2>/dev/null | head -n1)
+    printf 'Backup:   %s\n' "${last:-none yet (sudo crok backup)}"
+    if [ -r /etc/crok/demo.conf ]; then printf 'Nightly:  off (demo resets instead)\n'
+    else printf 'Nightly:  %s\n' "$(systemctl is-enabled crok-backup.timer 2>/dev/null || echo unknown)"; fi
+    exit $rc ;;
+  restart) need_root restart; systemctl restart crok; exit $? ;;
+  logs)    journalctl -u crok -n "${2:-200}" --no-pager; exit $? ;;
+  version) cat /opt/crok/VERSION && "$NODE" --version; exit $? ;;
+  mail)
+    shift
+    case "${1:-}" in
+      test) shift; "$NODE" "$APP/scripts/crok-mail-test.mjs" "$@"; exit $? ;;
+      *) echo "usage: crok mail test --to ADDR [--careers]" >&2; exit 2 ;;
+    esac ;;
+  doctor)
+    shift
+    cd "$APP" || exit 1
+    "$NODE" "$APP/scripts/crok-doctor.mjs" "$@"
+    rc=$?
+    [ "$rc" = 2 ] && exit 2
+    # Same check as backup.sh, including every schema crok owns (not only
+    # public). A non-root run cannot read the root-only backup login. On a
+    # remote database that is a failure: the dump would run as crok and drop
+    # ai_* rows, or fail on a schema such as graphile_worker. Loopback dumps
+    # as the postgres OS user.
+    if [ "$(id -u)" != 0 ]; then
+      echo "crok doctor: backup row-security check needs root (sudo crok doctor). pg_dump as crok fails or writes ai_* with zero rows when row security is forced." >&2
+      case "${DATABASE_URL:-}" in
+        *@127.0.0.1:*|*@127.0.0.1/*|*@localhost:*|*@localhost/*|*@\[::1\]:*|*@\[::1\]/*) ;;
+        "") ;;
+        *) rc=1 ;;
+      esac
+      exit $rc
+    fi
+    if ! sh "$LIB/backup.sh" check; then
+      rc=1
+    fi
+    exit $rc ;;
+  help|-h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "crok: unknown command '$cmd' (try: crok help)" >&2; exit 2 ;;
+esac

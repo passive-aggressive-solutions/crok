@@ -1,0 +1,46 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+      "title": "Full stack engineer",
+      "department": "Product",
+      "team": "Engineering",
+      "employmentType": "FullTime",
+      "location": "Denver, Colorado",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "publishedAt": "2026-10-02T20:13:45.158+00:00",
+      "address": { "postalAddress": { "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "USA" } },
+      "jobUrl": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff/application",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "compensation": {
+        "compensationTiers": [{ "minValue": 140000, "maxValue": 180000, "interval": "1 YEAR" }],
+        "scrapeableCompensationSalarySummary": "$140,000 - $180,000"
+      },
+      "descriptionHtml": "<p>Build the product. <img src=x onerror=alert(1)>Short fixture summary only.</p>",
+      "descriptionPlain": "Build the product. Short fixture summary only."
+    },
+    {
+      "id": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+      "title": "Hidden role",
+      "isListed": false,
+      "location": "Austin, TX",
+      "jobUrl": "https://jobs.ashbyhq.com/linear/eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+      "descriptionPlain": "Not listed."
+    },
+    {
+      "id": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+      "title": "Berlin engineer",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "location": "Berlin, Germany",
+      "address": { "postalAddress": { "addressCountry": "Germany" } },
+      "jobUrl": "https://jobs.ashbyhq.com/linear/ffffffff-ffff-ffff-ffff-ffffffffffff",
+      "descriptionPlain": "Europe remote."
+    }
+  ]
+}

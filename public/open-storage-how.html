@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Storage — How it works</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #070b16; color: #e7eefc; font: 16px/1.5 "Segoe UI", sans-serif; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    p.kicker { margin: 0; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.72rem; color: #8ea0c0; }
+    h1 { margin: 0.35rem 0 0.4rem; font-size: 1.8rem; letter-spacing: -0.03em; }
+    .lead { color: #b7c4dc; margin: 0 0 1.5rem; }
+    section { border: 1px solid #1d3558; border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 0.8rem; background: #0c1424; }
+    h2 { margin: 0 0 0.4rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #7ee7f0; }
+    p { margin: 0.2rem 0; }
+    ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.7rem; }
+    .cell { border: 1px solid #24385c; border-radius: 8px; padding: 0.55rem; }
+    .cell span { display: block; color: #8ea0c0; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    a { color: #9ae7ff; }
+    @media (max-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Open Storage</p>
+    <h1>How a drop works</h1>
+    <p class="lead">Securely send files to anyone, anywhere on the planet. CROK scans the file on its own server before it is encrypted. The plaintext is never stored.</p>
+    <section>
+      <h2>The scan</h2>
+      <p>The file is scanned for viruses on CROK's own server before it is encrypted. The plaintext is never stored. If the scan finds a threat, or the scanner cannot finish, nothing is sealed and nothing is uploaded.</p>
+    </section>
+    <section>
+      <h2>The seal</h2>
+      <p>After a clean scan, your browser seals the file with your password. The password is at least 8 characters. It is given outside CROK and it never leaves the browser. PBKDF2-SHA-256, 210,000 rounds, then AES-GCM 256. Salt and IV are random for each file. The real filename is inside the seal. After that, CROK cannot read the file. The desk does not store the password or the filename.</p>
+    </section>
+    <section>
+      <h2>The handoff</h2>
+      <p>A signed-in person leaves the sealed file for someone else. The desk stores a description, who sent it, the size, and when it expires. No file name. No contents. The description cannot be a filename.</p>
+    </section>
+    <section>
+      <h2>What a person sees</h2>
+      <p>A description, who dropped it, the size, and the expiry. No file name. No contents. The description cannot be a filename.</p>
+      <div class="row">
+        <div class="cell"><span>Description</span>Typed by the sender</div>
+        <div class="cell"><span>Dropped by</span>The signed-in person</div>
+        <div class="cell"><span>Size</span>The file you sent</div>
+        <div class="cell"><span>Expires</span>Chosen at the drop</div>
+      </div>
+    </section>
+    <section>
+      <h2>Limits</h2>
+      <ul>
+        <li>Over 500 MB is refused before the scan.</li>
+        <li>Expiry is 1, 3, 7, 14, or 30 days.</li>
+        <li>The person who dropped it deletes it.</li>
+        <li>That person can open their own drop. Uploaders can open other drops from their shop. Owner and developer see every unexpired row.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Where the bytes sit</h2>
+      <p>The sealed file sits on the shop's file host. The desk keeps the row. It is not a second library. CROK cannot read the file.</p>
+    </section>
+  </main>
+</body>
+</html>

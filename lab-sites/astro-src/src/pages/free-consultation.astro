@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ContactTrio from '../components/ContactTrio.astro';
+import Cta from '../components/Cta.astro';
+const slots = ['9:00 AM','10:30 AM','1:00 PM','2:30 PM','4:00 PM','5:00 PM'];
+---
+<Base title="Free consultation" description="Sample consultation booking page with a local demo scheduler.">
+  <PageHero eyebrow="Free consultation" title="Schedule a free discovery call" lede="Pick a date and time that suits you. No pressure, no obligation. (Sample copy.)" />
+  <section><div class="wrap contact-grid">
+    <div>
+      <h2>What happens next</h2>
+      <p>After you choose a time you will receive a confirmation email with the details. It really is that simple. (Sample copy.)</p>
+      <ul class="checks"><li>20-minute call</li><li>We review one line or one pain point</li><li>You get a written list of next steps</li></ul>
+    </div>
+    <form class="card-form" action="#" data-demo>
+      <h2 style="font-size:1.4rem">Pick a time</h2>
+      <label for="cname">Name</label><input id="cname" name="name" required autocomplete="name" maxlength="120">
+      <label for="cemail">Email</label><input id="cemail" name="email" type="email" required autocomplete="email" maxlength="200">
+      <label for="date">Date</label><input id="date" name="date" type="date" required>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:.3rem">Time</legend>
+        <div class="slots">{slots.map((s,i) => <label><input type="radio" name="time" value={s} required checked={i===1}>{s}</label>)}</div></fieldset>
+      <div class="hp" aria-hidden="true"><label for="website2">Leave this blank</label><input id="website2" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Request this time</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p style="font-size:.85rem;color:var(--muted);margin:.8rem 0 0">Demo scheduler: nothing is sent or stored. In production this could be a self-hosted booking app such as Cal.com.</p>
+    </form>
+  </div></section>
+  <ContactTrio />
+  <script is:inline>
+  document.querySelectorAll('form[data-demo]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var s=f.querySelector('.status'); s.className='status show';
+      s.textContent='Demo only: this form sends nothing and stores nothing.';
+    });
+  });
+</script>
+</Base>

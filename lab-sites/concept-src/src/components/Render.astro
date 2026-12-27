@@ -1,0 +1,7 @@
+---
+/** A delivered 3D render that fills one of the swap slots. data-slot keeps the slot id, so it is easy to swap again. */
+const { id, name, alt, w, h, sizes = '(max-width: 860px) 100vw, 50vw' } = Astro.props;
+---
+<figure class="render" data-slot={id} data-slot-filled="3d">
+  <img src={`/img/${name}-1280.webp`} srcset={`/img/${name}-720.webp 720w, /img/${name}-1280.webp 1280w`} sizes={sizes} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
+</figure>

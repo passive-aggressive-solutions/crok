@@ -1,0 +1,37 @@
+{
+  "SearchResult": {
+    "SearchResultCountAll": 1,
+    "SearchResultCount": 1,
+    "SearchResultItems": [
+      {
+        "MatchedObjectId": "850100200",
+        "MatchedObjectDescriptor": {
+          "PositionID": "850100200",
+          "PositionTitle": "Electrician",
+          "PositionURI": "https://www.usajobs.gov/job/850100200",
+          "ApplyURI": ["https://www.usajobs.gov/job/850100200/apply"],
+          "PositionLocation": [
+            {
+              "LocationName": "Austin, Texas",
+              "CountryCode": "United States",
+              "CountrySubDivisionCode": "Texas",
+              "CityName": "Austin"
+            }
+          ],
+          "OrganizationName": "Department of the Air Force",
+          "DepartmentName": "Department of the Air Force",
+          "PublicationStartDate": "2026-10-10T00:00:00.0000",
+          "PositionRemuneration": [
+            { "MinimumRange": "28.50", "MaximumRange": "37.10", "RateIntervalCode": "PH" }
+          ],
+          "UserArea": {
+            "Details": {
+              "JobSummary": "Install and maintain electrical systems in federal buildings. This fixture keeps only a short summary."
+            }
+          },
+          "JobCategory": [{ "Name": "Trades", "Code": "47" }]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[Unit]
+Description=CROK GPU gateway (priority lanes + allowlist in front of the shared Ollama)
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+# GATEWAY_TOKEN is caller default. LOCAL_AI_GATEWAY_TOKENS is name=token pairs. See the env example.
+EnvironmentFile=/etc/crok-gpu-gateway.env
+# TLS for LAN callers: server cert + key from /etc/crok-gpu-gateway (root-only), handed to the DynamicUser via credentials.
+LoadCredential=tls.crt:/etc/crok-gpu-gateway/tls.crt
+LoadCredential=tls.key:/etc/crok-gpu-gateway/tls.key
+Environment=GATEWAY_TLS_CERT=%d/tls.crt
+Environment=GATEWAY_TLS_KEY=%d/tls.key
+# Same files the image server uses. Missing until Admin installs the tmpfiles config.
+Environment=CROK_GPU_LOCK=/run/lock/crok-gpu.lock
+Environment=CROK_GPU_LOCK_WAIT=180
+ExecStart=/usr/bin/python3 /opt/crok-gpu-gateway/gateway.py
+DynamicUser=yes
+SupplementaryGroups=crok-gpu
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# The leading dash ignores a path until tmpfiles creates it.
+ReadWritePaths=-/run/lock/crok-gpu.lock -/run/lock/crok-gpu.lock.chat -/run/lock/crok-gpu.lock.eta
+
+[Install]
+WantedBy=multi-user.target

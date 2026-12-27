@@ -1,0 +1,41 @@
+/* Time week view (desktop sheet): readable secondary and disabled text.
+ * Scoped to .time-week so the app palette and other screens are unchanged.
+ * Secondary text is pulled toward the main text color, which darkens it on
+ * light looks and lightens it on dark ones, so it stays clearly above WCAG AA. */
+.time-week {
+  --time-muted: color-mix(in srgb, var(--color-muted) 60%, var(--color-fg));
+}
+.time-week .text-muted:not(:hover),
+.time-week .text-subtle:not(:hover) {
+  color: var(--time-muted);
+}
+.time-week ::placeholder {
+  color: var(--time-muted);
+  opacity: 1;
+}
+/* Warning hints (e.g. "Pick a job, a category and a cost code first."). */
+.time-week .text-warn {
+  color: color-mix(in srgb, var(--color-warn) 55%, var(--color-fg));
+}
+/* Start-time quarters that cannot be picked yet: readable label on a muted
+ * fill, not-allowed cursor, instead of opacity that fades the label out. */
+.time-week .time-slot-off {
+  background-color: var(--color-raised);
+  border-style: dashed;
+  color: var(--time-muted);
+  cursor: not-allowed;
+}
+/* Disabled buttons (Save, Submit week, pinned move handles): full opacity,
+ * readable label, muted fill. */
+.time-week button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+.time-week button:disabled:not([data-testid^="time-panel-move-"]) {
+  background-color: var(--color-raised);
+  border-color: var(--color-border-strong);
+  color: var(--time-muted);
+}
+.time-week button:disabled[data-testid^="time-panel-move-"] {
+  color: var(--time-muted);
+}

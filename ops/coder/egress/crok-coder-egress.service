@@ -1,0 +1,16 @@
+[Unit]
+Description=CROK coder container egress allowlist (the coder container)
+Documentation=file:///root/crok-coder-egress/README.md
+After=network-online.target pve-guests.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# log or enforce. Change with: systemctl edit crok-coder-egress (Environment=CODER_EGRESS_MODE=enforce)
+Environment=CODER_EGRESS_MODE=log
+ExecStart=/bin/sh /root/crok-coder-egress/coder-egress.sh ${CODER_EGRESS_MODE}
+ExecStop=/bin/sh /root/crok-coder-egress/coder-egress.sh off
+
+[Install]
+WantedBy=multi-user.target

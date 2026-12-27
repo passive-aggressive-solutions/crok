@@ -1,0 +1,11 @@
+[Unit]
+Description=Pull a queued receipt onto the 4090 every 20s
+
+[Timer]
+OnBootSec=25s
+OnActiveSec=20s
+OnUnitInactiveSec=20s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

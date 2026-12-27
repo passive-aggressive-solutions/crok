@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pic from '../components/Pic.astro';
+import Cta from '../components/Cta.astro';
+import { company } from '../data/site';
+---
+<Base title="About">
+  <PageHero eyebrow="About" title="An independent-minded controls division." lede="Northline Integration's controls division brings decades of plant-floor experience together with a modern, security-first, open approach to engineering." img="team" />
+  <section>
+    <div class="wrap split">
+      <div><h2>Why this division exists</h2><p>Plants are tired of black-box systems, surprise license renewals and integrators who disappear after launch. The controls division was set up to be the opposite: deep automotive experience, honest engineering, and systems handed over so the plant owns them.</p><p>As part of the sample family of companies, the division can pair controls with the construction and electrical strength behind it, from a single cell to a whole new building.</p></div>
+      <Pic name="scada" alt="Engineers reviewing SCADA screens in a plant control room" sizes="(max-width: 860px) 100vw, 50vw" />
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow eyebrow-dark">Teams</p><h2>Strong, diverse teams, on purpose.</h2><p>Hard problems get solved faster by people who see them differently.</p></div>
+      <div class="grid g3">
+        <div class="card"><div class="card-b"><h3>Mix experience</h3><p>Veterans who have launched plants work beside new engineers, and both teach each other.</p></div></div>
+        <div class="card"><div class="card-b"><h3>Hire wide</h3><p>Technical schools, universities, the trades, the military and career changers. Talent first.</p></div></div>
+        <div class="card"><div class="card-b"><h3>Grow inside</h3><p>Mentors, paid training on real projects and a clear path from technician to lead.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap"><div class="sec-head"><h2>Where we are</h2></div>
+      <div class="grid g2">{company.offices.map(o => <div class="card"><div class="card-b"><span class="code">Office</span><h3>{o.name}, Tennessee</h3><p>{o.address}</p></div></div>)}</div>
+    </div>
+  </section>
+  <Cta />
+</Base>

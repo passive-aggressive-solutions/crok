@@ -1,0 +1,32 @@
+---
+/**
+ * A delivered dashboard embed that fills one of the swap slots. It is a same-origin iframe (the lab CSP allows only
+ * 'self'), lazy-loaded.
+ * From 900 px wide the iframe is rendered at 1600x686 (the dashboard's 21:9 layout, above its 1500 px breakpoint) and
+ * scaled down to the slot width with CSS container units, so the full layout shows on any desktop.
+ * Below 900 px the dashboard stacks vertically and a small inline script sizes the frame to its content
+ * (a CSS height stays as the fallback without script).
+ */
+const { id, file, title } = Astro.props;
+---
+<div class="dash" data-slot={id} data-slot-filled="dash">
+  <iframe src={`/dash/${file}`} title={title} loading="lazy" referrerpolicy="no-referrer"></iframe>
+</div>
+<script is:inline>
+  (function () {
+    if (window.__conceptDashFit) return; window.__conceptDashFit = true;
+    function fit(f) {
+      try {
+        if (f.clientWidth >= 900) { f.style.height = ''; return; }
+        var d = f.contentDocument; if (!d || !d.documentElement) return;
+        f.style.height = 'auto';
+        var h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+        f.style.height = h + 'px';
+      } catch (e) { /* keep the CSS height */ }
+    }
+    function all() { document.querySelectorAll('.dash iframe').forEach(fit); }
+    function hook(f) { f.addEventListener('load', function () { fit(f); setTimeout(function () { fit(f); }, 600); }); }
+    document.querySelectorAll('.dash iframe').forEach(hook);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 120); });
+  })();
+</script>

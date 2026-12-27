@@ -1,0 +1,12 @@
+[Unit]
+Description=CROK storage report (read-only zpool/zfs list)
+After=network-online.target zfs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/crok-storage-report.sh
+# Read-only by design: no writes anywhere on the host.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes

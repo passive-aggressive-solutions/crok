@@ -1,0 +1,16 @@
+[Unit]
+Description=CROK bid score on the 4090 (node1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# CROK_DESK_URL is not set here. The script defaults to https://crok.us.com.
+# /etc/crok-ingest.env can set it. A second desk is CROK_EXTRA_DESK_URL plus
+# CROK_EXTRA_INGEST_TOKEN in that file. When that desk is behind Cloudflare
+# Access, set CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET in that file
+# too. Both halves, or neither. Do not put the values on this unit.
+EnvironmentFile=-/etc/crok-ingest.env
+Environment=GPU_BID_MODEL=qwen2.5:14b
+ExecStart=/usr/bin/python3 /usr/local/bin/crok-gpu-bid.py
+TimeoutStartSec=900

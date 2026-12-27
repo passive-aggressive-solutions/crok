@@ -1,0 +1,23 @@
+Cedar & Slate Water — invented bid packet for tests. Not a real utility.
+
+Project: North Glass Pump Station controls
+Owner: Cedar & Slate Water (fictional)
+Location: Glass Creek, a made-up town
+
+Scope
+- Replace the wet-well level controls and the station PLC.
+- SCADA telemetry to the owner's existing radio, one new remote terminal.
+- Instruments: two level transmitters, one flow meter, three float backups.
+- Panel drawings and a P&ID are included in this text packet.
+- Confined-space entry for the wet well is called out. The permit is the owner's.
+- No site civil, no buildings, no process tanks beyond the existing wet well.
+
+Schedule
+- Submittals in three weeks. Startup in sixteen weeks. Outage of one night.
+
+Commercial
+- Labor is a firm hour count for the panel and the startup crew.
+- Margin is stated against a public bid tab from last season, not a named company.
+- Exclusions: hazardous soil, bypass pumping beyond eight hours, and third-party programming of the owner's master radio.
+
+This packet is synthetic. It names no real shop, client, or person.

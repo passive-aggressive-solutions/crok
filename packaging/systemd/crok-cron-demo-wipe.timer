@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK scheduled job demo-wipe (daily removal of expired industry demos)
+
+[Timer]
+OnCalendar=*-*-* 04:20:00 UTC
+Persistent=true
+Unit=crok-cron@demo-wipe.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ContactTrio from '../components/ContactTrio.astro';
+import Cta from '../components/Cta.astro';
+import { company, values, customers, partners } from '../data/site';
+---
+<Base title="About" description="About the sample company: mission, customers, philosophy and partners.">
+  <PageHero eyebrow="About us" title={'About ' + company.short} lede="Empowering your business with practical automation technology. (Sample copy.)" />
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Our purpose</h2>
+        <p>We help manufacturers overcome their toughest production problems: optimizing automation systems, cutting downtime and raising efficiency. We believe well-engineered controls improve productivity, lower cost and support sustainable growth. (Sample copy.)</p>
+        <p>Founded as a small panel shop, the fictional {company.short} grew by doing the careful work others skipped. (Sample history.)</p>
+      </div>
+      <div class="img"><Placeholder w={800} h={600} label="Company photo placeholder" tone="a" /></div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Satisfied customers</h2><p>We have worked with companies across many industries and earned their trust through reliable delivery. (Placeholder logos below.)</p></div>
+      <div class="logos">{customers.map(c => <div class="logo-ph">{c}</div>)}</div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Our philosophy</h2></div>
+      <div class="values">{values.map(v => <div class="value"><h3>{v.title}</h3><p>{v.text}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Our technology partners</h2><p>Working with leading vendors lets us offer current technology and strong support. (Placeholder logos below.)</p></div>
+      <div class="logos five">{partners.map(c => <div class="logo-ph">{c}</div>)}</div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split rev">
+      <div class="img"><Placeholder w={800} h={600} label="Expertise image placeholder" tone="b" /></div>
+      <div>
+        <h2>Expertise across the plant floor</h2>
+        <ul class="checks">
+          <li>PLC programming across major platforms</li>
+          <li>Robot programming and installation</li>
+          <li>HMI and SCADA development</li>
+          <li>Controls design and motion integration</li>
+        </ul>
+        <p style="margin-top:1.25rem">Every minute counts in production, so we plan for today, tomorrow and the years after. (Sample copy.)</p>
+      </div>
+    </div>
+  </section>
+  <Cta title="Let us look at your line" text="Schedule a free discovery call." />
+  <ContactTrio />
+</Base>

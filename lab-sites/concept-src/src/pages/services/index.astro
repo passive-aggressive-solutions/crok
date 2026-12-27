@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pic from '../../components/Pic.astro';
+import Cta from '../../components/Cta.astro';
+import { services } from '../../data/site';
+---
+<Base title="Services">
+  <PageHero eyebrow="Services" title="What the controls division offers." lede="Six disciplines that cover a plant from the panel to the cloud you do not need. Each one hands over source, drawings and data you own." img="controls" />
+  <section>
+    <div class="wrap grid g2">
+      {services.map(s => (
+        <article class="card"><Pic name={s.img} alt="" sizes="(max-width: 860px) 100vw, 50vw" />
+          <div class="card-b"><span class="code">{s.code}</span><h2 style="font-size:1.5rem">{s.title}</h2><p>{s.lede}</p>
+            <ul class="ticks">{s.offers.slice(0, 3).map(o => <li>{o}</li>)}</ul>
+            <a class="more" href={`/services/${s.slug}/`}>{s.title} in detail →</a></div></article>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

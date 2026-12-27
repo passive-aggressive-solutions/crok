@@ -1,0 +1,11 @@
+/*
+ * Hide Guacamole's connecting / waiting status text on the Windows desktop.
+ * Admin copies this file onto the Guacamole host only after the owner says so.
+ * Do not hide the login form. If sign-in fails, that form must stay visible.
+ */
+
+.client-view .client-status,
+.client-view .client-status .notification-body,
+.client-view .client-status p {
+  display: none;
+}

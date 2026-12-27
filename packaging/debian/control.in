@@ -1,0 +1,16 @@
+Package: crok
+Version: @VERSION@
+Section: web
+Priority: optional
+Architecture: @ARCH@
+Maintainer: CROK <passive-aggressive-solutions@users.noreply.github.com>
+Depends: adduser, ca-certificates, libc6 (>= 2.28), libstdc++6 (>= 10), libgcc-s1
+Recommends: systemd, poppler-utils, libheif-examples
+Suggests: postgresql-16 | postgresql (>= 15)
+Installed-Size: @SIZE@
+Homepage: https://crok.us.com
+Description: construction business suite for builders (self-hosted CROK server)
+ CROK estimates, jobs, time, receipts, approvals and accounting for a
+ construction company, running on your own server. Ships its own Node.js
+ runtime under /opt/crok/node, a systemd unit (crok.service), settings in
+ /etc/crok/crok.env and data under /var/lib/crok.

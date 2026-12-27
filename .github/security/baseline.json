@@ -1,0 +1,206 @@
+{
+  "tools": {
+    "semgrep": "1.185.0",
+    "osvScanner": "2.7.1",
+    "gitleaks": "8.30.1"
+  },
+  "failOn": ["CRITICAL", "HIGH", "ERROR"],
+  "semgrep": [
+    {
+      "severity": "ERROR",
+      "rule": "javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "path": "src/lib/ai-seal.ts",
+      "line": 32,
+      "note": "AES-256-GCM decipher does not set authTagLength. Stored tags are 16 bytes. Changing the call is a follow-up so existing seals still open."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "path": "src/lib/company-archive-format.ts",
+      "line": 162,
+      "note": "AES-256-GCM decipher does not set authTagLength. Stored tags are 16 bytes. Changing the call is a follow-up so existing seals still open."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "path": "src/lib/estimating-workbook-seal.ts",
+      "line": 29,
+      "note": "AES-256-GCM decipher does not set authTagLength. Stored tags are 16 bytes. Changing the call is a follow-up so existing seals still open."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "path": "src/lib/estimating-workbook-seal.ts",
+      "line": 49,
+      "note": "AES-256-GCM decipher does not set authTagLength. Stored tags are 16 bytes. Changing the call is a follow-up so existing seals still open."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "path": "src/lib/mail/vault.server.ts",
+      "line": 30,
+      "note": "AES-256-GCM decipher does not set authTagLength. The tag slice is 16 bytes. Changing the call is a follow-up so stored mailbox credentials still open."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "path": "src/lib/recruit-file-crypto.ts",
+      "line": 27,
+      "note": "AES-256-GCM decipher does not set authTagLength. Stored tags are 16 bytes. Changing the call is a follow-up so existing files still open."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "path": "src/lib/system-mail-secret.ts",
+      "line": 58,
+      "note": "AES-256-GCM decipher does not set authTagLength. Stored tags are 16 bytes. Changing the call is a follow-up so existing seals still open."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+      "path": "ops/coder/skills/webapp-testing/scripts/with_server.py",
+      "line": 71,
+      "note": "Vendored coder skill launches a process with shell=True. Not a shop runtime path. Follow-up."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse",
+      "path": "ops/coder/skills/mcp-builder/scripts/evaluation.py",
+      "line": 14,
+      "note": "Vendored coder skill uses the stdlib XML parser. Not a shop runtime path. Follow-up."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text",
+      "path": "scripts/lan_expense.py",
+      "line": 249,
+      "note": "A table name is interpolated into SQL text. Follow-up to quote the identifier."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text",
+      "path": "scripts/lan_ingest.py",
+      "line": 243,
+      "note": "A table name is interpolated into SQL text. Follow-up to quote the identifier."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "typescript.react.security.react-insecure-request.react-insecure-request",
+      "path": "scripts/preview.mjs",
+      "line": 286,
+      "note": "Loopback preview readiness check. The desk talks to itself on this machine."
+    },
+    {
+      "severity": "ERROR",
+      "rule": "typescript.react.security.react-insecure-request.react-insecure-request",
+      "path": "scripts/rail-offset-layout.test.mjs",
+      "line": 30,
+      "note": "Layout test fetches 127.0.0.1. Not a shop transport."
+    }
+  ],
+  "osv": [
+    {
+      "severity": "HIGH",
+      "id": "GHSA-4r6h-8v6p-xvw6",
+      "package": "xlsx",
+      "version": "0.20.3",
+      "file": "package-lock.json",
+      "summary": "Prototype pollution in the community SheetJS package. No patched community release. Follow-up."
+    },
+    {
+      "severity": "HIGH",
+      "id": "GHSA-5pgg-2g8v-p4x9",
+      "package": "xlsx",
+      "version": "0.20.3",
+      "file": "package-lock.json",
+      "summary": "Regular-expression denial of service in the community SheetJS package. No patched community release. Follow-up."
+    },
+    {
+      "severity": "HIGH",
+      "id": "GHSA-fc5q-39xc-vjpf",
+      "package": "picomatch",
+      "version": "4.0.7",
+      "file": "package-lock.json",
+      "summary": "Transitive lockfile entry. Repeated extglob patterns can stall the event loop. No patched release."
+    }
+  ],
+  "gitleaks": [
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/connectors/xero.test.ts",
+      "line": 13,
+      "note": "False positive. Shared unit-test placeholder."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/connectors/jobnimbus.test.ts",
+      "line": 13,
+      "note": "False positive. Shared unit-test placeholder."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/connectors/procore.test.ts",
+      "line": 13,
+      "note": "False positive. Shared unit-test placeholder."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/connectors/qbo.test.ts",
+      "line": 13,
+      "note": "False positive. Shared unit-test placeholder."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/connectors/qbtime.test.ts",
+      "line": 13,
+      "note": "False positive. Shared unit-test placeholder."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/import-connect-core.test.ts",
+      "line": 23,
+      "note": "False positive. Shared unit-test placeholder."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/mail/settings.test.ts",
+      "line": 100,
+      "note": "False positive. Stand-in verification value in an assertion."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/nav-rail.ts",
+      "line": 215,
+      "note": "False positive. Browser storage key, not a credential."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/auth/preview.ts",
+      "line": 20,
+      "note": "Preview OAuth client constant. The broker stores a hash. Rotation is a follow-up."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "curl-auth-user",
+      "path": "ops/mail/RUNBOOK.md",
+      "line": 66,
+      "note": "False positive. The curl example uses the placeholder password PASS."
+    },
+    {
+      "severity": "HIGH",
+      "rule": "generic-api-key",
+      "path": "src/lib/api/module-api.test.ts",
+      "line": 22,
+      "note": "False positive in git history only. The file is gone. Fingerprint is in .gitleaksignore."
+    }
+  ]
+}

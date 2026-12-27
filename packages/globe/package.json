@@ -1,0 +1,40 @@
+{
+  "name": "@crok/globe",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Shared interactive 3D globe, 2D flat fallback, personal favorites helpers, tracking normalizer, and anonymous landmark viewer element.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.ts",
+    "./element": "./src/element.ts",
+    "./landmarks": "./src/landmarks.ts",
+    "./styles.css": "./src/react/company-map.css"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=0.400.0",
+    "maplibre-gl": ">=5.0.0",
+    "pmtiles": ">=3.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "topojson-client": ">=3.0.0",
+    "world-atlas": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    },
+    "pmtiles": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

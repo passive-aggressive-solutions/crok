@@ -1,0 +1,11 @@
+# Replaces Semgrep's default ignore list. Tests stay in the scan.
+node_modules/
+.cache/
+dist/
+.output/
+.vercel/
+.git/
+ai-map/
+public/
+data/
+package-lock.json

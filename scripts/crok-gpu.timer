@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK GPU heartbeat every 10s from each start
+
+[Timer]
+OnBootSec=10s
+OnUnitActiveSec=10s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

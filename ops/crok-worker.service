@@ -1,0 +1,20 @@
+[Unit]
+Description=CROK background worker
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=crok
+Group=crok
+WorkingDirectory=/opt/crok
+EnvironmentFile=/etc/crok/crok.env
+ExecStart=/usr/bin/node --experimental-strip-types /opt/crok/src/worker/main.ts
+Restart=always
+RestartSec=3
+MemoryMax=2G
+CPUQuota=100%
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

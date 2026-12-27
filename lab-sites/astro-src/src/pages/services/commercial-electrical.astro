@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import ContactTrio from '../../components/ContactTrio.astro';
+import Cta from '../../components/Cta.astro';
+---
+<Base title="Commercial Electrical" description="Sample commercial electrical service page.">
+  <PageHero eyebrow="Services" title="Commercial Electrical" lede="Powering automation, elevating performance. (Sample copy.)" />
+  <section>
+    <div class="wrap split">
+      <div><h2>Commercial Electrical</h2><p>Commercial electrical services built around automation: power distribution, panel work and upgrades that keep your systems running.</p></div>
+      <div class="img"><Placeholder w={800} h={600} label="Commercial Electrical image" tone="a" /></div>
+    </div>
+  </section>
+  <section class="alt"><div class="wrap">
+    <div class="feat">
+      <div class="item"><h3>Installations & Panel Work</h3><p>Custom installations for automation-driven environments.</p><ul class="checks"><li>Control panel design and build</li><li>Power distribution for heavy machinery</li><li>Integration with PLCs and robots</li></ul></div>
+      <div class="item"><h3>Automation & Control Systems</h3><p>Automation solutions that cut downtime.</p><ul class="checks"><li>Custom panels and motor control centers</li><li>PLC and HMI/SCADA integration</li><li>Turnkey design to commissioning</li></ul></div>
+      <div class="item"><h3>Upgrades & Renovations</h3><p>Modernizing electrical infrastructure.</p><ul class="checks"><li>Legacy panel retrofits</li><li>Safety and compliance updates</li><li>Testing and inspection</li></ul></div>
+    </div>
+  </div></section>
+
+  <Cta title="Contact us today" text="Tell us about your project and we will reply within one business day (sample text)." href="/contact/" label="Contact us" />
+  <ContactTrio />
+</Base>

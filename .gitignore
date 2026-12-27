@@ -1,0 +1,44 @@
+node_modules/
+.cache/
+dist/
+.output/
+.vercel/
+.tanstack/
+.nitro/
+.vite/
+*.log
+.DS_Store
+screenshots/
+artifacts/
+data/**
+!data/catalog/
+!data/catalog/**
+__pycache__/
+*.pyc
+
+.grok/
+.project_id
+.node_modules.lock
+.env
+.env.*
+!.env.example
+
+# Packaging output and signing keys (keys never live in the repo)
+packaging/out/
+src/lib/build-info.generated.json
+# Generated agent index. Rebuild with: node scripts/ai-map.mjs
+ai-map/
+# Aider writes these beside the checkout during a job. They are not shop changes.
+.aider.*
+*.key
+*.minisign
+*.sec
+
+# Spreadsheets never go in the repository. Shop estimating workbooks stay private.
+# The only exception is the generated synthetic parity reference (scripts/parity-recalc.mjs).
+*.xlsx
+*.xlsb
+*.xlsm
+*.xls
+*.ods
+!src/lib/parity/fixtures/synthetic-*.xlsx

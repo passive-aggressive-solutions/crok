@@ -1,0 +1,16 @@
+[Unit]
+Description=CROK Mail ingest (Cloudflare Email Worker -> Stalwart)
+After=network-online.target stalwart.service
+
+[Service]
+EnvironmentFile=/etc/crok-mail-ingest.env
+ExecStart=/usr/bin/python3 /usr/local/sbin/crok-mail-ingest.py
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

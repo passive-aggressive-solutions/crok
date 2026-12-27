@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK scheduled job knox-sweep (nightly sealed drop expiry)
+
+[Timer]
+OnCalendar=*-*-* 03:40:00 UTC
+Persistent=true
+Unit=crok-cron@knox-sweep.service
+
+[Install]
+WantedBy=timers.target

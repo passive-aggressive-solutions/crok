@@ -1,0 +1,29 @@
+[
+  {
+    "id": "2a55d6c9-c564-443a-be3e-a3851db5a93b",
+    "text": "Account executive",
+    "categories": {
+      "commitment": "Permanent",
+      "department": "Sales",
+      "location": "New York, NY",
+      "team": "Commercial",
+      "allLocations": ["New York, NY"]
+    },
+    "country": "US",
+    "workplaceType": "hybrid",
+    "createdAt": 1760000000000,
+    "hostedUrl": "https://jobs.lever.co/spotify/2a55d6c9-c564-443a-be3e-a3851db5a93b",
+    "applyUrl": "https://jobs.lever.co/spotify/2a55d6c9-c564-443a-be3e-a3851db5a93b/apply",
+    "descriptionPlain": "Talk with customers about the product. This fixture is a short plain summary, not a full posting."
+  },
+  {
+    "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+    "text": "London analyst",
+    "categories": { "location": "London", "department": "Finance" },
+    "country": "GB",
+    "workplaceType": "onsite",
+    "createdAt": 1760000000000,
+    "hostedUrl": "https://jobs.lever.co/spotify/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+    "descriptionPlain": "Works in London."
+  }
+]

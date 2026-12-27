@@ -1,0 +1,64 @@
+# CROK with PostgreSQL 16.
+# Copy .env.example to .env, set BETTER_AUTH_SECRET and POSTGRES_PASSWORD, then:
+#   docker compose up --build
+#
+# Secrets stay in .env. Nothing in this file is a real password or an internal address.
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crok
+      POSTGRES_DB: crok
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - crok-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crok -d crok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      CROK_DATA_DIR: /var/lib/crok
+      DATABASE_URL: postgresql://crok:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/crok
+    ports:
+      - "3000:3000"
+    volumes:
+      - crok-data:/var/lib/crok
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Optional virus scanner. CROK scans uploads through a local unix socket
+  # (CLAMD_SOCKET) or an authenticated scanner URL (CLAMAV_URL). Do not set
+  # CLAMD_HOST or CLAMD_PORT: a network clamd port has no authentication, and
+  # uploads stay closed while either is set. A shared socket needs a volume
+  # mounted into both containers, which this file does not create.
+  #
+  # clamav:
+  #   image: clamav/clamav:stable
+  #   restart: unless-stopped
+  #   volumes:
+  #     - clamav-db:/var/lib/clamav
+
+  # Optional object storage. CROK stores files under CROK_DATA_DIR by default,
+  # so MinIO is not required.
+  #
+  # minio:
+  #   image: minio/minio
+  #   command: server /data
+  #   volumes:
+  #     - minio-data:/data
+
+volumes:
+  crok-db:
+  crok-data:

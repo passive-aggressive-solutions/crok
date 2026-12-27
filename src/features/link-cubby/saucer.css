@@ -1,0 +1,39 @@
+.ksk-root{position:fixed;inset:0;z-index:2147482000;outline:none;--ksk-rim-a:#fff;--ksk-rim-b:#d7dde6;--ksk-rim-c:var(--knapsack-rim,#aab4c3);--ksk-face-a:#f4f6fa;--ksk-face-b:#d5dbe4;--ksk-face-c:#a9b3c2;--ksk-hub-ring:#8892a3;--ksk-tray:var(--knapsack-bay-bg,#ffffffee);--ksk-ink:var(--knapsack-bay-ink,#1d2533);--ksk-line:var(--knapsack-bay-border,#d5dbe4);--ksk-shadow:var(--knapsack-shadow,0 12px 30px #0003);--ksk-glow:var(--knapsack-glow,#3b95e0);--ksk-sel:var(--knapsack-beam,#3b95e022);--ksk-pin:var(--knapsack-pin,#f0a624)}
+.dark .ksk-root,[data-theme=dark] .ksk-root{--ksk-rim-a:#e9edf3;--ksk-rim-b:#9aa4b4;--ksk-rim-c:var(--knapsack-rim,#6c7688);--ksk-face-a:#cfd5df;--ksk-face-b:#9aa3b3;--ksk-face-c:#6b7587;--ksk-hub-ring:#4b5566;--ksk-tray:var(--knapsack-bay-bg,#151b26ee);--ksk-ink:var(--knapsack-bay-ink,#e8edf5);--ksk-line:var(--knapsack-bay-border,#2e3747)}
+.ksk-scrim{position:absolute;inset:0;background:transparent}
+.ksk-craft-wrap{position:absolute;filter:drop-shadow(0 18px 30px var(--knapsack-glow,#0004));animation:ksk-in .18s ease-out}
+.ksk-lite .ksk-craft-wrap{filter:none}
+.ksk-craft{display:block}.ksk-bay,.ksk-hub{cursor:pointer}
+.ksk-light{animation:ksk-blink 1.6s ease-in-out infinite}
+.ksk-labels{position:absolute;inset:0;pointer-events:none}
+.ksk-lab{position:absolute;transform:translate(-50%,-50%);font:600 11px/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #0008;white-space:nowrap}
+.ksk-lab b{display:inline-block;margin-right:4px;padding:0 4px;border-radius:4px;background:#0005}
+.ksk-tray{position:absolute;width:290px;max-height:340px;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:var(--ksk-tray);color:var(--ksk-ink);border:1px solid var(--ksk-line);box-shadow:var(--ksk-shadow);animation:ksk-in .18s ease-out}
+.ksk-search{width:100%;padding:5px 8px;border-radius:8px;border:1px solid var(--ksk-line);background:transparent;color:inherit;font-size:13px}
+.ksk-tray-head{font:600 12px system-ui;opacity:.75}
+.ksk-items{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.ksk-item{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:8px;font-size:13px;cursor:pointer}
+.ksk-item.is-sel,.ksk-item:hover{background:var(--ksk-sel);outline:1px solid var(--ksk-glow)}
+.ksk-item.is-lock{opacity:.5;cursor:not-allowed;border:1px dashed var(--ksk-line)}
+.ksk-badge{font-size:10px;padding:1px 5px;border-radius:6px;background:#8892a333;text-transform:uppercase}
+.ksk-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ksk-pin{color:var(--ksk-pin)}.ksk-empty{font-size:12px;opacity:.7;padding:6px}
+.ksk-mute{font-size:11px;opacity:.75;display:flex;gap:4px;align-items:center}
+.ksk-mobile .ksk-scrim{background:#0005}
+.ksk-mobile .ksk-craft-wrap{left:50%;bottom:calc(min(46vh,360px) + 8px);transform:translateX(-50%)}
+.ksk-mobile .ksk-tray{left:0;right:0;bottom:0;width:auto;max-height:46vh;border-radius:16px 16px 0 0}
+.ksk-closing .ksk-craft-wrap,.ksk-closing .ksk-tray{opacity:0;transition:opacity .15s}
+.ksk-still *{animation:none!important;transition:none!important}
+.ksk-lite .ksk-light{animation:none}
+@media (prefers-reduced-motion:reduce){.ksk-root *{animation:none!important;transition:none!important}}
+@keyframes ksk-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes ksk-blink{0%,100%{opacity:1}50%{opacity:.45}}
+.ksk-handle{position:fixed;right:0;top:55%;z-index:2147481000;width:22px;height:54px;border-radius:12px 0 0 12px;border:1px solid #aab4c3;border-right:0;background:radial-gradient(circle at 60% 40%,#fff,#c9d0db 60%,#8f99aa);box-shadow:var(--knapsack-shadow,0 4px 12px #0003);cursor:pointer;padding:0}
+.ksk-handle::after{content:"";position:absolute;left:7px;top:23px;width:8px;height:8px;border-radius:50%;background:var(--knapsack-glow,#3b95e0);box-shadow:0 0 6px var(--knapsack-glow,#3b95e0)}
+@media print{.ksk-handle,.ksk-root{display:none}}
+.ksk-setbtn{font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid var(--ksk-line);background:transparent;color:inherit;cursor:pointer}
+.ksk-hub:focus-visible{outline:3px solid var(--knapsack-glow,#3b95e0)}
+.ksk-root,.ksk-root *{box-sizing:border-box}
+.ksk-tray{font-family:var(--font-sans,system-ui,-apple-system,"Segoe UI",sans-serif)}
+.ksk-tray small{font-size:11px;opacity:.7}
+.ksk-sub{font:600 11px system-ui;opacity:.6;padding:6px 6px 2px;list-style:none}

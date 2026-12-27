@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ContactTrio from '../components/ContactTrio.astro';
+import Cta from '../components/Cta.astro';
+import { company } from '../data/site';
+---
+<Base title="Contact" description="Sample contact page with a working local demo form.">
+  <PageHero eyebrow="Contact" title="Contact us" lede="Expert support for your industrial automation needs. (Sample copy.)" />
+  <section><div class="wrap contact-grid">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Ready to bring your project to life? Send a note and we will reply within one business day. (Sample copy.)</p>
+      <ul class="info-list"><li><b>Phone</b><a href={company.phoneHref}>{company.phone}</a></li><li><b>Email</b><a href={'mailto:'+company.email}>{company.email}</a></li><li><b>Office</b><span>{company.address}</span></li></ul>
+    </div>
+    <form class="card-form" action="#" data-demo>
+      <h2 style="font-size:1.4rem">Send a message</h2>
+      <label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120">
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+      <label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+      <label for="message">How can we help?</label><textarea id="message" name="message" required maxlength="4000"></textarea>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Send message</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p style="font-size:.85rem;color:var(--muted);margin:.8rem 0 0">Demo form: nothing is sent or stored.</p>
+    </form>
+  </div></section>
+  <ContactTrio />
+  <script is:inline>
+  document.querySelectorAll('form[data-demo]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var s=f.querySelector('.status'); s.className='status show';
+      s.textContent='Demo only: this form sends nothing and stores nothing.';
+    });
+  });
+</script>
+</Base>

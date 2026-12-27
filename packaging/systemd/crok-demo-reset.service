@@ -1,0 +1,25 @@
+[Unit]
+Description=CROK demo reset (drop schema, migrate, seed sample data, restart crok)
+After=postgresql.service
+Wants=postgresql.service
+# Only on a demo install (sudo crok setup demo writes this file).
+ConditionPathExists=/etc/crok/demo.conf
+
+[Service]
+Type=oneshot
+User=crok
+Group=crok
+WorkingDirectory=/opt/crok/app
+EnvironmentFile=-/etc/crok/crok.env
+EnvironmentFile=-/etc/crok/env.d/*.env
+Environment=NODE_ENV=production
+# "+" runs these as root; crok is started again even if the reset fails.
+ExecStartPre=+/bin/systemctl stop crok-worker.service
+ExecStartPre=+/bin/systemctl stop crok.service
+ExecStart=/opt/crok/bin/crok-node --experimental-strip-types --no-warnings /opt/crok/app/scripts/demo/reset.mjs
+ExecStopPost=+/bin/systemctl start crok.service
+ExecStopPost=+/bin/systemctl start crok-worker.service
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

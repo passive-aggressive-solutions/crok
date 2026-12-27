@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Render from '../components/Render.astro';
+import Cta from '../components/Cta.astro';
+import { parts } from '../data/site';
+const cats = [...new Set(parts.map(p => p.cat))];
+---
+<Base title="Parts catalog" description="Parts catalog preview: Rockwell-ecosystem automation parts with manuals and previews.">
+  <PageHero eyebrow="Parts catalog · Preview" title="Parts, manuals and previews, in one search." lede="A catalog direction for the controls division: find a part by family or use, open the manual, preview the part and plan spares against your installed base." img="parts" />
+  <section>
+    <div class="wrap">
+      <div class="parts-tools" role="search">
+        <label class="sr-only" for="q">Search parts</label><input id="q" type="search" placeholder="Search: drive, safety, 5580, I/O…" autocomplete="off" />
+        <label class="sr-only" for="cat">Category</label><select id="cat"><option value="">All categories</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
+      </div>
+      <div class="table-wrap">
+        <table class="parts-table" id="parts">
+          <thead><tr><th scope="col">Category</th><th scope="col">Product family</th><th scope="col">Typical use</th><th scope="col">Status</th><th scope="col">Resources</th></tr></thead>
+          <tbody>
+            {parts.map(p => (
+              <tr data-cat={p.cat} data-text={(p.cat + ' ' + p.family + ' ' + p.use).toLowerCase()}>
+                <td>{p.cat}</td><td><b>{p.family}</b></td><td>{p.use}</td><td><span class={'st' + (p.status === 'Legacy' ? ' st-legacy' : '')}>{p.status}</span></td>
+                <td class="act"><a href="#preview" data-demo-link>Manual</a><a href="#preview" data-demo-link>Preview</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p id="none" class="note" hidden>No parts match that search.</p>
+      <p class="note" style="margin-top:1.5rem">Catalog preview with product families only. Manual and preview links are placeholders. Allen-Bradley, Rockwell Automation and the product names shown are trademarks of their owners; no partnership or distributor status is implied.</p>
+    </div>
+  </section>
+  <section class="alt" id="preview">
+    <div class="wrap split">
+      <div><p class="eyebrow eyebrow-dark">Where this goes</p><h2>From "what is this part?" to "it is on the shelf."</h2>
+        <ul class="ticks"><li>Manuals and wiring diagrams linked to every part</li><li>3D previews to check fit before ordering</li><li>Installed-base view: what you run, what is going obsolete</li><li>Spares plans tied to lifecycle support</li></ul></div>
+      <Render id="3d-part-preview" name="3d-part-preview" w={1280} h={960} alt="3D render of DIN-rail controller modules with status lights, mounted on a rail with end stops" />
+    </div>
+  </section>
+  <Cta title="Planning spares or an obsolescence upgrade?" />
+  <script is:inline>
+    (function(){var q=document.getElementById('q'),c=document.getElementById('cat'),rows=[].slice.call(document.querySelectorAll('#parts tbody tr')),none=document.getElementById('none');
+    function f(){var t=q.value.trim().toLowerCase(),k=c.value,n=0;rows.forEach(function(r){var ok=(!k||r.dataset.cat===k)&&(!t||r.dataset.text.indexOf(t)>-1);r.hidden=!ok;if(ok)n++;});none.hidden=n>0;}
+    q.addEventListener('input',f);c.addEventListener('change',f);})();
+  </script>
+</Base>

@@ -1,0 +1,35 @@
+# Example keys for the llama-swap config on the GPU container. Merge them into the live
+# file (often /etc/crok-llama-swap/config.yaml — use the path the unit already
+# loads). Do not commit the live file. It has model paths and no tokens.
+#
+# glm-4.5-air-q4 is partly in RAM. The first completion can sit silent for
+# about 20 minutes. llama-server's default read/write timeout cuts that stream.
+# --sse-ping-interval keeps the gateway's upstream from looking idle.
+# disableKeepAlives avoids a 502 on the request that follows a stream.
+#
+# Match --ctx-size to GATEWAY_LLAMASWAP_CONTEXT and to the OpenCode limit
+# (65536 context, 16384 output). A smaller host context must be written in
+# both places or OpenCode will compact against the wrong window.
+
+models:
+  glm-4.5-air-q4:
+    # cmd: llama-server --host 127.0.0.1 --port ${PORT} -m /path/to/glm-4.5-air-q4.gguf --ctx-size 65536 --timeout 3600 --sse-ping-interval 15
+    disableKeepAlives: true
+    timeouts:
+      connect: 30
+      keepalive: 60
+      responseHeader: 0
+      tlsHandshake: 10
+      idleConn: 90
+  qwen3-coder-30b-q4:
+    # cmd: llama-server --host 127.0.0.1 --port ${PORT} -m /path/to/qwen3-coder-30b-q4.gguf --ctx-size 65536 --timeout 3600 --sse-ping-interval 15
+    disableKeepAlives: true
+    timeouts:
+      responseHeader: 0
+      keepalive: 60
+  qwen3-coder-480b-udq2:
+    # cmd: llama-server --host 127.0.0.1 --port ${PORT} -m /path/to/qwen3-coder-480b-udq2.gguf --ctx-size 65536 --timeout 3600 --sse-ping-interval 15
+    disableKeepAlives: true
+    timeouts:
+      responseHeader: 0
+      keepalive: 60

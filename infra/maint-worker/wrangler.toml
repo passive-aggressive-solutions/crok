@@ -1,0 +1,79 @@
+# CROK scheduled-maintenance Worker. Off by default. Not deployed by merge.
+# account_id and API tokens are not stored here. Ops supplies the account
+# at deploy time (CLOUDFLARE_ACCOUNT_ID or wrangler deploy --account-id).
+# Secrets stay out of this file: set MAINT_BYPASS with `wrangler secret put`.
+
+name = "crok-maint"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+
+[vars]
+MAINT_FORCE = "off"
+MAINT_ETA = ""
+
+# Import the maintenance page as a text module.
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = false
+
+# Routes on zone crok.us.com. Do not add staging.crok.us.com,
+# rtc.crok.us.com, or windows.crok.us.com.
+# staging stays on its own origin. rtc (video calls) and windows
+# (Windows desktop) are excluded and fail plainly if their origins are down.
+[[routes]]
+pattern = "crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "www.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "app.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "careers.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "ai.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "office.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "files.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "report.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "crm.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "account.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "traccar.crok.us.com/*"
+zone_name = "crok.us.com"
+
+[[routes]]
+pattern = "gps.crok.us.com/*"
+zone_name = "crok.us.com"
+
+# Observability is on. Request and response body logging is not enabled,
+# and this Worker does not log bodies, cookies, or Authorization headers.
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true

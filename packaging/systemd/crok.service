@@ -1,0 +1,43 @@
+[Unit]
+Description=CROK (Node server)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=crok
+Group=crok
+WorkingDirectory=/opt/crok/app
+EnvironmentFile=-/etc/crok/crok.env
+EnvironmentFile=-/etc/crok/env.d/*.env
+Environment=NODE_ENV=production
+# Safety net after crok update has already migrated. A failure here refuses to
+# start this process. crok update migrates before install so a failed migration
+# never gets this far and the previous version keeps running.
+# "+" runs the migrate as root so it can read /etc/crok/migrate.url. The app
+# process stays user crok and does not receive the owner login.
+ExecStartPre=+/opt/crok/lib/migrate-pre.sh
+ExecStart=/opt/crok/bin/crok-node /opt/crok/app/.output/server/index.mjs
+Restart=on-failure
+RestartSec=5
+# The process handles SIGTERM and exits within about 10s. This is the backstop.
+TimeoutStopSec=60
+KillSignal=SIGTERM
+KillMode=control-group
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0027
+ReadWritePaths=/var/lib/crok /var/log/crok
+StateDirectory=crok
+LogsDirectory=crok
+
+[Install]
+WantedBy=multi-user.target

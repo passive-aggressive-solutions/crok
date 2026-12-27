@@ -1,0 +1,11 @@
+{
+  "name": "@crok/module-host",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Minimal typed host contract for mounting shared CROK UI modules across web hosts.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "sideEffects": false
+}

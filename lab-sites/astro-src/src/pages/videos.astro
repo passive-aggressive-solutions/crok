@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ContactTrio from '../components/ContactTrio.astro';
+import Cta from '../components/Cta.astro';
+import { videos } from '../data/site';
+---
+<Base title="Videos" description="Sample video library page.">
+  <PageHero eyebrow="Video library" title="See automation in action" lede="Short demonstrations of robot cells, panels and operator screens. (Placeholder tiles; no real videos in this demo.)" />
+  <section><div class="wrap">
+    <div class="sec-head"><h2>Explore our video library</h2><p>In production this grid would hold self-hosted video files or privacy-friendly embeds.</p></div>
+    <div class="videos">{videos.map(v => (
+      <figure class="video" style="margin:0"><div class="thumb"><Placeholder w={640} h={360} label={v.title} tone={v.tone} /><span class="play" aria-hidden="true"></span><span class="len">{v.len}</span></div><figcaption><h3>{v.title}</h3></figcaption></figure>
+    ))}</div>
+  </div></section>
+  <Cta />
+  <ContactTrio />
+</Base>

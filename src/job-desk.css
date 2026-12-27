@@ -1,0 +1,27 @@
+/* Job page only. No JS. Left rail scrolls; folder board stays on screen. */
+@media (min-width: 1024px) {
+  main:has(h1.font-display) ul.divide-y.overflow-hidden.rounded-xl {
+    max-height: calc(100dvh - var(--app-header, 9rem) - 11rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  main:has(h1.font-display) .mt-4.grid > section {
+    position: sticky;
+    top: calc(var(--app-header, 0px) + 7.5rem);
+    max-height: calc(100dvh - var(--app-header, 9rem) - 8rem);
+    overflow-y: auto;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  main:has(h1.font-display) ul.divide-y.overflow-hidden.rounded-xl {
+    max-height: 42vh;
+    overflow-y: auto;
+  }
+}
+
+/* Folders tab belongs under Settings. Hide the leftover page tab. */
+main .sticky .mt-3.flex.gap-1.border-b > button:nth-child(3) {
+  display: none;
+}

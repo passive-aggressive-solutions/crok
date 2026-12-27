@@ -1,0 +1,15 @@
+[Unit]
+Description=CROK scheduled job %i
+After=crok.service
+ConditionPathExists=|/etc/crok/crok.env
+ConditionPathExists=|/etc/crok/env.d
+
+[Service]
+Type=oneshot
+User=crok
+Group=crok
+ExecStart=/opt/crok/bin/crok cron %i
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

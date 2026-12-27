@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Link Cubby — 3D drawer cabinet. Pure CSS 3D (perspective + preserve-3d); no WebGL.
+   JS drives three numbers via CSS custom properties; everything else is calc():
+     --e  overlay entrance 0→1        (on .lcubby-overlay)
+     --p  per-drawer slide, spring    (on .lcubby-cell; ~1.1 overshoot, 0 closed)
+     --px/--py  pointer parallax -1…1 (on .lcubby-cabinet)
+   All classes are prefixed `lcubby-` so they do not collide with My Files.
+   ========================================================================== */
+
+/* ---- materials / themes -------------------------------------------------- */
+[data-lcubby-theme] {
+  --tex-wood: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='560' height='380'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.085' numOctaves='5' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.06  0 0 0 0 0.025  0 0 0 0 0.01  2.1 0 0 0 -0.62'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --tex-wood-fine: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.6' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.04  0 0 0 0 0.02  0 0 0 0 0.01  1.4 0 0 0 -0.5'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --tex-metal: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><filter id='f' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.0008 1.1' numOctaves='2' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.32 0 0 0 -0.09'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+
+[data-lcubby-theme="walnut"] {
+  --acc-h: 36;
+  --front-bg:
+    linear-gradient(180deg, rgba(255, 214, 160, 0.13) 0%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.3) 100%),
+    var(--tex-wood),
+    linear-gradient(180deg, #96603a, #744429 70%, #5f3520);
+  --frame-bg:
+    linear-gradient(180deg, rgba(255, 200, 140, 0.08), rgba(0, 0, 0, 0.4)),
+    var(--tex-wood-fine),
+    linear-gradient(#48290f, #301a0b);
+  --shell-bg: linear-gradient(180deg, rgba(255, 210, 150, 0.2), rgba(255, 210, 150, 0.04)), var(--tex-wood), #5a3722;
+  --inner-light: #c79c68;
+  --inner-dark: #4a3118;
+  --inner-bg: var(--tex-wood-fine);
+  --bevel-hi: rgba(255, 226, 180, 0.38);
+  --bevel-lo: rgba(0, 0, 0, 0.65);
+  --handle: linear-gradient(180deg, #fff4c9 0%, #f0cd78 16%, #b8872c 50%, #6f4d14 80%, #d2a84e 100%);
+  --handle-post: linear-gradient(90deg, #3d2a0c, #a67c2c 45%, #3d2a0c);
+  --label-ink: 82%;
+  --panel-bg: linear-gradient(160deg, rgba(255, 238, 215, 0.13), rgba(255, 238, 215, 0.04)), rgba(24, 17, 12, 0.62);
+  --halo: 255, 205, 140;
+}
+[data-lcubby-theme="carbon"] {
+  --acc-h: 190;
+  --front-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.35) 100%),
+    var(--tex-metal),
+    linear-gradient(180deg, #484d57, #2d3139 60%, #1f2228);
+  --frame-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.45)),
+    var(--tex-metal),
+    linear-gradient(#171a1f, #0d0f12);
+  --shell-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02)), var(--tex-metal), #2a2e35;
+  --inner-light: #2a2f37;
+  --inner-dark: #07090b;
+  --inner-bg: var(--tex-metal);
+  --bevel-hi: rgba(255, 255, 255, 0.34);
+  --bevel-lo: rgba(0, 0, 0, 0.75);
+  --handle: linear-gradient(180deg, #ffffff 0%, #d4dae3 18%, #8b93a1 50%, #4b515c 80%, #c4cbd6 100%);
+  --handle-post: linear-gradient(90deg, #2b2f36, #99a1ae 45%, #2b2f36);
+  --label-ink: 75%;
+  --panel-bg: linear-gradient(160deg, rgba(190, 225, 255, 0.12), rgba(190, 225, 255, 0.03)), rgba(10, 13, 18, 0.66);
+  --halo: 120, 215, 255;
+}
+
+/* ---- overlay shell ------------------------------------------------------- */
+.lcubby-overlay {
+  --e: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  color: #f2ebe3;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  opacity: clamp(0, calc(var(--e) * 4), 1);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lcubby-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 25%, rgba(var(--halo), 0.1), transparent 60%),
+    radial-gradient(ellipse at 50% 40%, rgba(14, 12, 12, 0.7), rgba(3, 3, 5, 0.94));
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+.lcubby-spot {
+  position: absolute;
+  left: 50%;
+  top: -18%;
+  width: 90vmin;
+  height: 90vmin;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(var(--halo), 0.3), rgba(var(--halo), 0.08) 55%, transparent);
+  opacity: calc(var(--e) * 1);
+  pointer-events: none;
+}
+.lcubby-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 4px;
+  pointer-events: none;
+  transform: translateY(calc((1 - var(--e)) * -16px));
+}
+.lcubby-header > * { pointer-events: auto; }
+.lcubby-brand { display: flex; align-items: center; gap: 12px; }
+.lcubby-brand h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; }
+.lcubby-brand p { margin: 2px 0 0; font-size: 12px; opacity: 0.6; letter-spacing: 0.04em; }
+.lcubby-brand-mark {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 22px;
+  background: linear-gradient(145deg, hsl(var(--acc-h) 90% 62%), hsl(var(--acc-h) 80% 38%));
+  color: #1b1208;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 20px hsl(var(--acc-h) 90% 50% / 0.35);
+}
+.lcubby-header-actions { display: flex; gap: 8px; }
+.lcubby-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 20px;
+  padding: 0 24px 8px;
+  pointer-events: none;
+}
+.lcubby-main > * { pointer-events: auto; }
+.lcubby-area { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.lcubby-area > * { pointer-events: none; }
+.lcubby-hint { position: relative; text-align: center; font-size: 12px; opacity: 0.5; margin: 0 0 12px; letter-spacing: 0.03em; pointer-events: none; }
+.lcubby-hint kbd, .lcubby-menu-hint { font: 600 11px ui-monospace, monospace; padding: 2px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12); }
+@media (max-width: 1000px) {
+  .lcubby-main { flex-direction: column; }
+  .lcubby-inspector { width: 100% !important; max-height: 42% !important; }
+}
+
+/* ---- buttons / glass ----------------------------------------------------- */
+.lcubby-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px;
+  font: 600 12.5px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.02em; color: #f4ece2; cursor: pointer;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.lcubby-btn svg { font-size: 16px; }
+.lcubby-btn:hover { transform: translateY(-1px); background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)); }
+.lcubby-btn:active { transform: translateY(1px) scale(0.98); }
+.lcubby-btn:focus-visible, .lcubby-icon-btn:focus-visible, .lcubby-row-main:focus-visible, .lcubby-card:focus-visible, .lcubby-ghost:focus-visible, .lcubby-overview button:focus-visible, .lcubby-menu-item:focus-visible, .lcubby-input:focus-visible, .lcubby-move:focus-visible {
+  outline: 2px solid hsl(var(--acc-h) 95% 65%); outline-offset: 2px;
+}
+.lcubby-btn-icon { width: 36px; padding: 0; justify-content: center; }
+.lcubby-btn-sm { height: 30px; width: 30px; }
+.lcubby-btn-wide { width: 100%; justify-content: center; margin-top: 14px; }
+.lcubby-btn-primary {
+  color: #1d1308; border-color: hsl(var(--acc-h) 90% 70% / 0.7);
+  background: linear-gradient(180deg, hsl(var(--acc-h) 95% 70%), hsl(var(--acc-h) 85% 50%));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px hsl(var(--acc-h) 90% 50% / 0.35);
+}
+.lcubby-btn-primary:hover { background: linear-gradient(180deg, hsl(var(--acc-h) 100% 76%), hsl(var(--acc-h) 90% 55%)); }
+.lcubby-btn-danger { background: linear-gradient(180deg, #ff8a7a, #d63b2b); color: #fff; border-color: rgba(255, 150, 130, 0.6); }
+.lcubby-icon-btn { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; border: 0; background: transparent; color: rgba(255, 255, 255, 0.55); cursor: pointer; font-size: 16px; transition: 0.15s; }
+.lcubby-icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+.lcubby-inspector {
+  width: 360px; align-self: center; max-height: min(660px, 100%); display: flex; flex-direction: column; overflow: hidden; border-radius: 20px;
+  background: var(--panel-bg); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateX(calc((1 - var(--e)) * 50px));
+  -webkit-user-select: text; user-select: text;
+}
+.lcubby-panel-body { display: flex; flex-direction: column; min-height: 0; padding: 18px; gap: 12px; overflow: hidden; }
+.lcubby-panel-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.03em; }
+.lcubby-muted { margin: 0; font-size: 12.5px; opacity: 0.6; }
+.lcubby-panel-head { display: flex; align-items: center; gap: 10px; }
+.lcubby-rename { position: relative; flex: 1; display: block; }
+.lcubby-rename input {
+  width: 100%; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 6px 30px 6px 8px;
+  font: 700 18px/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.02em; color: inherit; outline: none; transition: 0.15s;
+}
+.lcubby-rename input:hover { background: rgba(255, 255, 255, 0.07); }
+.lcubby-rename input:focus { background: rgba(0, 0, 0, 0.3); border-color: hsl(var(--acc-h) 90% 65% / 0.7); }
+.lcubby-rename-icon { position: absolute; right: 8px; top: 50%; translate: 0 -50%; opacity: 0.4; pointer-events: none; font-size: 14px; }
+.lcubby-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+.lcubby-empty { padding: 22px 12px; text-align: center; font-size: 12.5px; opacity: 0.55; border: 1.5px dashed rgba(255, 255, 255, 0.2); border-radius: 12px; }
+.lcubby-row { display: flex; align-items: center; gap: 4px; padding: 5px 6px 5px 2px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.07); transition: background 0.15s, transform 0.15s; animation: lcubby-row-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.lcubby-row:hover { background: rgba(255, 255, 255, 0.1); transform: translateX(2px); }
+.lcubby-row:nth-child(2) { animation-delay: 0.04s; } .lcubby-row:nth-child(3) { animation-delay: 0.08s; } .lcubby-row:nth-child(4) { animation-delay: 0.12s; } .lcubby-row:nth-child(n+5) { animation-delay: 0.16s; }
+.lcubby-grip { cursor: grab; opacity: 0.3; font-size: 18px; display: grid; place-items: center; width: 14px; }
+.lcubby-row:hover .lcubby-grip { opacity: 0.7; }
+.lcubby-row-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 4px; background: transparent; border: 0; border-radius: 9px; color: inherit; cursor: pointer; }
+.lcubby-chip { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; font-size: 17px; color: hsl(var(--hue) 90% 78%); background: hsl(var(--hue) 60% 40% / 0.28); box-shadow: inset 0 0 0 1px hsl(var(--hue) 80% 65% / 0.35); }
+.lcubby-row-title { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lcubby-row-url { display: block; font: 11px ui-monospace, SFMono-Regular, monospace; opacity: 0.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.lcubby-row-ext { opacity: 0; font-size: 14px; transition: 0.15s; }
+.lcubby-row:hover .lcubby-row-ext { opacity: 0.7; }
+.lcubby-tag { margin-right: 6px; font-style: normal; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); opacity: 0.75; vertical-align: 0; }
+.lcubby-move { width: 28px; height: 28px; opacity: 0; font-size: 0; border-radius: 8px; border: 0; background: rgba(255, 255, 255, 0.08) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'><path d='M5 12h14M13 6l6 6-6 6'/></svg>") center/14px no-repeat; color: #fff; cursor: pointer; appearance: none; transition: 0.15s; }
+.lcubby-row:hover .lcubby-move, .lcubby-move:focus-visible { opacity: 0.9; }
+.lcubby-move option { font-size: 13px; color: #111; }
+.lcubby-actions { display: flex; gap: 8px; align-items: center; padding-top: 4px; }
+.lcubby-form { display: flex; flex-direction: column; gap: 8px; }
+.lcubby-input { width: 100%; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(0, 0, 0, 0.32); color: #fff; font: 13px ui-sans-serif, system-ui, sans-serif; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); }
+.lcubby-input::placeholder { color: rgba(255, 255, 255, 0.4); }
+select.lcubby-input option { color: #111; }
+.lcubby-error { margin: 0; color: #ff9d8f; font-size: 12px; }
+.lcubby-overview { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.lcubby-overview button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid transparent; color: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+.lcubby-overview button:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.15); }
+@keyframes lcubby-row-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+/* ---- LEDs ---------------------------------------------------------------- */
+.lcubby-led {
+  --hue: 36;
+  flex: none; width: 7px; height: 7px; border-radius: 50%;
+  background: hsl(var(--hue) 95% 64%);
+  box-shadow: 0 0 5px hsl(var(--hue) 100% 62% / 0.95), 0 0 calc(10px + var(--pp, 0) * 10px) hsl(var(--hue) 100% 58% / calc(0.45 + var(--pp, 0) * 0.45));
+}
+.lcubby-led-lg { width: 10px; height: 10px; }
+
+/* ---- 3D scene ------------------------------------------------------------ */
+.lcubby-cabinet { pointer-events: none; }
+.lcubby-cabinet * { pointer-events: auto; }
+.lcubby-cards, .lcubby-cav, .lcubby-cast, .lcubby-shell, .lcubby-piece, .lcubby-crown, .lcubby-box, .lcubby-floor-led, .lcubby-front-top, .lcubby-ground { pointer-events: none; }
+.lcubby-fit { transform-origin: 50% 50%; flex: none; }
+.lcubby-fitbox { position: relative; }
+.lcubby-ground {
+  position: absolute; left: 0; bottom: -46px; height: 80px;
+  background: radial-gradient(ellipse 52% 50% at 50% 50%, rgba(0, 0, 0, 0.8), transparent 72%);
+  filter: blur(6px);
+  opacity: var(--e);
+}
+.lcubby-stage { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% -20%; }
+.lcubby-cabinet {
+  --ce: clamp(0, calc(var(--e) * 1.5), 1);
+  position: absolute; left: 0; top: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 55%;
+  transform:
+    translate3d(0, calc((1 - var(--ce)) * 70px), calc((1 - var(--ce)) * -420px))
+    rotateX(calc(-9deg - var(--look, 0) * 13deg + var(--py, 0) * 2deg + (1 - var(--ce)) * 38deg))
+    rotateY(calc(-1deg + var(--px, 0) * 4deg));
+}
+.lcubby-piece { position: absolute; background: var(--frame-bg); background-size: auto, 300px 200px, auto; }
+.lcubby-piece {
+  box-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -1px 0 var(--bevel-lo), inset 1px 0 0 rgba(255, 255, 255, 0.07), inset -1px 0 0 rgba(0, 0, 0, 0.5);
+}
+.lcubby-piece-rail { box-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -3px 5px rgba(0, 0, 0, 0.55), inset 0 -1px 0 var(--bevel-lo); }
+.lcubby-piece-plinth { background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.55)), var(--frame-bg); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--bevel-hi); }
+.lcubby-piece-div, .lcubby-piece-stile { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 1px 1px 0 rgba(255, 255, 255, 0.1); }
+.lcubby-shell { position: absolute; backface-visibility: hidden; background: var(--shell-bg); background-size: auto, 560px 380px, auto; }
+.lcubby-shell-top { transform-origin: 50% 100%; transform: rotateX(90deg); background: linear-gradient(0deg, rgba(0,0,0,0.0), rgba(255,255,255,0.12)), var(--shell-bg); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55); }
+.lcubby-shell-left { transform-origin: 100% 50%; transform: rotateY(-90deg); filter: brightness(0.5); }
+.lcubby-shell-right { transform-origin: 0 50%; transform: rotateY(90deg); filter: brightness(0.38); }
+.lcubby-crown { position: absolute; left: 0; top: 0; height: 34px; display: grid; place-items: center; pointer-events: none; transform: translateZ(0.5px); }
+.lcubby-crown span { font: 700 10px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.9em; padding-left: 0.9em; color: hsl(var(--acc-h) 50% 68% / 0.75); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.9), 0 -1px 0 rgba(255, 255, 255, 0.12); }
+
+/* cell = one opening in the cabinet with a real 3D cavity behind it */
+.lcubby-cell {
+  --p: 0;
+  --pp: clamp(0, var(--p), 1);
+  --t: clamp(0, calc(var(--e) * 1.9 - var(--i, 0) * 0.14), 1);
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: translate3d(0, calc((1 - var(--t)) * 70px), calc((1 - var(--t)) * -300px)) rotateX(calc((1 - var(--t)) * -28deg));
+  opacity: var(--t);
+}
+.lcubby-cav { position: absolute; }
+.lcubby-cav-back { inset: 0; transform: translateZ(-216px); background: radial-gradient(ellipse at 50% 30%, #1a130e, #030202); }
+.lcubby-cav-left { left: 0; top: 0; width: 216px; height: 100%; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, #241810, #050403); box-shadow: inset 0 0 30px #000; }
+.lcubby-cav-right { left: 100%; top: 0; width: 216px; height: 100%; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, #1b1109, #030201); box-shadow: inset 0 0 30px #000; }
+.lcubby-cav-top { left: 0; top: 0; width: 100%; height: 216px; transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(180deg, #120b07, #020101); }
+.lcubby-cav-bottom { left: 0; top: 100%; width: 100%; height: 216px; transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(180deg, #2c1c11, #050302); box-shadow: inset 0 0 26px #000; }
+[data-lcubby-theme="carbon"] .lcubby-cav-left, [data-lcubby-theme="carbon"] .lcubby-cav-right, [data-lcubby-theme="carbon"] .lcubby-cav-bottom { background: linear-gradient(90deg, #1b1f26, #030405); }
+[data-lcubby-theme="carbon"] .lcubby-cav-bottom { background: linear-gradient(180deg, #232830, #030405); }
+.lcubby-cast {
+  position: absolute; left: -10px; top: 100%; width: calc(100% + 20px); height: 90px; pointer-events: none;
+  transform: translateZ(1px) translateY(calc(max(0, var(--p)) * 6px)) scaleX(calc(0.9 + var(--pp) * 0.12));
+  background: radial-gradient(ellipse 58% 100% at 50% 0, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  opacity: var(--pp);
+}
+
+/* drawer = front + open-top box, slides along +Z */
+.lcubby-drawer {
+  position: absolute; left: 4px; top: 4px; width: calc(100% - 8px); height: calc(100% - 8px);
+  transform-style: preserve-3d;
+  transform: translateZ(calc(2px + max(0, var(--p)) * 172px)); /* +2px keeps the front clearly in front of the cabinet plane (hit-testing / z-fighting) */
+  transition: translate 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.lcubby-cell[data-open="false"] .lcubby-drawer:has(.lcubby-front:hover) { translate: 0 -2px 12px; }
+.lcubby-box { position: absolute; background-size: 300px 200px; }
+.lcubby-box-left, .lcubby-box-right { top: 16px; width: 205px; height: calc(100% - 32px); transform-origin: 0 50%; transform: rotateY(90deg); }
+.lcubby-box-left { left: 7px; background: linear-gradient(90deg, var(--inner-light), var(--inner-dark)), var(--inner-bg); background-blend-mode: normal; box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.18); }
+.lcubby-box-right { left: calc(100% - 7px); background: linear-gradient(90deg, color-mix(in srgb, var(--inner-light) 82%, #000), var(--inner-dark)); box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.14); }
+.lcubby-box-back { left: 7px; top: 16px; width: calc(100% - 14px); height: calc(100% - 32px); transform: translateZ(-205px); background: linear-gradient(180deg, color-mix(in srgb, var(--inner-light) 55%, #000), var(--inner-dark)); box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6); }
+.lcubby-box-floor { left: 7px; top: calc(100% - 16px); width: calc(100% - 14px); height: 205px; transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(180deg, var(--inner-light), var(--inner-dark)), var(--inner-bg); box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.6); }
+.lcubby-floor-led {
+  --hue: 36;
+  position: absolute; left: 14px; top: calc(100% - 16px); width: calc(100% - 28px); height: 200px; pointer-events: none;
+  transform-origin: 50% 0; transform: rotateX(-90deg) translateZ(-1px);
+  background: radial-gradient(ellipse 70% 62% at 50% 38%, hsl(var(--hue) 100% 62% / 0.5), transparent 72%);
+  opacity: calc(var(--pp) * 0.9);
+}
+
+/* index cards standing in the drawer (stair-stepped so every title peeks out) */
+.lcubby-cards { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.lcubby-cell[data-open="false"] .lcubby-cards { visibility: hidden; transition: visibility 0s 0.35s; }
+.lcubby-cell[data-open="true"] .lcubby-cards { pointer-events: auto; }
+.lcubby-card {
+  --hue: 36; --tilt: 0; --k: 0;
+  position: absolute; left: 18px; top: 0; width: calc(100% - 36px); height: 150px; margin: 0; padding: 0;
+  display: flex; align-items: flex-start; gap: 7px; text-align: left; cursor: pointer; border: 0;
+  border-top: 3px solid var(--card-edge); border-radius: 6px 6px 0 0;
+  background: var(--card-bg); color: var(--card-ink);
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 1px 0 0 rgba(255, 255, 255, 0.18);
+  transform:
+    translate3d(calc(var(--tilt) * 2px), calc((-16px * (var(--k) + 1) - 6px) * var(--pp) + (1 - var(--pp)) * 90px), calc(-30px - var(--k) * 34px))
+    rotateZ(calc(var(--tilt) * 0.45deg));
+  opacity: clamp(0, calc((var(--pp) - 0.2) * 2.5), 1);
+  transition: translate 0.2s cubic-bezier(0.2, 1.5, 0.4, 1), box-shadow 0.2s, filter 0.2s;
+}
+.lcubby-card::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; border-radius: inherit; background: linear-gradient(180deg, transparent 22%, rgba(0, 0, 0, 0.22)); pointer-events: none; }
+.lcubby-card:hover { translate: 0 -9px 8px; filter: brightness(1.08); box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.45), 0 0 18px hsl(var(--hue) 95% 60% / 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+.lcubby-card-icon { margin: 4px 0 0 9px; font-size: 14px; flex: none; color: hsl(var(--hue) 70% 36%); }
+[data-lcubby-theme="carbon"] .lcubby-card-icon { color: hsl(var(--hue) 100% 70%); filter: drop-shadow(0 0 4px hsl(var(--hue) 100% 60%)); }
+.lcubby-card-title { display: block; min-width: 0; margin-top: 4px; padding-right: 10px; font: 700 11.5px/16px ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lcubby-card-ghost { cursor: default; pointer-events: none; border-style: dashed; border-color: rgba(255, 255, 255, 0.35); border-top-style: solid; background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(3px); }
+.lcubby-card-ghost .lcubby-card-title { padding-left: 12px; font-weight: 600; }
+
+/* the drawer front: bevelled, recessed panel, engraved glowing label, brass handle */
+.lcubby-front-top { position: absolute; left: 0; top: 0; width: 100%; height: 16px; transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(180deg, color-mix(in srgb, var(--inner-light) 70%, #fff), var(--inner-light)); border-radius: 5px 5px 0 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.lcubby-front {
+  position: absolute; inset: 0; display: block; margin: 0; padding: 0; border: 0; cursor: pointer; border-radius: 6px; color: inherit; text-align: left;
+  background: var(--front-bg);
+  background-size: auto, 560px 380px, auto;
+  background-position: 0 0, calc(var(--i, 0) * -97px) calc(var(--i, 0) * -61px), 0 0;
+  box-shadow:
+    inset 0 1px 0 var(--bevel-hi), inset 0 -3px 3px var(--bevel-lo), inset 2px 0 1px rgba(255, 255, 255, 0.07), inset -2px 0 2px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(0, 0, 0, 0.75);
+  transition: filter 0.45s, box-shadow 0.3s;
+  outline-offset: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+.lcubby-front:focus-visible { outline: 2px solid hsl(var(--acc-h) 100% 66%); }
+.lcubby-cabinet[data-has-open="true"] .lcubby-cell[data-open="false"] .lcubby-front { filter: brightness(0.6) saturate(0.8); }
+.lcubby-cell[data-dragover="true"] .lcubby-front { filter: brightness(1.35); box-shadow: inset 0 0 0 2px hsl(var(--acc-h) 100% 65%), 0 0 26px hsl(var(--acc-h) 100% 60% / 0.7); }
+.lcubby-front-panel {
+  position: absolute; inset: 11px; border-radius: 3px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.02) 50%, rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 3px 9px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 235, 200, 0.2), 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+.lcubby-label {
+  position: absolute; top: 22px; left: 50%; translate: -50% 0; width: 80%; height: 30px; padding: 0 9px; display: flex; align-items: center; gap: 8px; border-radius: 4px; pointer-events: none;
+  background: linear-gradient(180deg, #060505, #17120e);
+  box-shadow: inset 0 2px 6px #000, 0 1px 0 var(--bevel-hi), 0 0 0 1px rgba(0, 0, 0, 0.85);
+}
+.lcubby-label-text {
+  flex: 1; min-width: 0; font: 700 11.5px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.17em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: hsl(var(--hue, 36) 62% var(--label-ink));
+  text-shadow: 0 0 calc(3px + var(--pp, 0) * 9px) hsl(var(--hue, 36) 100% 60% / calc(0.3 + var(--pp, 0) * 0.55));
+}
+.lcubby-count { flex: none; min-width: 18px; padding: 2px 5px; border-radius: 9px; text-align: center; font: 700 10px/1.2 ui-monospace, monospace; color: hsl(var(--hue, 36) 70% 76%); background: hsl(var(--hue, 36) 60% 30% / 0.35); box-shadow: inset 0 0 0 1px hsl(var(--hue, 36) 80% 60% / 0.3); }
+.lcubby-handle { position: absolute; left: 50%; bottom: 25px; translate: -50% 0; width: 104px; height: 20px; pointer-events: none; }
+.lcubby-handle b { position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 7px; background: var(--handle); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 8px 7px -3px rgba(0, 0, 0, 0.7); transition: filter 0.2s, box-shadow 0.2s; }
+.lcubby-handle i { position: absolute; top: 8px; width: 9px; height: 9px; background: var(--handle-post); border-radius: 0 0 2px 2px; box-shadow: 0 2px 2px rgba(0, 0, 0, 0.5); }
+.lcubby-handle i:first-child { left: 10px; } .lcubby-handle i:last-child { right: 10px; }
+.lcubby-front:hover .lcubby-handle b, .lcubby-front:focus-visible .lcubby-handle b { filter: brightness(1.25) saturate(1.15); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 8px 7px -3px rgba(0, 0, 0, 0.7), 0 0 16px hsl(var(--acc-h) 100% 65% / 0.65); }
+.lcubby-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.55; transition: opacity 0.25s;
+  background:
+    radial-gradient(190px 130px at var(--mx, 30%) var(--my, 5%), rgba(255, 240, 215, 0.3), transparent 70%),
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.1) 44%, transparent 58%);
+  background-size: 100% 100%, 260% 100%; background-position: 0 0, calc(var(--pp, 0) * -90% - 10%) 0; background-repeat: no-repeat;
+  mix-blend-mode: soft-light; }
+.lcubby-front:hover .lcubby-sheen { opacity: 1; }
+
+.lcubby-ghost { position: absolute; inset: 4px; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; border: 1.5px dashed rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.55); font: 700 10.5px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; transition: 0.2s; }
+.lcubby-ghost:hover { color: #fff; border-color: hsl(var(--acc-h) 95% 65%); background: hsl(var(--acc-h) 90% 60% / 0.12); box-shadow: 0 0 24px hsl(var(--acc-h) 95% 60% / 0.25); }
+.lcubby-ghost-plus { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; border: 1.5px solid currentColor; }
+.lcubby-blank { position: absolute; inset: 4px; border-radius: 6px; background: var(--front-bg); background-size: auto, 560px 380px, auto; filter: brightness(0.55); box-shadow: inset 0 1px 0 var(--bevel-hi), inset 0 -3px 3px var(--bevel-lo), 0 0 0 1px #000; }
+
+/* ---- glass context menu --------------------------------------------------- */
+.lcubby-menu {
+  position: fixed; z-index: 2147483100; min-width: 270px; padding: 6px; border-radius: 16px; outline: none; color: #f6efe7;
+  font: 13px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04) 55%), rgba(18, 17, 22, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  transform-origin: 0 0; animation: lcubby-pop 0.22s cubic-bezier(0.2, 1.5, 0.35, 1) backwards;
+}
+/* blur lives on a pseudo-element so the submenu's own blur isn't trapped inside the parent's backdrop root */
+.lcubby-menu::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; backdrop-filter: blur(24px) saturate(1.9); -webkit-backdrop-filter: blur(24px) saturate(1.9); }
+.lcubby-submenu { max-height: 70vh; overflow-y: auto; position: absolute; left: calc(100% + 6px); top: -6px; min-width: 210px; animation-duration: 0.16s; }
+.lcubby-menu-root { -webkit-user-select: none; user-select: none; }
+.lcubby-menu-title { display: flex; align-items: center; gap: 8px; padding: 8px 10px 6px; font: 700 10px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.34em; opacity: 0.55; }
+.lcubby-menu-logo { display: grid; font-size: 14px; }
+.lcubby-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.12s, box-shadow 0.12s; }
+.lcubby-menu-item:hover, .lcubby-menu-item[data-active="true"] { background: linear-gradient(90deg, rgba(255, 190, 110, 0.34), rgba(255, 190, 110, 0.07)); box-shadow: inset 4px 0 0 currentColor, inset 0 0 0 1px rgba(255, 205, 140, 0.32); font-weight: 750; }
+.lcubby-menu-icon { display: grid; font-size: 17px; opacity: 0.9; }
+.lcubby-menu-chev { display: grid; font-size: 14px; opacity: 0.6; }
+.lcubby-menu-hint { opacity: 0.8; }
+.lcubby-menu-foot { margin: 4px 0 2px; padding: 8px 10px 4px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 10.5px; opacity: 0.45; }
+@keyframes lcubby-pop { from { opacity: 0; transform: scale(0.88) translateY(-6px); } }
+
+/* ---- toast ---------------------------------------------------------------- */
+.lcubby-toast-region { position: fixed; z-index: 2147483200; left: 50%; bottom: 28px; translate: -50% 0; pointer-events: none; }
+.lcubby-toast { display: flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; font: 600 13px/1 ui-sans-serif, system-ui, sans-serif; color: #fff; background: rgba(20, 18, 24, 0.7); backdrop-filter: blur(18px) saturate(1.6); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3); animation: lcubby-toast 2.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.lcubby-toast-dot { width: 8px; height: 8px; border-radius: 2px; border: 2px solid currentColor; background: transparent; }
+@keyframes lcubby-toast { 0% { opacity: 0; transform: translateY(16px) scale(0.94); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+
+/* ---- reduced motion: no tilt, no slide-in flourishes, instant state changes -- */
+.lcubby-overlay[data-reduced="true"] *, .lcubby-overlay[data-reduced="true"] *::before, .lcubby-overlay[data-reduced="true"] *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  .lcubby-menu, .lcubby-toast, .lcubby-row { animation-duration: 0.01ms !important; }
+}
+
+/* card palette per finish (declared on the card so --hue resolves per card) */
+[data-lcubby-theme="walnut"] .lcubby-card { --card-bg: linear-gradient(180deg, hsl(var(--hue) 45% 95%), hsl(var(--hue) 30% 86%) 30px, hsl(var(--hue) 22% 76%)); --card-ink: #231a12; --card-edge: hsl(var(--hue) 70% 52%); }
+[data-lcubby-theme="carbon"] .lcubby-card { --card-bg: linear-gradient(180deg, hsl(var(--hue) 40% 22% / 0.96), hsl(var(--hue) 30% 13% / 0.96) 30px, hsl(220 20% 9% / 0.97)); --card-ink: hsl(var(--hue) 80% 90%); --card-edge: hsl(var(--hue) 100% 62%); }
+
+/* glass levels */
+.lcubby-overlay[data-glass="lite"] .lcubby-backdrop,
+.lcubby-overlay[data-glass="off"] .lcubby-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: radial-gradient(ellipse 80% 70% at 50% 25%, rgba(var(--halo), 0.1), transparent 60%), radial-gradient(ellipse at 50% 40%, rgba(14, 12, 12, 0.9), rgba(3, 3, 5, 0.97)); }
+.lcubby-overlay[data-glass="off"] * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+/* A shortcut the person can no longer open. The word is the signal; dimming and a dashed edge only back it up. */
+.lcubby-row[data-locked] { opacity: 0.72; border-style: dashed; border-color: rgba(255, 255, 255, 0.4); }
+.lcubby-row[data-locked] .lcubby-row-main { cursor: not-allowed; }
+.lcubby-row[data-locked] .lcubby-row-title { font-style: italic; font-weight: 500; }
+.lcubby-lock-tag { font-style: normal; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 1; padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; }
+.lcubby-card[data-locked] { border-top-style: dashed; filter: saturate(0.4); }
+.lcubby-card[data-locked] .lcubby-card-title { font-style: italic; text-decoration: underline dotted; }

@@ -1,0 +1,4 @@
+#!/bin/sh
+# CROK server CLI. Usage: crok admin reset-owner [options]
+set -e
+exec node "$(dirname "$(readlink -f "$0")")/crok-admin.mjs" "$@"

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Data in /var/lib/crok is always kept (even on purge). Purge removes settings and the CLI link.
+set -e
+case "$1" in
+  remove) rm -f /usr/bin/crok ;;
+  purge)
+    rm -f /usr/bin/crok
+    rm -f /etc/systemd/system/caddy.service.d/no-environ.conf
+    rmdir /etc/systemd/system/caddy.service.d 2>/dev/null || true
+    rm -rf /etc/crok /var/log/crok
+    echo "CROK data was kept in /var/lib/crok. Remove it by hand if you no longer need it."
+    ;;
+esac
+if [ -d /run/systemd/system ]; then systemctl daemon-reload >/dev/null 2>&1 || true; fi
+exit 0

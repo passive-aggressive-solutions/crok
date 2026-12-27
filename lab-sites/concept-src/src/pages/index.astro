@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Render from '../components/Render.astro';
+import Dash from '../components/Dash.astro';
+import Cta from '../components/Cta.astro';
+import { services, projects } from '../data/site';
+---
+<Base title="Controls for plants that cannot stop">
+  <section class="hero">
+    <Pic name="hero" alt="Robots welding vehicle bodies on an automotive assembly line" eager class="hero-img" sizes="100vw" />
+    <div class="wrap">
+      <p class="eyebrow">Northline Integration · Controls Division</p>
+      <h1>Controls for plants that <em>cannot stop.</em></h1>
+      <p class="lede">Automotive-grade PLC, robotics, vision and edge AI, engineered by people who have lived through launches, and handed over so you own every line of it.</p>
+      <div class="actions"><a class="btn" href="/contact/">Talk to an engineer</a><a class="btn btn-line" href="/services/">What we do</a></div>
+      <div class="proof">
+        <div><b>Plant-floor first</b><span>Built for three-shift automotive lines</span></div>
+        <div><b>Vendor-neutral</b><span>Rockwell depth, open standards everywhere</span></div>
+        <div><b>Security by design</b><span>Segmented, documented, auditable</span></div>
+        <div><b>You own it</b><span>Source, drawings and data, no lock-in</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow eyebrow-dark">What the division offers</p><h2>Six disciplines, one accountable team.</h2><p>From the first I/O list to the last shift of launch support, the same engineers own the result.</p></div>
+      <div class="grid g3">
+        {services.map(s => (
+          <a class="card" href={`/services/${s.slug}/`} style="text-decoration:none;color:inherit">
+            <Pic name={s.img} alt="" sizes="(max-width: 860px) 100vw, 33vw" />
+            <div class="card-b"><span class="code">{s.code}</span><h3>{s.title}</h3><p>{s.short}</p><span class="more">Explore →</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Built for automotive</p>
+        <h2>Launch-tested on truck and SUV lines.</h2>
+        <p class="muted">High-volume final assembly, body shop and material handling is the hardest test a controls team can take. The division is built around that work: tight shutdown windows, model-year changeovers, and plant engineers who need answers at 3 a.m.</p>
+        <ul class="ticks"><li>Shutdown-window cutovers with rollback plans</li><li>House PLC and HMI standards your plant can keep</li><li>Start-up crews through stable production</li><li>Safety design reviewed before the first panel is built</li></ul>
+        <a class="btn" href="/industries/">Industries we serve</a>
+      </div>
+      <Render id="3d-hero-cell" name="3d-hero-cell" w={1280} h={800} alt="3D render of an open-sided robot welding cell: three orange robots around a vehicle body frame on a fixture, with guarding along the sides" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <Pic name="edgeai" alt="Autonomous mower prototype with a camera mast on a test field at sunset" sizes="(max-width: 860px) 100vw, 50vw" />
+      <div>
+        <p class="eyebrow eyebrow-dark">Edge AI Lab</p>
+        <h2>AI that runs next to the machine, not in someone else's cloud.</h2>
+        <p>The division's R&amp;D platform is an autonomous commercial mower: an embedded ML system-on-chip, PoE global-shutter cameras and a hardware safety chain the model can never override. Everything learned there goes into inspection, guidance and autonomy work for plants.</p>
+        <ul class="ticks"><li>On-device inference, no cloud dependency</li><li>Global-shutter vision for motion without blur</li><li>Safety layers independent of the model</li></ul>
+        <a class="btn" href="/edge-ai/">Inside the lab</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow eyebrow-dark">Plant data you own</p><h2>See the line the way your team sees it.</h2><p>Downtime, OEE and alarm history captured from the PLC, kept on your own servers and shown on plain dashboards.</p></div>
+      <Dash id="dash-line-oee" file="dash-line-oee.html" title="Demo dashboard: line OEE, downtime reasons and station status (sample data)" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow eyebrow-dark">Representative projects</p><h2>The kind of work we take on.</h2><p>Profiles are generalized, with client names withheld.</p></div>
+      <div class="grid g3">
+        {projects.slice(0, 3).map(p => (
+          <article class="card project"><Pic name={p.img} alt="" sizes="(max-width: 860px) 100vw, 33vw" /><div class="card-b"><div class="meta"><span class="pill">{p.tag}</span></div><h3>{p.title}</h3><p>{p.challenge}</p><a class="more" href="/projects/">Read the profile →</a></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">How we engineer</p><h2>No black boxes. No lock-in.</h2></div>
+      <div class="grid g4 principles">
+        <div class="principle"><h3>You own it</h3><p>Source code, drawings, passwords and data are handed over at closeout. Always.</p></div>
+        <div class="principle"><h3>Open where it counts</h3><p>OPC UA, MQTT and open-source tooling alongside the platforms you already run.</p></div>
+        <div class="principle"><h3>Secure by default</h3><p>Zoned networks, least-privilege access and change control from the first drawing.</p></div>
+        <div class="principle"><h3>Built to be maintained</h3><p>Standards, comments and training so your team needs us less every year.</p></div>
+      </div>
+      <p style="margin-top:2rem"><a class="btn btn-line" href="/approach/">Our approach</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow eyebrow-dark">Parts catalog</p>
+        <h2>The right part, the manual and a preview, in one place.</h2>
+        <p>A catalog direction built around the Rockwell ecosystem: find a part by family or use, open its manual, preview it and plan spares against your installed base.</p>
+        <a class="btn" href="/parts/">Browse the catalog preview</a>
+      </div>
+      <Pic name="parts" alt="Industrial automation components on a workbench next to an open manual" sizes="(max-width: 860px) 100vw, 50vw" />
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <Pic name="team" alt="A diverse team of controls engineers commissioning a line together" sizes="(max-width: 860px) 100vw, 50vw" />
+      <div>
+        <p class="eyebrow eyebrow-dark">People</p>
+        <h2>Strong teams are built on purpose.</h2>
+        <p>The best controls teams mix veterans and new talent, field and office, different backgrounds and different ways of seeing a problem. We hire for that, mentor for it and promote from it.</p>
+        <a class="btn" href="/careers/">Careers</a>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

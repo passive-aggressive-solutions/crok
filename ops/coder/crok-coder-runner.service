@@ -1,0 +1,25 @@
+[Unit]
+Description=CROK coder runner (polls the Developer desk, one OpenCode or Aider job at a time)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=opencode
+Group=opencode
+WorkingDirectory=/home/opencode/work/CROK
+ExecStart=/usr/local/bin/node --experimental-strip-types /home/opencode/work/CROK/scripts/coder-runner.mjs
+Environment=PATH=/home/opencode/.opencode/bin:/home/opencode/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=NODE_EXTRA_CA_CERTS=/etc/ssl/certs/crok-gpu-ca.pem
+EnvironmentFile=/etc/crok/coder-runner.env
+EnvironmentFile=/home/opencode/.config/opencode/gateway.env
+LoadCredential=token:/etc/crok/coder-runner.token
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=no
+UMask=0077
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

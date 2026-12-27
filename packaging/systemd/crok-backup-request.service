@@ -1,0 +1,9 @@
+[Unit]
+Description=CROK backup requested from the helper
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/crok/lib/backup-request.sh
+Nice=10
+IOSchedulingClass=idle

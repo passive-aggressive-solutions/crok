@@ -1,0 +1,10 @@
+[Unit]
+Description=Reset the CROK demo every night at 03:30 America/New_York
+ConditionPathExists=/etc/crok/demo.conf
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

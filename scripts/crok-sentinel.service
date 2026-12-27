@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK EdgeKit Sentinel heartbeat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/crok-ingest.env
+Environment=CROK_URL=https://crok.us.com
+ExecStart=/usr/bin/python3 /usr/local/bin/crok-sentinel-push.py

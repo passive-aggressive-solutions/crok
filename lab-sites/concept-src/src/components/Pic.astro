@@ -1,0 +1,5 @@
+---
+/** A generated photo in two sizes. Width and height are set so the layout never shifts. */
+const { name, alt, eager = false, sizes = '(max-width: 760px) 100vw, 50vw', class: cls = '' } = Astro.props;
+---
+<img class={cls} src={`/img/${name}-1280.webp`} srcset={`/img/${name}-720.webp 720w, /img/${name}-1280.webp 1280w`} sizes={sizes} width="1280" height="720" alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />

@@ -1,0 +1,12 @@
+---
+const { eyebrow, title, lede, img, alt = '' } = Astro.props;
+import Pic from './Pic.astro';
+---
+<section class="page-hero">
+  {img && <Pic name={img} alt={alt} eager class="page-hero-img" sizes="100vw" />}
+  <div class="wrap page-hero-in">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+[Unit]
+Description=CROK demo nightly reset (drop schema, migrate, seed, restart app)
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+User=crok
+Group=crok
+WorkingDirectory=/opt/crok-demo
+EnvironmentFile=/etc/crok-demo/crok-demo.env
+# "+" runs these as root; the app is started again even if the reset fails.
+ExecStartPre=+/bin/systemctl stop crok-demo.service
+ExecStart=/usr/bin/node --experimental-strip-types --no-warnings scripts/demo/reset.mjs
+ExecStopPost=+/bin/systemctl start crok-demo.service

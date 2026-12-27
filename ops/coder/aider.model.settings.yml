@@ -1,0 +1,73 @@
+# Local model metadata so Aider does not look up a hosted model.
+# Each id is a llama-swap model. The GPU gateway translates it and answers
+# POST /api/show with llama.context_length 65536, which is this num_ctx.
+# The desk picks one tier, so one of these is loaded at a time.
+# Edit format is per tier. Every tier is diff. Heavy GLM moved off whole because
+# rewriting a whole file took about 40 minutes on the GPU container.
+- name: ollama_chat/qwen3-coder-30b-q4
+  edit_format: diff
+  weak_model_name: ollama_chat/qwen3-coder-30b-q4
+  editor_model_name: ollama_chat/qwen3-coder-30b-q4
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 65536
+- name: ollama_chat/qwen3-coder-30b-q5
+  edit_format: diff
+  weak_model_name: ollama_chat/qwen3-coder-30b-q5
+  editor_model_name: ollama_chat/qwen3-coder-30b-q5
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 65536
+- name: ollama_chat/glm-4.5-air-q4
+  edit_format: diff
+  weak_model_name: ollama_chat/glm-4.5-air-q4
+  editor_model_name: ollama_chat/glm-4.5-air-q4
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 65536
+- name: ollama_chat/gpt-oss-120b-mxfp4
+  edit_format: diff
+  weak_model_name: ollama_chat/gpt-oss-120b-mxfp4
+  editor_model_name: ollama_chat/gpt-oss-120b-mxfp4
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 65536
+- name: ollama_chat/qwen3-coder-480b-udq2
+  edit_format: diff
+  weak_model_name: ollama_chat/qwen3-coder-480b-udq2
+  editor_model_name: ollama_chat/qwen3-coder-480b-udq2
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 65536
+# Opt-in tier. qwen4-code starts with --ctx-size 98304.
+- name: ollama_chat/qwen4-code
+  edit_format: diff
+  weak_model_name: ollama_chat/qwen4-code
+  editor_model_name: ollama_chat/qwen4-code
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 98304
+# Opt-in tier. strata-qwen38-flash-125b starts with a 131072-token context.
+- name: ollama_chat/strata-qwen38-flash-125b
+  edit_format: diff
+  weak_model_name: ollama_chat/strata-qwen38-flash-125b
+  editor_model_name: ollama_chat/strata-qwen38-flash-125b
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 131072
+# Opt-in tier. strata-qwen4-35b starts with a 65536-token context.
+- name: ollama_chat/strata-qwen4-35b
+  edit_format: diff
+  weak_model_name: ollama_chat/strata-qwen4-35b
+  editor_model_name: ollama_chat/strata-qwen4-35b
+  editor_edit_format: diff
+  use_repo_map: true
+  extra_params:
+    num_ctx: 65536

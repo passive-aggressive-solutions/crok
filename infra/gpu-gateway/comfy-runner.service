@@ -1,0 +1,13 @@
+[Unit]
+Description=CROK ComfyUI job runner (root). The GPU gateway does not run comfy-job.
+After=network.target
+
+[Service]
+# comfy-job starts and stops comfyui.service, so this unit is root.
+# Do not give the gateway root, sudo, or this binary.
+ExecStart=/usr/bin/python3 /opt/crok-gpu-gateway/comfy-runner.py --spool /var/spool/crok-comfy --workflows /etc/crok-comfy/workflows --comfy-job /usr/local/bin/comfy-job
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

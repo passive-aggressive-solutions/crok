@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ContactTrio from '../components/ContactTrio.astro';
+import Cta from '../components/Cta.astro';
+import { company } from '../data/site';
+---
+<Base title="Privacy policy" description="Sample privacy policy text.">
+  <PageHero title="Privacy policy" lede="Sample placeholder text for the demo. Not legal advice." />
+  <section><div class="wrap prose">
+    <p>This placeholder policy describes how a company like {company.name} might handle personal information gathered through its website.</p>
+    <h2>Information we collect</h2><ul><li>Contact details you submit through forms.</li><li>Basic, aggregate usage data.</li></ul>
+    <h2>How we use it</h2><ul><li>To respond to inquiries.</li><li>To improve the site.</li></ul>
+    <h2>How we protect it</h2><p>Sample text: reasonable technical and organizational safeguards.</p>
+    <h2>Your choices</h2><p>Sample text: contact us to update or delete your information.</p>
+    <h2>Contact</h2><p>{company.name}, {company.address}. <a href={'mailto:'+company.email}>{company.email}</a></p>
+  </div></section>
+</Base>

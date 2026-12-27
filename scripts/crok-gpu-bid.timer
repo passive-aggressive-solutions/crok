@@ -1,0 +1,11 @@
+[Unit]
+Description=Pull a queued bid onto the 4090 every 30s
+
+[Timer]
+OnBootSec=45s
+OnActiveSec=30s
+OnUnitInactiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

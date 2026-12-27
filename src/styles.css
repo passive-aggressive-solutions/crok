@@ -1,0 +1,3778 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/libre-baskerville/400.css";
+@import "@fontsource/libre-baskerville/700.css";
+@import "@fontsource/libre-baskerville/400-italic.css";
+
+@theme {
+  --color-bg: #0c0e11;
+  --color-surface: #15181d;
+  --color-raised: #1c2128;
+  --color-fg: #ececea;
+  --color-muted: #8b9198;
+  --color-subtle: #6a7178;
+  --color-primary: #c8ccd4;
+  --color-primary-fg: #0c0e11;
+  --color-border: #2a3038;
+  --color-border-strong: #3a424c;
+  --color-ok: #7d9b84;
+  --color-warn: #c4b08a;
+  --color-danger: #c17a72;
+  --color-trace: #4ec8d4;
+  /* One UI family. Headings (font-display) are IBM Plex Sans at a heavier
+     weight, not a second face. */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  /* font-mono is kept for numbers (job numbers, money, dates, times): same
+     UI family with tabular figures (see .font-mono in @layer base), so digits
+     line up without a typewriter face. Real code or raw data dumps use
+     font-code. */
+  --font-mono: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-doc: "Libre Baskerville", "Times New Roman", Times, Palatino, serif;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --color-assist: #b7c0c8;
+  --color-info: #8aa0b8;
+  --color-umber: #c4b08a;
+  --color-diff-add: #067647;
+  --color-diff-remove: #b42318;
+  --color-diff-same: #98a2b3;
+  --color-diff-ink: #243038;
+  --color-pto: #000000;
+  --color-pto-ink: #ffffff;
+  --color-stage-ok: #7d9b84;
+  --color-stage-ok-ink: #0c0e11;
+  --color-stage-failed: #c17a72;
+  --color-stage-failed-ink: #0c0e11;
+  --color-stage-running: #c4b08a;
+  --color-stage-running-ink: #0c0e11;
+  --color-stage-skipped: #6a7178;
+  --color-stage-skipped-ink: #f7f5f0;
+  --color-stage-unknown: #8b9198;
+  --color-stage-unknown-ink: #0c0e11;
+  --color-chart-1: #8ea6c4;
+  --color-chart-2: #7d9b84;
+  --color-chart-3: #c4b08a;
+  --color-chart-4: #c17a72;
+  --color-chart-5: #b39ddb;
+  --color-chart-6: #4ec8d4;
+  --color-chart-7: #d7c4a3;
+  --color-chart-8: #9aa3ad;
+}
+
+/* Menu chrome. The defaults are the shop rail. Color-blind safe swaps the umber for cool grays. */
+:root {
+  --rail-bg: #1f1b16;
+  --rail-ink: #f6f1e8;
+  --rail-ink-dim: #d9cfc0;
+  --rail-muted: #8c8174;
+  --rail-faint: #b3a394;
+  --rail-accent: #e0a15a;
+  --rail-accent-ink: #1f1b16;
+  --rail-alert: #e07a72;
+  --rail-panel: #f6f1e8;
+  --rail-panel-ink: #1f1b16;
+  --rail-panel-muted: #6b6458;
+  --rail-panel-line: #e4d9c8;
+}
+html[data-cvd="on"] {
+  --rail-bg: #12161c;
+  --rail-ink: #f4f7fb;
+  --rail-ink-dim: #d5deea;
+  --rail-muted: #c5d2e2;
+  --rail-faint: #b7c6d8;
+  --rail-accent: #f0c14d;
+  --rail-accent-ink: #1a1404;
+  --rail-alert: #56b4e9;
+  --rail-panel: #f4f7fb;
+  --rail-panel-ink: #12161c;
+  --rail-panel-muted: #3a4c60;
+  --rail-panel-line: #8aa0b8;
+}
+
+/* Status that would otherwise be a color only. The glyph is always there. */
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+html[data-cvd="on"] [data-rail="warn"],
+html[data-cvd="on"] [data-rail="danger"],
+html[data-cvd="on"] [data-rail="info"],
+html[data-cvd="on"] [data-rail="ok"] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    color-mix(in srgb, var(--rail-stripe, var(--color-fg)) 28%, transparent) 6px 7px
+  );
+}
+html[data-cvd="on"] [data-rail="warn"] { --rail-stripe: var(--color-warn); }
+html[data-cvd="on"] [data-rail="danger"] { --rail-stripe: var(--color-danger); }
+html[data-cvd="on"] [data-rail="info"] { --rail-stripe: var(--color-assist); }
+html[data-cvd="on"] [data-rail="ok"] { --rail-stripe: var(--color-ok); }
+html[data-cvd="on"] [data-pto="1"] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--color-fg) 40%, transparent) 4px 6px
+  );
+}
+html[data-cvd="on"] .pipeline-bar-rect[data-status="ok"] {
+  stroke: var(--color-fg);
+  stroke-width: 1.25;
+}
+html[data-cvd="on"] .pipeline-bar-rect[data-status="failed"],
+html[data-cvd="on"] .pipeline-bar-rect[data-status="rolled_back"] {
+  stroke: var(--color-fg);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 1.5;
+}
+html[data-cvd="on"] .pipeline-bar-rect[data-status="running"] {
+  stroke: var(--color-fg);
+  stroke-width: 1.25;
+  stroke-dasharray: 1 2;
+}
+
+/* A closed popover is display:none in the user-agent sheet. A display utility
+   such as flex is an author style, so it wins, the panel stays on screen, and
+   it is not :popover-open. Escape, an outside click, and the invoker then do
+   nothing. This rule is unlayered so it beats those utilities. An open popover
+   still uses its own display. dialog[open] is the same exception as the spec. */
+[popover]:not(:popover-open):not(dialog[open]) {
+  display: none;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+    overflow-x: clip;
+    max-width: 100%;
+    /* The document scrolls. Keep a focused field clear of the header and any
+       secondary sticky bar that is showing (save bar, tab strip), top or bottom.
+       Bars publish --sticky-top / --sticky-bottom; padding does not move layout. */
+    scroll-padding-top: calc(var(--app-header, 0px) + var(--sticky-top, 0px));
+    scroll-padding-bottom: calc(var(--sticky-bottom, 0px) + var(--phone-save-bar, 0px) + var(--mint-panel, 0px));
+  }
+  /* Wide split locks the window. Each pane scrolls on its own. */
+  html.crok-page-split,
+  html.crok-page-split body {
+    height: 100%;
+    overflow: hidden;
+  }
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    min-height: 100%;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  /* Numbers in the UI family line up in columns. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  input[type="date"],
+  input[type="file"] {
+    width: 100%;
+  }
+
+  select {
+    text-overflow: ellipsis;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .crok-gamepad-focus {
+    outline: 3px solid var(--color-trace) !important;
+    outline-offset: 3px !important;
+    scroll-margin: 5rem;
+  }
+}
+
+/* The Me tab strip sticks at top: var(--app-header). A split pane and an
+   embedded pane scroll under a header that is already outside that scroller,
+   so the inset pulls the strip down over the homepage heading. Zero it here
+   only. Other pages keep the header inset. Unlayered so it beats the utility. */
+html.crok-page-split [data-testid="me-home"] [data-testid="me-tabs"],
+.crok-embed-pane [data-testid="me-home"] [data-testid="me-tabs"] {
+  top: 0;
+}
+
+@layer components {
+  .diag-screen.is-fault {
+    background: color-mix(in srgb, var(--color-danger) 16%, var(--color-bg));
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-danger) 75%, transparent);
+  }
+  .diag-screen.is-clear {
+    background: color-mix(in srgb, var(--color-ok) 12%, var(--color-bg));
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-ok) 50%, transparent);
+  }
+}
+
+.power-flow-on,
+.power-flow-batt {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-dasharray: 12 8;
+  stroke-linecap: round;
+}
+.power-flow-on {
+  animation: power-dash 1.1s linear infinite;
+}
+.power-flow-batt {
+  color: var(--color-warn);
+  animation: power-dash 0.7s linear infinite;
+}
+.power-flow-off {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  opacity: 0.35;
+}
+.power-ac-dash {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+  animation: power-dash 1.4s linear infinite;
+}
+.power-bus {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.phase-wave {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.phase-b {
+  opacity: 0.75;
+}
+.power-glow {
+  fill: var(--color-ok);
+  opacity: 0.22;
+}
+.diag-live {
+  animation: diag-blink 1.6s ease-in-out infinite;
+}
+.power-scroll {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-muted) 70%, transparent) transparent;
+}
+.power-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+.power-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-muted) 55%, transparent);
+  border-radius: 999px;
+}
+.power-scroll::-webkit-scrollbar-track {
+  background: color-mix(in oklab, var(--color-raised) 80%, transparent);
+}
+@keyframes power-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes diag-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes crok-notice-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.notice-flip-in {
+  animation: crok-notice-in 200ms ease;
+}
+
+.pipeline-live-board {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-border) 65%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 65%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes pipeline-live-dash {
+  to { stroke-dashoffset: -10; }
+}
+
+@keyframes pipeline-live-pulse {
+  50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pipeline-live-dash { animation: pipeline-live-dash 1.1s linear infinite; }
+  .pipeline-live-pulse { animation: pipeline-live-pulse 1.6s ease-in-out infinite; }
+  .pipeline-live-node { transition: opacity 180ms ease; }
+  .pipeline-live-card { transition: border-color 200ms ease, background-color 200ms ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .power-flow-on,
+  .power-flow-batt,
+  .power-ac-dash,
+  .phase-wave,
+  .diag-live,
+  .notice-flip-in,
+  .pipeline-live-dash,
+  .pipeline-live-pulse {
+    animation: none;
+  }
+}
+
+.proposal-sheet {
+  min-height: 100dvh;
+  background: #e8e4dc;
+  color: #1a1c1f;
+  color-scheme: light;
+  padding: 1.25rem 1rem 2.5rem;
+}
+.proposal-toolbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  max-width: 8.5in;
+  margin: 0 auto 1rem;
+  font-size: 0.85rem;
+}
+.proposal-toolbar button,
+.proposal-toolbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  margin-left: 0;
+  border: 1px solid #c4c0b6;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a1c1f;
+  font-size: 0.8rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.proposal-toolbar button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.proposal-page {
+  max-width: 8.5in;
+  margin: 0 auto;
+  background: #fff;
+  color: #1a1c1f;
+  padding: 0.32in 0.6in 0.6in;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.12);
+  font-size: 10.5px;
+  line-height: 1.4;
+  font-family: var(--font-sans);
+}
+/* Screen preview: one Letter sheet per printed page, with a gap between
+   sheets. The hidden measure copy is what the browser actually prints. */
+.pp-preview {
+  position: relative;
+  max-width: 8.5in;
+  margin: 0 auto;
+}
+.pp-measure,
+.pp-work {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8.5in;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* The measure copy is letter width. A zero box keeps that width for
+   pagination and keeps it out of the screen's scrollable overflow. */
+.pp-work-clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pp-sheets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.pp-sheet {
+  position: relative;
+  width: 8.5in;
+  height: 11in;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.16);
+}
+.pp-sheet-pad {
+  box-sizing: border-box;
+  height: 100%;
+}
+.pp-sheet-window {
+  position: relative;
+  overflow: hidden;
+}
+.pp-sheet-repeat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #fff;
+}
+.pp-sheet-foot {
+  height: 76px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.pp-sheet-host {
+  /* The host is only as tall as this page's slice, so a block that moved to
+     the next sheet is not also painted, clipped, at the bottom of this one.
+     clip-path holds in print when overflow alone lets a transformed row through. */
+  overflow: hidden;
+  clip-path: inset(0);
+}
+.pp-sheet-run {
+  position: absolute;
+  left: 0.6in;
+  right: 1.5in;
+  bottom: 0.16in;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #6b7078;
+  font: 600 8px/1 var(--font-sans);
+  letter-spacing: 0.02em;
+}
+.pp-sheet-page {
+  position: absolute;
+  right: 0.35in;
+  bottom: 0.16in;
+  margin: 0;
+  color: #6b7078;
+  font: 600 8px/1 var(--font-sans);
+  letter-spacing: 0.04em;
+}
+.proposal-accred {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 22px;
+  padding: 10px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.proposal-accred,
+.proposal-accred-header,
+.proposal-accred-footer {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.proposal-accred-header {
+  margin-bottom: 14px;
+}
+.proposal-accred-footer {
+  margin-top: 18px;
+}
+img.proposal-accred-logo {
+  height: 48px;
+  max-height: 48px;
+  max-width: 96px;
+  width: auto;
+  object-fit: contain;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+}
+
+/* About 45% of a Letter content width (8.5in minus the 0.6in side margins). Height is capped so a tall mark stays on the page. */
+.proposal-logo,
+img.proposal-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(3.3in, 100%);
+  max-height: 68px;
+  object-fit: contain;
+  object-position: left top;
+  background: transparent;
+}
+
+/* ---- Printed proposal (pp-*) ---------------------------------------- */
+.pp {
+  --pp-ink: #16191d;
+  --pp-sub: #4a5058;
+  --pp-mute: #6b7078;
+  --pp-rule: #e3e5e8;
+  --pp-rule-strong: #c9cdd2;
+  --pp-accent: #1f3a5f;
+  font-size: 9.5pt;
+  line-height: 1.42;
+  color: var(--pp-ink);
+}
+.pp p { margin: 0; }
+.pp-h {
+  margin: 0 0 6px;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pp-accent);
+}
+.pp-label {
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-mute);
+  margin-bottom: 3px !important;
+}
+.pp-prose { white-space: pre-wrap; color: var(--pp-ink); }
+.pp-empty { color: var(--pp-mute); margin: 14px 0 !important; }
+
+.pp-letterhead {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 18px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--pp-accent);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pp-brand {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+/* Logo and the header partner mark stay one cluster. Offices use the rest. */
+.pp-identity {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.pp-badge { flex: 0 0 auto; }
+.pp-letterhead .pp-badge .proposal-accred,
+.pp-letterhead .pp-badge .proposal-accred-header {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.pp-marks {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.pp-brand-copy { min-width: 0; max-width: 3.6in; flex: none; }
+.pp-wordmark {
+  max-width: min(4.6in, 100%);
+  font-family: var(--font-display);
+  font-size: 22pt;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.pp-contact {
+  font-size: 8pt;
+  line-height: 1.25;
+  color: var(--pp-sub);
+  overflow-wrap: anywhere;
+}
+/* Offices start after the logo and badge and fill the old address column.
+   One office stays content-sized. Three or more wrap inside this list.
+   The proposal box is a sibling of the brand, so it stays on the right. */
+.pp-brand-offices {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 14px;
+  row-gap: 6px;
+}
+.pp-offices {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  justify-content: flex-start;
+  gap: 6px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pp-brand-offices .pp-offices {
+  flex: 1 1 3.1in;
+  min-width: min(100%, 3.1in);
+}
+.pp-office {
+  flex: 0 1 auto;
+  width: max-content;
+  min-width: 0;
+  max-width: min(2.15in, 100%);
+}
+.pp-office-name,
+.pp-office-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-office-name {
+  font-size: 7pt;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pp-ink);
+}
+.pp-office-line {
+  font-size: 6.5pt;
+  line-height: 1.2;
+  color: var(--pp-sub);
+}
+.pp-docmark {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--pp-accent);
+  text-align: right;
+}
+.pp-doctype {
+  margin-bottom: 3px !important;
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pp-accent);
+  line-height: 1;
+}
+.pp-docmeta {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 12px;
+  row-gap: 1px;
+  justify-content: end;
+  margin: 0;
+}
+.pp-docmeta dt {
+  margin: 0;
+  text-align: right;
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-mute);
+}
+.pp-docmeta dd {
+  margin: 0;
+  font-size: 8pt;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--pp-ink);
+}
+
+.pp-titleblock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 14px 0 16px;
+  break-inside: avoid;
+}
+.pp-tb-cell {
+  position: relative;
+  padding: 9px 12px 9px 16px;
+}
+.pp-tb-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--pp-accent);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pp-client-name { font-size: 11.5pt; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.pp-client-line { margin-top: 1px !important; font-size: 8.5pt; line-height: 1.35; overflow-wrap: anywhere; }
+.pp-project { font-size: 10.5pt; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.pp-site { margin-top: 3px !important; font-size: 8.5pt; line-height: 1.35; overflow-wrap: anywhere; }
+
+.pp-scope { margin-bottom: 16px; break-inside: avoid; }
+.pp-notes { margin-top: 14px; break-inside: avoid; }
+.pp-schedule > .pp-h { break-after: avoid; }
+
+.pp table { border-collapse: collapse; width: 100%; }
+.pp-table { table-layout: fixed; }
+.pp-table col.col-pn { width: 30%; }
+.pp-table col.col-desc { width: auto; }
+.pp-table col.col-qty { width: 7%; }
+.pp-table col.col-unit { width: 7%; }
+.pp-table col.col-money { width: 13.5%; }
+.pp-table thead { display: table-header-group; }
+.pp-table thead th,
+.pp-table tr.pp-colhead th {
+  padding: 5px 6px;
+  font-size: 6.8pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #fff;
+  background: var(--pp-accent);
+}
+.pp-table tr.pp-colhead { break-after: avoid; page-break-after: avoid; }
+.pp-table td {
+  padding: 4px 6px;
+  border-bottom: 0.75px solid var(--pp-rule);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.pp-table tr { break-inside: avoid; page-break-inside: avoid; }
+/* The part and prices stay on the line. The description, short or long, is the next row and uses the whole table. */
+.pp-table tr.pp-line > td {
+  border-bottom: 0.75px solid var(--pp-rule);
+  padding-bottom: 4px;
+}
+.pp-table tbody.pp-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pp-table tr.pp-line-note {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pp-table tr.pp-line-note > td {
+  padding-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: 7.5pt;
+  line-height: 1.2;
+  color: var(--pp-sub);
+}
+.pp-table tr.pp-line-note .pp-note {
+  font-size: 7.5pt;
+  line-height: 1.2;
+  color: var(--pp-sub);
+}
+.pp-table .num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pp-table td.pn {
+  font-size: 9.5pt;
+  line-height: 1.42;
+  color: var(--pp-ink);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.pp-table .pn { font-size: 9.5pt; color: var(--pp-ink); font-variant-numeric: tabular-nums; }
+.pp-table .unit { color: var(--pp-sub); }
+.pp-grp-head { break-inside: avoid; page-break-inside: avoid; }
+.pp-grp-row th {
+  padding: 8px 6px 4px;
+  text-align: left;
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--pp-accent);
+  border-bottom: 2px solid var(--pp-accent);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.pp-table tbody.pp-section-page {
+  break-before: page;
+  page-break-before: always;
+}
+.pp-section-note,
+.pp-table tbody.pp-section-note,
+.pp-table tr.pp-section-blurb {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+.pp-note p,
+.pp-note li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pp-grp-count {
+  float: right;
+  font-size: 7pt;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--pp-mute);
+}
+.pp-table tr.pp-grp-total {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+.pp-grp-total td {
+  padding: 5px 6px 6px;
+  font-weight: 600;
+  border-bottom: none;
+  border-top: 1px solid var(--pp-rule-strong);
+  text-align: right;
+}
+.pp-table tr.pp-section-blurb {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+.pp-table tr.pp-section-blurb > td {
+  padding: 6px 6px 2px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  font-weight: 400;
+  border-bottom: none;
+  color: var(--pp-ink);
+}
+.pp-table tr.pp-section-lead > td {
+  padding-bottom: 12px;
+  border-bottom: 0.75px solid var(--pp-rule);
+}
+.pp-table tr.pp-section-lead + tr > td {
+  padding-top: 10px;
+}
+.pp-note { font-weight: 400; color: var(--pp-ink); }
+.pp-note p { margin: 0 0 0.45em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pp-note ol { margin: 0.2em 0 0.55em; padding: 0; list-style: none; }
+.pp-note li {
+  margin: 0.12em 0;
+  padding-left: 1.7em;
+  text-indent: -1.7em;
+  overflow-wrap: anywhere;
+}
+.pp-note ol.pp-numbers { counter-reset: pp-n; }
+.pp-note ol.pp-numbers > li { counter-increment: pp-n; }
+.pp-note ol.pp-numbers > li::before { content: counter(pp-n) ". "; }
+.pp-note ol.pp-letters { counter-reset: pp-a; }
+.pp-note ol.pp-letters > li { counter-increment: pp-a; }
+.pp-note ol.pp-letters > li::before { content: counter(pp-a, lower-alpha) ". "; }
+.pp-fig { margin: 0.35em 0 0.55em; break-inside: avoid; page-break-inside: avoid; }
+.pp-fig img, img.pp-img-small, img.pp-img-medium, img.pp-img-full {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.pp-fig.pp-img-small img { max-width: min(1.8in, 100%); }
+.pp-fig.pp-img-medium img { max-width: min(3.4in, 100%); }
+.pp-fig.pp-img-full img { max-width: 100%; }
+.pp-fig figcaption { margin-top: 2px; font-size: 8pt; color: var(--pp-sub); }
+.pp-attach-list td { border-bottom: none; }
+.pp-attach-label {
+  margin: 4px 0 2px !important;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-mute);
+}
+.pp-attach-list ul { margin: 0 0 4px; padding-left: 1.2em; }
+.pp-appendix {
+  break-before: page;
+  page-break-before: always;
+  margin-top: 12px;
+}
+.pp-image-preload {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.pp-image-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.pp-image-caption {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 1.3;
+  color: var(--pp-sub);
+}
+.pp-image-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pp-image-fit {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.note-editor {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6.5rem;
+  max-height: 18rem;
+  overflow: auto;
+  resize: none;
+}
+.note-drop {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--color-border, #c9cdd2);
+  border-radius: 6px;
+  background: var(--color-bg, #fff);
+  padding: 20px 16px;
+  text-align: center;
+}
+.note-drop.is-over {
+  border-color: var(--color-primary, #1f3a5f);
+}
+.note-file-input {
+  position: absolute;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  max-width: 1px !important;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.note-lib-check {
+  box-sizing: border-box;
+  width: 1rem !important;
+  height: 1rem !important;
+  min-width: 1rem !important;
+  max-width: 1rem !important;
+  min-height: 1rem !important;
+  max-height: 1rem !important;
+  flex: 0 0 1rem !important;
+  margin: 0;
+}
+
+.pp-close {
+  margin-top: 16px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pp-accept {
+  /* The sheet plan keeps this block whole. A CSS page break inside a sheet
+     paints it on the summary page and again on the next one. */
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pp-summary {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: grid;
+  grid-template-columns: 1fr 3.1in;
+  gap: 24px;
+  align-items: start;
+  padding-top: 12px;
+  border-top: 1px solid var(--pp-rule-strong);
+}
+.pp-summary-solo { grid-template-columns: 1fr; }
+.pp-bygroup th, .pp-bygroup td { padding: 2px 0; font-size: 8.5pt; border-bottom: 0.75px dotted var(--pp-rule-strong); }
+.pp-bygroup th { text-align: left; font-weight: 400; color: var(--pp-sub); }
+.pp-bygroup td { text-align: right; font-variant-numeric: tabular-nums; }
+.pp-offer-note { margin-top: 10px !important; font-size: 8.5pt; color: var(--pp-sub); }
+.pp-totals th, .pp-totals td { padding: 4px 10px; font-size: 9pt; border-bottom: 0.75px solid var(--pp-rule); }
+.pp-totals th { text-align: left; font-weight: 400; color: var(--pp-sub); }
+.pp-totals td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp-totals .grand th, .pp-totals .grand td {
+  padding: 8px 10px;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pp-accent);
+  border-bottom: none;
+}
+
+.pp-sign { margin-top: 14px; }
+.pp-sign-note { font-size: 8.5pt; color: var(--pp-sub); margin-bottom: 4px !important; }
+.pp-sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.pp-sign-role { margin-top: 8px !important; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.pp-sign-line { padding-top: 16px; border-bottom: 0.75px solid var(--pp-ink); font-size: 6.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-mute); line-height: 1; padding-bottom: 2px; }
+.pp-sign-pad { padding-top: 26px; }
+.pp-sign-pair { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+
+.pp-terms { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--pp-rule-strong); }
+.pp-terms > .pp-h { break-after: avoid; }
+.pp-terms-title { font-weight: 600; font-size: 9pt; margin-bottom: 6px !important; break-after: avoid; }
+.pp-terms pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
+  font-size: 7.5pt;
+  line-height: 1.45;
+  color: #2c3036;
+  column-count: 2;
+  column-gap: 22px;
+  orphans: 3;
+  widows: 3;
+  /* A column box is one slice. Slicing it vertically cuts every column,
+     and the browser repeats the whole box when it fragments. */
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pp-terms pre + pre { margin-top: 8px; }
+
+/* Short estimates: tighter rhythm so lines, totals and acceptance share page 1. */
+.pp-compact .pp-titleblock { margin: 12px 0 12px; }
+.pp-compact .pp-scope { margin-bottom: 10px; }
+.pp-compact .pp-table td { padding: 2.5px 6px; line-height: 1.32; }
+.pp-compact .pp-grp-row th { padding: 5px 6px 2px; }
+.pp-compact .pp-grp-total td { padding: 3px 6px 4px; }
+.pp-compact .pp-close { margin-top: 8px; }
+.pp-compact .pp-summary { padding-top: 7px; }
+.pp-compact .pp-letterhead { padding-bottom: 6px; }
+.pp-compact .pp-tb-cell { padding: 6px 12px 6px 16px; }
+.pp-compact .pp-totals th, .pp-compact .pp-totals td { padding: 2px 10px; }
+.pp-compact .pp-totals .grand th, .pp-compact .pp-totals .grand td { padding: 6px 10px; }
+.pp-compact .pp-sign { margin-top: 8px; }
+.pp-compact .pp-sign-role { margin-top: 4px !important; }
+.pp-compact .pp-sign-line { padding-top: 12px; }
+.pp-compact .pp-sign-pad { padding-top: 20px; }
+.pp-compact .pp-terms pre { column-count: 3; font-size: 7pt; line-height: 1.38; }
+
+.pp-frame { border-collapse: collapse; }
+.pp-frame > tbody > tr > td, .pp-frame > tfoot > tr > td { padding: 0; border: 0; }
+.pp-frame > tfoot { display: table-footer-group; }
+.pp-frame-spacer { height: 0; }
+.terms-body {
+  font-family: var(--font-doc);
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+.proposal-wait {
+  padding: 3rem 1.5rem;
+  color: var(--color-muted);
+}
+.proposal-wait a {
+  color: var(--color-fg);
+}
+
+/* Narrow screens: the letter sheet is 8.5in and the document clips overflow,
+   so the preview is cut off on the right. Scale each sheet to the preview
+   width. One document scroll, pinch zoom still works, and the toolbar stays
+   on screen. Screen only — print keeps the letter rules below. */
+@media screen and (max-width: calc(8.5in + 2rem)) {
+  .proposal-sheet {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .proposal-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    max-width: none;
+    width: auto;
+    margin: 0 0 0.75rem;
+    padding: 0.35rem 0;
+    background: #e8e4dc;
+  }
+  .pp-preview {
+    max-width: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .pp-measure {
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .pp-sheets {
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+    align-items: flex-start;
+  }
+  .pp-sheet {
+    --pp-fit: min(1, tan(atan2(100cqi, 8.5in)));
+    transform: scale(var(--pp-fit));
+    transform-origin: top left;
+    margin-right: calc((var(--pp-fit) - 1) * 8.5in);
+    margin-bottom: calc((var(--pp-fit) - 1) * 11in);
+  }
+}
+
+@media print {
+  .no-print,
+  .proposal-toolbar {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #1a1c1f !important;
+  }
+  .proposal-sheet {
+    background: #fff;
+    padding: 0;
+  }
+  .proposal-page {
+    box-shadow: none;
+    max-width: none;
+    padding: 0;
+  }
+  .pp-preview { max-width: none; margin: 0; }
+  /* Print the paginated sheets. The measure copy is the layout source;
+     printing it as well would repeat every block the sheets already show. */
+  .pp-measure,
+  .pp-work { display: none !important; }
+  .pp-image-preload { display: none !important; }
+  .pp-sheets {
+    display: block !important;
+    gap: 0 !important;
+  }
+  .pp-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .pp-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  /* The sheet is already one page. An inner break-before would split the
+     heading across that page and the next physical sheet. */
+  .pp-sheet .pp-section-page {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+  .pp, .pp * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Accreditation marks sit on the paper. No box around the image. */
+  img.proposal-accred-logo {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .pp-sheet, .pp-sheet * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page {
+    size: letter;
+    margin: 0;
+  }
+}
+
+
+/* Phones: iOS Safari zooms the page when a focused field's text is under 16px.
+   Important so it beats text-* utilities and page classes; desktop is untouched. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Phones: forms marked .touch-form (Me settings) get 40px targets: checkboxes and
+   their labels, selects, buttons and color swatches. Desktop is untouched. */
+@media (max-width: 639px) {
+  .touch-form input[type="checkbox"],
+  .touch-form input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+  .touch-form label:has(> input[type="checkbox"]),
+  .touch-form label:has(> input[type="radio"]) {
+    min-height: 2.5rem;
+    align-items: center;
+  }
+  .touch-form select,
+  .touch-form button,
+  .touch-form input[type="color"] {
+    min-height: 2.5rem;
+  }
+  .touch-form input[type="color"] {
+    min-width: 2.5rem;
+  }
+}
+
+/* Receipt waiting room (src/components/receipt-wait.tsx). CSS-only motion, theme tokens only. */
+.rw-card {
+  padding: 0.25rem 0;
+}
+.rw-art {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 3.5rem;
+  color: var(--color-primary);
+}
+.rw-doc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.rw-doc-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.rw-paper {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.rw-fold {
+  fill: var(--color-raised);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.rw-lines rect {
+  fill: color-mix(in srgb, var(--color-muted) 45%, transparent);
+}
+.rw-lines .rw-total {
+  fill: color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+.rw-art[data-phase="reading"] .rw-lines rect {
+  animation: rw-ink 2.4s ease-in-out infinite;
+}
+.rw-art[data-phase="reading"] .rw-lines rect:nth-child(2) { animation-delay: 0.15s; }
+.rw-art[data-phase="reading"] .rw-lines rect:nth-child(3) { animation-delay: 0.3s; }
+.rw-art[data-phase="reading"] .rw-lines rect:nth-child(4) { animation-delay: 0.45s; }
+.rw-art[data-phase="reading"] .rw-lines rect:nth-child(5) { animation-delay: 0.6s; }
+.rw-art[data-phase="reading"] .rw-lines rect:nth-child(6) { animation-delay: 0.75s; }
+.rw-scanline {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 0;
+  height: 0.9rem;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-primary) 22%, transparent) 70%,
+    var(--color-primary) 100%
+  );
+  border-bottom: 1px solid var(--color-primary);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary) 45%, transparent);
+  animation: rw-scan 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.rw-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-surface) 75%, white) 50%,
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+  transform: translateX(-100%);
+  animation: rw-shimmer 2.8s ease-in-out infinite;
+}
+.rw-art[data-phase="queued"] .rw-doc,
+.rw-art[data-phase="retrying"] .rw-doc {
+  animation: rw-breathe 3.2s ease-in-out infinite;
+}
+.rw-art[data-phase="uploading"] .rw-doc {
+  animation: rw-lift 1.4s ease-in-out infinite;
+}
+.rw-up {
+  position: absolute;
+  left: 50%;
+  bottom: -0.35rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: -0.25rem;
+  border-left: 2px solid var(--color-primary);
+  border-top: 2px solid var(--color-primary);
+  transform: rotate(45deg);
+  animation: rw-up 1.4s ease-in-out infinite;
+}
+.rw-art[data-phase="failed"] .rw-paper {
+  stroke: color-mix(in srgb, var(--color-danger) 60%, var(--color-border-strong));
+}
+.rw-badge {
+  position: absolute;
+  right: -0.45rem;
+  bottom: -0.35rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+.rw-badge circle {
+  stroke-width: 2;
+}
+.rw-badge path {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rw-badge-ok circle {
+  fill: var(--color-ok);
+  stroke: var(--color-ok);
+}
+.rw-badge-ok path {
+  stroke: var(--color-surface);
+  stroke-dasharray: 16;
+  stroke-dashoffset: 0;
+}
+.rw-badge-ok.rw-fresh {
+  animation: rw-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.rw-badge-ok.rw-fresh path {
+  stroke-dashoffset: 16;
+  animation: rw-draw 0.4s 0.25s ease-out forwards;
+}
+.rw-badge-bad circle {
+  fill: var(--color-danger);
+  stroke: var(--color-danger);
+}
+.rw-badge-bad path {
+  stroke: var(--color-surface);
+}
+.rw-message {
+  display: inline;
+  animation: rw-fade 0.5s ease-out both;
+}
+.rw-step {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-subtle);
+}
+.rw-step-bar {
+  position: relative;
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--color-border);
+}
+.rw-step[data-state="done"] {
+  color: var(--color-muted);
+}
+.rw-step[data-state="done"] .rw-step-bar {
+  background: var(--color-primary);
+}
+.rw-step[data-state="active"] {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.rw-step[data-state="active"] .rw-step-bar {
+  background: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+}
+.rw-step[data-state="active"] .rw-step-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  animation: rw-run 1.6s ease-in-out infinite;
+  animation-delay: var(--rw-delay, 0ms);
+}
+.rw-step[data-state="failed"] {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+.rw-step[data-state="failed"] .rw-step-bar {
+  background: var(--color-danger);
+}
+.rw-ready {
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  background: color-mix(in srgb, var(--color-ok) 9%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-ok) 30%, var(--color-border));
+}
+.rw-ready[data-phase="failed"] {
+  background: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-danger) 30%, var(--color-border));
+}
+.rw-ready .rw-art {
+  width: 2.25rem;
+  height: 2.85rem;
+}
+.rw-ready-fresh {
+  animation: rw-glow 1.6s ease-out both;
+}
+.rw-empty-art {
+  color: var(--color-muted);
+}
+
+@keyframes rw-scan {
+  from { transform: translateY(-0.9rem); }
+  to { transform: translateY(3.3rem); }
+}
+@keyframes rw-shimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+@keyframes rw-ink {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes rw-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes rw-lift {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes rw-up {
+  0% { opacity: 0; transform: translateY(4px) rotate(45deg); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px) rotate(45deg); }
+}
+@keyframes rw-run {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
+}
+@keyframes rw-fade {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rw-pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes rw-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rw-glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 40%, transparent); }
+  100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-ok) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-scanline,
+  .rw-shimmer,
+  .rw-up {
+    display: none;
+  }
+  .rw-art .rw-doc,
+  .rw-art .rw-lines rect,
+  .rw-message,
+  .rw-ready-fresh,
+  .rw-badge-ok.rw-fresh,
+  .rw-step-bar::after {
+    animation: none !important;
+  }
+  .rw-badge-ok.rw-fresh path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .rw-step[data-state="active"] .rw-step-bar::after {
+    width: 100%;
+    opacity: 0.65;
+  }
+}
+
+/* Reserved left menu, published on documentElement.
+   0 on a phone, 52px minimized. Pinning writes 184px from the shell.
+   Hover and focus do not change it. */
+html {
+  --nav-rail-offset: 0px;
+}
+@media (min-width: 768px) {
+  html {
+    --nav-rail-offset: 52px;
+  }
+}
+
+/* ---- crok helper: the kettle (bottom left), bubbles, walkthrough spotlight ---- */
+.crok-corner {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  max-width: min(26rem, calc(100vw - 24px));
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  /* Clear of the reserved menu so the kettle never sits on Me.
+     --nav-rail-offset is 52px minimized and 184px pinned. A hover that only
+     overlays still paints over the kettle (the rail is z-40). */
+  .crok-corner {
+    left: calc(var(--nav-rail-offset, 52px) + 16px);
+    transition: left 150ms ease-out;
+  }
+}
+.crok-corner > * {
+  pointer-events: auto;
+}
+.crok-kettle-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+  padding: 4px;
+  cursor: pointer;
+}
+.crok-kettle-btn:focus-visible {
+  outline: 2px solid var(--color-assist);
+  outline-offset: 3px;
+}
+.crok-kettle-btn.is-off,
+.crok-kettle-btn.is-quiet {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 3px;
+  box-shadow: none;
+  opacity: 0.55;
+}
+.crok-kettle-btn.is-off:hover,
+.crok-kettle-btn.is-quiet:hover,
+.crok-kettle-btn:focus-visible {
+  opacity: 1;
+}
+.crok-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-ok);
+}
+.crok-pill {
+  position: relative;
+  margin: 0 0 4px;
+  max-width: 22rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px 12px 12px 4px;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  padding: 0.45rem 1.6rem 0.45rem 0.7rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+.crok-x {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  min-width: 28px;
+  min-height: 28px;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--color-muted);
+  background: transparent;
+}
+.crok-x:hover {
+  color: var(--color-fg);
+}
+.crok-bubble {
+  position: fixed;
+  z-index: 45;
+  width: min(22rem, calc(100vw - 24px));
+  max-height: min(70dvh, 34rem);
+  overflow: auto;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  padding: 0.9rem 1rem 0.85rem;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.crok-bubble:focus {
+  outline: none;
+}
+.crok-bubble:focus-visible {
+  outline: 2px solid var(--color-assist);
+}
+.crok-bubble-corner {
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 72px);
+}
+@media (min-width: 768px) {
+  /* Keep the speech bubble off the icon rail, in line with the kettle. */
+  .crok-bubble-corner {
+    left: calc(var(--nav-rail-offset, 52px) + 16px);
+  }
+}
+.crok-bubble.is-sheet {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  width: 100%;
+  max-height: 45dvh;
+  border-radius: 16px 16px 0 0;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  font-size: 1rem;
+}
+.crok-title {
+  margin-right: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.crok-text {
+  margin-top: 0.3rem;
+}
+.crok-purpose {
+  margin-top: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.crok-sub {
+  margin-top: 0.8rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.crok-list {
+  margin-top: 0.3rem;
+  padding-left: 1rem;
+  list-style: disc;
+}
+.crok-list li + li {
+  margin-top: 0.25rem;
+}
+.crok-kbd {
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+}
+.crok-actions {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.crok-primary,
+.crok-secondary {
+  min-height: 40px;
+  border-radius: 8px;
+  padding: 0 0.9rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.crok-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-fg);
+}
+.crok-secondary {
+  border: 1px solid var(--color-border);
+  background: var(--color-raised);
+  color: var(--color-fg);
+}
+.crok-secondary:disabled {
+  opacity: 0.4;
+}
+.crok-link {
+  min-height: 40px;
+  padding: 0 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crok-link:hover {
+  color: var(--color-fg);
+}
+.crok-levels {
+  margin-top: 0.4rem;
+  border: 0;
+  padding: 0;
+}
+.crok-seg {
+  margin-top: 0.35rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 2px;
+}
+.crok-seg-btn {
+  min-height: 36px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.crok-seg-btn.is-on {
+  background: var(--color-raised);
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.crok-check {
+  margin-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.crok-spotlight {
+  position: fixed;
+  z-index: 44;
+  border-radius: 10px;
+  outline: 2px solid var(--color-assist);
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.38);
+  pointer-events: none;
+  transition: top 0.2s, left 0.2s, width 0.2s, height 0.2s;
+}
+.crok-ask {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-top: 0.45rem;
+  display: grid;
+  gap: 0.35rem;
+  background: var(--color-surface);
+  padding-bottom: 0.35rem;
+}
+.crok-ask-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.crok-ask input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  padding: 0 0.6rem;
+  font-size: 0.875rem;
+}
+.crok-hint {
+  position: fixed;
+  z-index: 45;
+  max-width: 18rem;
+  border: 1px solid var(--color-assist);
+  border-radius: 8px;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8125rem;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+.crok-bob {
+  animation: crok-bob 3.2s ease-in-out infinite;
+}
+.crok-kettle-steam path {
+  animation: crok-steam 2.4s ease-in-out infinite;
+}
+.crok-kettle-steam path + path {
+  animation-delay: 1.2s;
+}
+.crok-kettle-spark {
+  animation: crok-spark 0.9s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+@keyframes crok-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes crok-steam {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes crok-spark {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Occasional idle life. The bob stays on the svg; the wobble is the inner group
+   so the two transforms can run together. A hidden tab pauses both. */
+.crok-kettle-alive {
+  transform-box: fill-box;
+  transform-origin: 50% 72%;
+  animation: crok-wobble 8.5s ease-in-out infinite;
+}
+.crok-kettle-wisp {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crok-wisp 8.5s ease-in-out infinite;
+}
+.crok-kettle-paused,
+.crok-kettle-paused .crok-kettle-alive,
+.crok-kettle-paused .crok-kettle-wisp,
+.crok-kettle-paused .crok-kettle-steam path,
+.crok-kettle-paused .crok-kettle-spark {
+  animation-play-state: paused;
+}
+@keyframes crok-wobble {
+  0%,
+  68%,
+  100% {
+    transform: rotate(0deg);
+  }
+  76% {
+    transform: rotate(-1.8deg);
+  }
+  84% {
+    transform: rotate(1.4deg);
+  }
+}
+@keyframes crok-wisp {
+  0%,
+  58%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 0.7;
+    transform: translateY(-1px);
+  }
+  86% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+/* Desktop: the kettle and its speech bubble are fixed, so the last list row
+   can scroll clear of them. --crok-helper-space tracks the bubble height. */
+html[data-crok-helper] main:not(.app-main-fill) {
+  padding-bottom: var(--crok-helper-space, 5.5rem);
+}
+@media (min-width: 768px) {
+  html[data-crok-helper] main.app-main-fill {
+    padding-bottom: var(--crok-helper-space, 5.5rem);
+  }
+}
+.crok-corner > .crok-pill {
+  pointer-events: none;
+}
+/* Mint mode: the bottom taskbar (--mint-panel tall, z-35, plus the phone save
+   bar under it) covered the lower half of the kettle and the bottom of its
+   speech pill, which sits at the bottom left. Lift both above the taskbar and
+   paint them over it. The pill wraps and sizes itself to the room left beside
+   the kettle, so a long hint is never cut off on the right. */
+.crok-pill {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-desktop-style="mint"] .crok-corner {
+  bottom: calc(var(--mint-panel, 2.5rem) + var(--phone-save-bar, 0px) + max(8px, env(safe-area-inset-bottom)));
+  z-index: 36;
+  max-width: calc(100vw - 24px);
+}
+[data-desktop-style="mint"] .crok-bubble-corner {
+  bottom: calc(var(--mint-panel, 2.5rem) + var(--phone-save-bar, 0px) + 72px);
+}
+[data-desktop-style="mint"] .crok-bubble.is-sheet {
+  bottom: calc(var(--mint-panel, 0px) + var(--phone-save-bar, 0px));
+}
+@media (max-width: 767px) {
+  /* Phones keep the kettle in normal flow, under the page. Keep it clear of
+     the fixed Mint taskbar there too. */
+  html[data-crok-helper] [data-desktop-style="mint"] .crok-corner {
+    position: static;
+    margin-bottom: calc(var(--mint-panel, 0px) + var(--phone-save-bar, 0px) + max(12px, env(safe-area-inset-bottom)));
+  }
+}
+.crok-pill .crok-x {
+  pointer-events: auto;
+}
+/* Phone save actions. Fixed, above the page, under dialogs (z-50).
+   The safe-area padding is part of the bar so the buttons clear the home indicator.
+   --phone-save-bar is the measured height, including that inset. */
+.phone-save-bar {
+  z-index: 40;
+  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.2);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.phone-save-bar > * + * {
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .phone-save-bar {
+    background: var(--color-bg);
+  }
+}
+@media (min-width: 768px) {
+  .crok-shell > .crok-column {
+    padding-bottom: var(--mint-panel, 0px);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Room under the last control so the fixed bar does not cover it.
+     The document still scrolls. This is not a second scroller. */
+  .crok-column {
+    padding-bottom: calc(var(--phone-save-bar, 0px) + var(--mint-panel, 0px));
+  }
+}
+
+@media (max-width: 767px) {
+  /* Phones scroll the document. Locking the shell to 100dvh and scrolling main
+     made Chrome retarget taps near the bottom of that scroller onto div.crok-column
+     (Save time, Reject and send back). The kettle stays in normal flow, under the
+     page, with safe-area space so it does not cover the last control. */
+  html[data-crok-helper] .crok-shell,
+  html[data-crok-helper] .crok-shell > .crok-column,
+  html[data-crok-helper] .crok-shell main:not(.app-main-fill) {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  /* CROK Vault library: the file list and the folder tree are the scrollers.
+     The unlock above is for a page that scrolls the document. */
+  html[data-crok-helper] .crok-shell:has([data-vault-library-scroll]),
+  html[data-crok-helper] .crok-shell:has([data-vault-library-scroll]) > .crok-column {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+  /* Local AI transcript. flex-1 plus an absolute scroller is 0 tall once the
+     shell above is height:auto, so the conversation vanishes. flex-basis 0%
+     also ignores a plain height, so the frame opts out of flex and takes a
+     definite box: the viewport minus the header and the composer. The chat
+     script then tightens that box to the measured composer and footer.
+     Helper-off phones keep a real box too; the script clears it from 768px up
+     so the desktop column can flex inside the dvh shell. */
+  .ai-log-frame {
+    flex: none;
+    min-height: 12rem;
+    height: calc(100dvh - var(--app-header, 3.5rem) - 28rem - env(safe-area-inset-bottom, 0px));
+  }
+  html[data-crok-helper] main:not(.app-main-fill) {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  html[data-crok-helper] .crok-corner {
+    position: static;
+    left: auto;
+    bottom: auto;
+    z-index: 1;
+    margin: 0.75rem 0 max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    max-width: calc(100vw - 24px);
+  }
+  /* Typing hides the kettle without removing its box. display:none or
+     unmounting it grew the page on blur and the tap landed on div.crok-column. */
+  html[data-crok-helper] .crok-corner.is-reserved {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  main input[type="checkbox"],
+  main input[type="radio"] {
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    min-width: 1.5rem;
+    max-width: 1.5rem;
+    min-height: 1.5rem;
+    flex: 0 0 auto;
+  }
+}
+/* Narrow phones: a select or a long token must not widen the page. */
+@media (max-width: 480px) {
+  main {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  main.app-main-fill:has([data-vault-library-scroll]) {
+    overflow: hidden;
+  }
+  main :where(input, select, textarea, button, a, p, li, dd, dt, pre, span) {
+    max-width: 100%;
+  }
+  main :where(section, ul, li, div, form, dl, dd) {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crok-bob,
+  .crok-kettle-steam path,
+  .crok-kettle-spark,
+  .crok-kettle-alive,
+  .crok-kettle-wisp {
+    animation: none !important;
+  }
+  .crok-spotlight {
+    transition: none;
+  }
+}
+@media print {
+  .crok-corner,
+  .crok-bubble,
+  .crok-spotlight,
+  .crok-hint {
+    display: none !important;
+  }
+}
+
+/* The open estimate section scrolls its line table. The section header, the
+   section tabs, and the rest of the estimate stay on the page. The sticky
+   cells are only the line table's own header, so an expanded assembly stays
+   in the rows. Print lays every row out with the page. */
+.section-line-scroll {
+  max-width: 100%;
+  max-height: max(16rem, calc(100dvh - var(--app-header, 0px) - 14rem));
+  overflow: auto;
+  scroll-padding-top: 2.25rem;
+  scroll-padding-bottom: 0.5rem;
+  scrollbar-gutter: stable;
+}
+.section-line-scroll:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+.section-line-scroll > table > thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  box-shadow: inset 0 -1px 0 var(--color-border);
+}
+/* Contract review print. Kept ahead of the line-table print block. */
+@media print {
+  main:has(.contract-review) {
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
+  }
+  .contract-review {
+    gap: 0.15rem;
+    padding: 0.25rem 0.35rem;
+    overflow: visible;
+    color: #1a1c1f !important;
+    color-scheme: light;
+    background: #fff !important;
+    border-color: #1a1c1f !important;
+    break-before: avoid;
+    break-after: avoid;
+  }
+  .contract-review header {
+    display: block;
+    border-color: #1a1c1f !important;
+  }
+  .contract-review-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .contract-review-facts {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 0.1rem 0.45rem !important;
+  }
+  .contract-review-groups > :last-child:nth-child(odd),
+  .contract-review-signs > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+  .contract-review-groups > :last-child:nth-child(odd) .contract-review-fields {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.2rem 0.6rem !important;
+  }
+  .contract-review-groups > :last-child:nth-child(odd) .contract-review-choices {
+    flex: 0 0 calc(50% - 0.4rem);
+    width: calc(50% - 0.4rem) !important;
+    max-width: calc(50% - 0.4rem);
+  }
+  .contract-review-groups > :last-child:nth-child(odd) .contract-review-dates,
+  .contract-review-groups > :last-child:nth-child(odd) .review-date {
+    flex: 0 0 11rem !important;
+    width: 11rem !important;
+    max-width: 11rem !important;
+  }
+  .contract-review-choices {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-color: #1a1c1f !important;
+  }
+  .contract-review-choice {
+    min-height: 0 !important;
+    padding: 0 0.1rem !important;
+    color: #1a1c1f !important;
+    background: transparent !important;
+    font-size: 8pt !important;
+  }
+  .contract-review-choice:has(input:checked) {
+    font-weight: 700;
+    background: transparent !important;
+    color: #1a1c1f !important;
+    outline: 1px solid #1a1c1f;
+  }
+  .contract-review-hours,
+  .contract-review-notice {
+    background: transparent !important;
+    color: #1a1c1f !important;
+    border-color: #1a1c1f !important;
+  }
+  .contract-review-notice {
+    color: #9b1c1c !important;
+    border-color: #9b1c1c !important;
+  }
+  .contract-review :is(.text-muted, .text-fg) {
+    color: #1a1c1f !important;
+  }
+  .contract-review .text-danger {
+    color: #9b1c1c !important;
+  }
+  .contract-review-groups,
+  .contract-review-signs {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 0.15rem 0.4rem !important;
+  }
+  .contract-review-group,
+  .contract-review-sign {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding-top: 0.05rem;
+    padding-bottom: 0.05rem;
+    border-color: #1a1c1f !important;
+    background: transparent !important;
+  }
+  .contract-review input,
+  .contract-review select,
+  .contract-review textarea {
+    height: 1.25rem !important;
+    min-height: 0 !important;
+    color: #1a1c1f !important;
+    color-scheme: light;
+    background: #fff !important;
+    border-color: #5c6570 !important;
+    font-size: 11pt;
+  }
+  .contract-review .review-date {
+    width: 11rem !important;
+    max-width: 100%;
+  }
+  .contract-review .review-date input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+}
+@media print {
+  .section-line-scroll {
+    max-height: none;
+    overflow: visible;
+    scroll-padding: 0;
+  }
+  .section-line-scroll > table > thead th {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+/* PID cockpit range inputs: native, keyboard accessible, CROK dark. */
+.pid-range {
+  accent-color: var(--color-primary);
+  height: 1rem;
+  cursor: pointer;
+}
+.pid-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pipeline-bar {
+  cursor: pointer;
+  outline: none;
+}
+.pipeline-bar .pipeline-tip {
+  opacity: 0;
+  pointer-events: none;
+}
+.pipeline-bar:hover .pipeline-tip,
+.pipeline-bar:focus .pipeline-tip,
+.pipeline-bar:focus-visible .pipeline-tip {
+  opacity: 1;
+}
+.pipeline-bar-rect {
+  stroke: transparent;
+}
+.pipeline-bar:focus-visible .pipeline-bar-rect {
+  stroke: var(--color-fg);
+  stroke-width: 1.5px;
+}
+
+/* Spacing tokens used by the signed-in chrome. Radius stays on the theme. */
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --glass-blur: 16px;
+}
+
+.glass-bar,
+.crok-shell > .crok-column > header.sticky,
+.crok-shell .sticky.border-b,
+.crok-shell .sticky.border-t {
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  border-color: color-mix(in srgb, var(--color-border) 80%, transparent);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+}
+
+.glass-card,
+.crok-shell main :is(.rounded-xl, .rounded-lg).border.bg-surface {
+  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(12px) saturate(1.12);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar,
+  .crok-shell > .crok-column > header.sticky,
+  .crok-shell .sticky.border-b,
+  .crok-shell .sticky.border-t {
+    background: var(--color-bg);
+  }
+  .glass-card,
+  .crok-shell main :is(.rounded-xl, .rounded-lg).border.bg-surface {
+    background-color: var(--color-surface);
+  }
+}
+
+.crok-shell main {
+  view-transition-name: crok-page;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* A module switch fades the page in place. The browser's group animation
+   is a 250ms move, longer than this 160ms fade. `both` holds the last
+   keyframe, so the outgoing snapshot stays transparent after the fade.
+   Without it, that snapshot pops back to full opacity for the rest of
+   the move and the previous module flashes on screen. */
+::view-transition-group(crok-page) {
+  animation: none;
+}
+
+::view-transition-old(crok-page) {
+  animation: crok-fade-out 160ms ease both;
+}
+
+::view-transition-new(crok-page) {
+  animation: crok-fade-in 160ms ease both;
+}
+
+@keyframes crok-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes crok-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.crok-skeleton {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.crok-skeleton-row,
+.crok-skeleton-title,
+.crok-skeleton-block {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--color-raised),
+    color-mix(in srgb, var(--color-surface) 35%, var(--color-raised)),
+    var(--color-raised)
+  );
+  background-size: 200% 100%;
+  animation: crok-shimmer 1.15s ease-in-out infinite;
+}
+
+.crok-skeleton-row {
+  height: 2.75rem;
+}
+
+.crok-skeleton-title {
+  height: 1.5rem;
+  width: 16rem;
+  max-width: 70%;
+}
+
+.crok-skeleton-block {
+  height: 14rem;
+}
+
+@keyframes crok-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.save-check {
+  color: var(--color-ok);
+}
+
+@keyframes save-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.crok-pulse {
+  animation: crok-pulse 1.1s ease-out 2;
+}
+
+@keyframes crok-pulse {
+  0% {
+    outline: 2px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+    outline-offset: 0;
+  }
+  100% {
+    outline: 2px solid transparent;
+    outline-offset: 6px;
+  }
+}
+
+.crok-command-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  align-items: start;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  background: color-mix(in srgb, var(--color-bg) 35%, transparent);
+}
+
+.crok-command {
+  width: min(36rem, 100%);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.18);
+}
+
+.crok-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.crok-confetti i {
+  position: absolute;
+  top: 18%;
+  left: calc(8% + (var(--i) * 3.1%));
+  width: 0.45rem;
+  height: 0.7rem;
+  border-radius: 1px;
+  background: var(--color-primary);
+  animation: crok-confetti-fall 1s ease-in forwards;
+}
+
+.crok-confetti i:nth-child(3n) {
+  background: var(--color-ok);
+}
+
+.crok-confetti i:nth-child(3n + 1) {
+  background: var(--color-warn);
+}
+
+@keyframes crok-confetti-fall {
+  to {
+    transform: translateY(70vh) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .save-check {
+    animation: save-pop 0.4s ease;
+  }
+}
+
+/* Top progress bar for a click that is still loading. It only appears after
+   350 ms (see NavProgress), so quick navigation never flashes it. */
+.crok-nav-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-primary, #e8a34a), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: crok-nav-progress 1.1s ease-in-out infinite;
+}
+
+@keyframes crok-nav-progress {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(crok-page),
+  ::view-transition-new(crok-page),
+  ::view-transition-group(crok-page) {
+    animation: none;
+  }
+  .crok-nav-progress {
+    animation: none;
+    background: var(--color-primary, #e8a34a);
+    opacity: 0.6;
+  }
+  .crok-skeleton-row,
+  .crok-skeleton-title,
+  .crok-skeleton-block,
+  .save-check,
+  .crok-pulse,
+  .crok-confetti,
+  .crok-confetti i {
+    animation: none;
+  }
+  .crok-skeleton-row,
+  .crok-skeleton-title,
+  .crok-skeleton-block {
+    background: var(--color-raised);
+  }
+  .crok-confetti {
+    display: none;
+  }
+  .mint-menu,
+  .mint-menu-item {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+  .mint-menu-item:hover {
+    transform: none;
+  }
+}
+
+/* Material catalog. The editor and the list share one track.
+   Description flexes. UOM stays wide enough that the menu does not clip.
+   Around a 1280px window the manufacturer fields wrap to a second line.
+   One line only when the page itself is wide enough for every column. */
+.parts-board {
+  container-name: parts;
+  container-type: inline-size;
+}
+
+.parts-columns {
+  display: grid;
+  gap: 0.375rem 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.parts-id {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.parts-id-text {
+  min-width: 0;
+  text-align: left;
+}
+
+.parts-id-number {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.parts-id-hours {
+  display: block;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .parts-columns {
+    align-items: start;
+    grid-template-columns:
+      minmax(11.5rem, 0.95fr)
+      minmax(14rem, 2.8fr)
+      minmax(7.75rem, 0.85fr)
+      6.25rem
+      6.5rem
+      6.5rem
+      auto;
+    grid-template-areas:
+      "part desc type uom cost list action"
+      "mfg mfgpart vendor vendor notes notes .";
+  }
+
+  .parts-columns-form {
+    align-items: start;
+    grid-template-areas:
+      "part desc type uom cost list action"
+      "mfg mfgpart vendor vendor notes notes notes";
+  }
+
+  .parts-columns-form .parts-notes {
+    overflow: hidden;
+  }
+
+  .parts-part { grid-area: part; }
+  .parts-desc { grid-area: desc; }
+  .parts-type { grid-area: type; }
+  .parts-uom { grid-area: uom; }
+  .parts-cost { grid-area: cost; }
+  .parts-list { grid-area: list; }
+  .parts-mfg { grid-area: mfg; }
+  .parts-mfgpart { grid-area: mfgpart; }
+  .parts-vendor { grid-area: vendor; }
+  .parts-notes { grid-area: notes; }
+  .parts-action { grid-area: action; }
+}
+
+@container parts (min-width: 96rem) {
+  .parts-columns {
+    grid-template-columns:
+      minmax(11.5rem, 0.95fr)
+      minmax(16rem, 3fr)
+      minmax(8.5rem, 0.9fr)
+      6.25rem
+      6.5rem
+      6.5rem
+      minmax(6.5rem, 0.8fr)
+      minmax(7.5rem, 0.95fr)
+      minmax(6rem, 0.75fr)
+      minmax(6.5rem, 0.9fr)
+      auto;
+    grid-template-areas: "part desc type uom cost list mfg mfgpart vendor notes action";
+  }
+}
+
+/* Notes on the part card. A short note stays on one line at a readable
+   minimum. The script grows the box out to the row, then lets the text wrap.
+   The box itself does not scroll. */
+.part-notes-input {
+  box-sizing: border-box;
+  display: block;
+  width: 16ch;
+  min-width: min(16ch, 100%);
+  max-width: 100%;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: 0.3125rem 0.75rem;
+  line-height: 1rem;
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* Contract review is one screen on a desktop and one Letter page in print.
+   Phones stay a single scrolling column. Text stays at the body size.
+   Date inputs share --review-date-w so every date lines up. */
+.contract-review {
+  --review-date-w: 12.5rem;
+}
+.contract-review-group {
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+}
+.contract-review-group > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.contract-review-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.contract-review-legend-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.contract-review-fact dt,
+.review-date-label {
+  display: block;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.contract-review-fact dd {
+  margin: 0.2rem 0 0;
+  color: var(--color-fg);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.review-date {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+  width: min(100%, var(--review-date-w));
+  min-width: 0;
+  max-width: var(--review-date-w);
+}
+.review-date-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.contract-review-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+}
+.contract-review-hours {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.contract-review-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+.contract-review-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.25rem 0.375rem;
+  border-radius: 6px;
+  color: var(--color-fg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+.contract-review-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.contract-review-choice input:focus {
+  outline: none;
+}
+.contract-review-choice:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+.contract-review-choice:hover {
+  color: var(--color-fg);
+}
+.contract-review-choice:has(input:checked) {
+  background: var(--color-primary);
+  color: var(--color-primary-fg);
+  font-weight: 600;
+}
+.contract-review-choice:has(input:checked):hover {
+  color: var(--color-primary-fg);
+}
+.contract-review-group:disabled .contract-review-choice {
+  cursor: default;
+}
+@media (min-width: 1280px) {
+  .contract-review-groups > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .contract-review-groups > :last-child:nth-child(odd) .contract-review-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem 1.5rem;
+  }
+  .contract-review-groups > :last-child:nth-child(odd) .contract-review-choices {
+    flex: 0 0 calc(50% - 0.75rem);
+    width: calc(50% - 0.75rem);
+    max-width: calc(50% - 0.75rem);
+  }
+  .contract-review-groups > :last-child:nth-child(odd) .contract-review-dates,
+  .contract-review-groups > :last-child:nth-child(odd) .review-date {
+    flex: 0 0 var(--review-date-w);
+    width: var(--review-date-w);
+    max-width: var(--review-date-w);
+  }
+  .contract-review-choice {
+    min-height: 2rem;
+  }
+}
+@media (max-width: 639px) {
+  .contract-review-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1279px) {
+  .contract-review .review-date {
+    flex: 0 1 var(--review-date-w);
+    width: min(100%, var(--review-date-w));
+    min-width: 0;
+    max-width: 100%;
+  }
+  .contract-review .review-date input {
+    flex: 1 1 auto;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+}
+@media (min-width: 1280px) {
+  main:has(.contract-review) {
+    padding-top: 0.5rem;
+  }
+  .contract-review input[type="date"],
+  .contract-review select {
+    height: 2rem;
+    min-height: 2rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* Number format fields sit in one compact row. Each input is about as wide
+   as its expected value. The ch width is the fallback. field-sizing grows
+   with the text where the browser supports it. A phone stacks the row. */
+.number-format-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.number-format-field {
+  flex: 0 1 11rem;
+  width: 11rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.number-format-input {
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.number-format-input-prefix {
+  width: 8ch;
+}
+
+.number-format-input-digits,
+.number-format-input-next {
+  padding-right: 0.15rem;
+}
+
+.number-format-input-digits {
+  width: 5ch;
+}
+
+.number-format-input-sep {
+  width: 4ch;
+}
+
+.number-format-input-next {
+  width: 10ch;
+}
+
+@supports (field-sizing: content) {
+  .number-format-input {
+    field-sizing: content;
+    width: auto;
+  }
+
+  .number-format-input-prefix {
+    min-width: 8ch;
+  }
+
+  .number-format-input-digits {
+    min-width: 5ch;
+  }
+
+  .number-format-input-sep {
+    min-width: 4ch;
+  }
+
+  .number-format-input-next {
+    min-width: 10ch;
+  }
+}
+
+.number-format-preview {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.number-format-preview .font-mono {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .number-format-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .number-format-field {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
+
+/* Estimate settings. A percent or a day count is about 6ch. The ch width is
+   the fallback. field-sizing grows with the text where the browser supports
+   it. Notes stay on a readable measure. A phone stacks the rows and does not
+   stretch the short fields. Letterhead marks stay a fixed tile so they wrap
+   instead of stretching across the card. */
+.settings-note {
+  max-width: 65ch;
+}
+
+.pm-rate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pm-rate-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.pm-rate-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pm-rate-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.pm-rate-input {
+  display: block;
+  box-sizing: border-box;
+  width: 6ch;
+  max-width: 100%;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.pm-rate-suffix {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.pm-rate-save {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.settings-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.settings-fit-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.settings-fit-days {
+  display: block;
+  box-sizing: border-box;
+  width: 6ch;
+  max-width: 100%;
+  padding-left: 0.5rem;
+  padding-right: 0.15rem;
+}
+
+.settings-fit-select {
+  width: fit-content;
+  min-width: min(12rem, 100%);
+  max-width: min(28rem, 100%);
+}
+
+.letterhead-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.letterhead-mark {
+  width: 5.5rem;
+  max-width: 100%;
+}
+
+.accred-name {
+  width: 14ch;
+  max-width: min(18rem, 100%);
+  flex: 0 1 auto;
+}
+
+@supports (field-sizing: content) {
+  .pm-rate-input,
+  .settings-fit-days,
+  .settings-fit-select,
+  .accred-name {
+    field-sizing: content;
+    width: auto;
+  }
+
+  .pm-rate-input,
+  .settings-fit-days {
+    min-width: 6ch;
+  }
+
+  .settings-fit-select {
+    min-width: min(12rem, 100%);
+    max-width: min(28rem, 100%);
+  }
+
+  .accred-name {
+    min-width: min(12ch, 100%);
+    max-width: min(18rem, 100%);
+  }
+}
+
+@media (max-width: 40rem) {
+  .pm-rate-row,
+  .pm-rate-fields,
+  .settings-fit-fields {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pm-rate-save {
+    width: 100%;
+  }
+}
+
+/* Estimate builder canvas. Pan and zoom stay inside this box. */
+.builder-flow .react-flow,
+.builder-flow .react-flow__renderer,
+.builder-flow .react-flow__pane {
+  overflow: hidden;
+}
+
+.builder-flow .builder-zoom {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-raised);
+}
+
+.builder-flow .builder-zoom button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.builder-flow .builder-zoom button:last-child {
+  border-bottom: 0;
+}
+
+.builder-flow .builder-zoom button:hover {
+  background: var(--color-surface);
+  color: var(--color-fg);
+}
+
+.builder-flow .builder-zoom svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: square;
+}
+
+.builder-flow .react-flow__node.builder-draggable {
+  cursor: grab;
+}
+
+.builder-flow .react-flow__node.builder-container {
+  pointer-events: none;
+}
+
+.builder-flow .react-flow__node.builder-container .builder-frame,
+.builder-flow .react-flow__node.builder-container .builder-handle,
+.builder-flow .react-flow__node.builder-container .react-flow__handle,
+.builder-flow .react-flow__node.builder-shell {
+  pointer-events: auto;
+}
+
+.builder-flow .builder-resize {
+  position: absolute;
+  z-index: 4;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.builder-flow .builder-resize[data-edge="n"],
+.builder-flow .builder-resize[data-edge="s"] {
+  left: 10px;
+  right: 10px;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.builder-flow .builder-resize[data-edge="n"] { top: -4px; }
+.builder-flow .builder-resize[data-edge="s"] { bottom: -4px; }
+
+.builder-flow .builder-resize[data-edge="e"],
+.builder-flow .builder-resize[data-edge="w"] {
+  top: 10px;
+  bottom: 10px;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.builder-flow .builder-resize[data-edge="e"] { right: -4px; }
+.builder-flow .builder-resize[data-edge="w"] { left: -4px; }
+
+.builder-flow .builder-resize[data-edge="ne"],
+.builder-flow .builder-resize[data-edge="nw"],
+.builder-flow .builder-resize[data-edge="se"],
+.builder-flow .builder-resize[data-edge="sw"] {
+  width: 10px;
+  height: 10px;
+}
+
+.builder-flow .builder-resize[data-edge="ne"] { top: -4px; right: -4px; cursor: nesw-resize; }
+.builder-flow .builder-resize[data-edge="nw"] { top: -4px; left: -4px; cursor: nwse-resize; }
+.builder-flow .builder-resize[data-edge="se"] { right: -4px; bottom: -4px; cursor: nwse-resize; }
+.builder-flow .builder-resize[data-edge="sw"] { left: -4px; bottom: -4px; cursor: nesw-resize; }
+
+.builder-menu,
+.builder-dialog {
+  position: fixed;
+  z-index: 40;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  max-height: min(360px, calc(100vh - 16px));
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-raised);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+}
+
+.builder-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+
+.builder-menu button {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-fg);
+  font-size: 13px;
+  text-align: left;
+}
+
+.builder-menu button:hover,
+.builder-menu button:focus-visible {
+  background: var(--color-bg);
+  outline: none;
+}
+
+.builder-menu button:disabled {
+  color: var(--color-muted);
+}
+
+.builder-dialog {
+  padding: 12px;
+}
+
+.builder-flow.builder-copying,
+.builder-flow.builder-copying .builder-draggable {
+  cursor: copy;
+}
+
+.builder-copy-badge {
+  position: fixed;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-trace);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.builder-copy-ghost {
+  position: absolute;
+  z-index: 6;
+  border: 1px dashed var(--color-trace);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-trace) 18%, transparent);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.builder-flow .builder-handle {
+  cursor: grab;
+}
+
+.builder-flow .builder-pinned .builder-handle,
+.builder-flow .react-flow__node.builder-pinned.builder-shell {
+  cursor: default;
+}
+
+.builder-flow .builder-pin {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.builder-flow .builder-pin[aria-pressed="true"],
+.builder-dock-head .builder-pin[aria-pressed="true"] {
+  color: var(--color-fg);
+}
+
+.builder-flow .builder-level-pins {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+}
+
+.builder-flow .builder-level-pins button {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-raised);
+  color: var(--color-fg);
+  font-size: 11px;
+}
+
+.builder-flow .builder-level-pins button[aria-pressed="true"] {
+  border-color: var(--color-trace);
+}
+
+.builder-dock {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.builder-dock-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.builder-dock-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.builder-dock-head .builder-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.builder-dock-body {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.builder-dock-rail {
+  display: none;
+}
+
+.builder-dock.is-auto .builder-dock-rail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+}
+
+.builder-dock-library.is-auto .builder-dock-rail {
+  border-right: 1px solid var(--color-border);
+}
+
+.builder-dock-inspector.is-auto .builder-dock-rail {
+  border-left: 1px solid var(--color-border);
+}
+
+.builder-dock.is-auto.is-open {
+  z-index: 20;
+}
+
+.builder-dock.is-auto .builder-dock-panel {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 8.75rem;
+  height: auto;
+  width: 13.5rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+.builder-dock-library.is-auto .builder-dock-panel {
+  left: 100%;
+  transform: translateX(-100%);
+}
+
+.builder-dock-inspector.is-auto .builder-dock-panel {
+  right: 100%;
+  bottom: 0;
+  height: auto;
+  width: 16.5rem;
+  transform: translateX(100%);
+}
+
+.builder-dock.is-auto.is-open .builder-dock-panel {
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+@media (min-width: 768px) {
+  .builder-dock-library:not(.is-auto) .builder-dock-panel {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .builder-dock-inspector:not(.is-auto) .builder-dock-panel {
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 767px) {
+  .builder-dock.is-auto .builder-dock-rail {
+    display: none;
+  }
+
+  .builder-dock.is-auto .builder-dock-panel,
+  .builder-dock-library.is-auto .builder-dock-panel,
+  .builder-dock-inspector.is-auto .builder-dock-panel,
+  .builder-dock.is-auto.is-open .builder-dock-panel {
+    position: static;
+    width: auto;
+    bottom: auto;
+    transform: none;
+    pointer-events: auto;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+.builder-flow .react-flow__attribution {
+  background: transparent;
+  color: #6a7178;
+}
+
+/* Mint desk. Spacing and a bar sit on the current palette, Graphite included.
+   Color-blind safe thickens the top edge. Status is never color alone. */
+.mint-panel {
+  font-size: 13px;
+}
+html[data-cvd="on"] .mint-panel {
+  box-shadow: inset 0 2px 0 var(--color-border-strong);
+}
+html[data-cvd="on"] .mint-panel [aria-pressed="true"] {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 1px;
+}
+
+/* Mint start menu. Category accents follow the current palette (Graphite
+   included) so a custom light or dark theme still contrasts. Selection is
+   never color alone: bold text plus a left bar. */
+:root {
+  --mint-cat-you: var(--color-umber);
+  --mint-cat-work: var(--rail-accent);
+  --mint-cat-money: var(--color-ok);
+  --mint-cat-talk: var(--color-info);
+  --mint-cat-tools: var(--color-chart-1);
+  --mint-cat-more: var(--color-chart-5);
+}
+.mint-menu-search {
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--mint-accent, var(--rail-accent)) 16%, var(--color-surface)),
+      var(--color-surface)
+    );
+}
+.mint-menu-item {
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+.mint-menu-item:hover {
+  background: color-mix(in srgb, var(--mint-accent, var(--rail-accent)) 10%, var(--color-raised));
+  transform: translateY(-1px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mint-menu {
+    transform-origin: bottom left;
+    animation: mint-menu-open 140ms ease-out;
+  }
+}
+@keyframes mint-menu-open {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Illustrated look (Desktop style: Illustrated). Bright surfaces, slate blue
+ * primary, teal and coral accents, silver details, soft rounded cards.
+ * Set on html[data-look] by app-shell so dialogs and portals match.
+ * !important is needed because the palette writes these vars inline on html.
+ * No blur and no new motion: it stays as fast as Classic. */
+html[data-look="illustrated"] {
+  --color-bg: #f4f7fb !important;
+  --color-surface: #ffffff !important;
+  --color-raised: #eef3f9 !important;
+  --color-fg: #16212e !important;
+  --color-muted: #566579 !important;
+  --color-subtle: #7a889b !important;
+  --color-primary: #3d5a80 !important;
+  --color-primary-fg: #ffffff !important;
+  --color-border: #dbe3ee !important;
+  --color-border-strong: #b9c6d6 !important;
+  --color-ok: #2a9d8f !important;
+  --color-warn: #c98a2b !important;
+  --color-danger: #d4574a !important;
+  --color-assist: #8a99ad !important;
+  --color-info: #3d7ea6 !important;
+  --color-trace: #2fb5bd !important;
+  --color-chart-1: #3d5a80 !important;
+  --color-chart-2: #2fb5bd !important;
+  --color-chart-3: #ff8a78 !important;
+  --color-chart-4: #98c1d9 !important;
+  --color-chart-5: #8b7fd1 !important;
+  --color-chart-6: #f2b56b !important;
+  --color-chart-7: #7fb69e !important;
+  --color-chart-8: #a9b4c2 !important;
+  --rail-bg: #ffffff !important;
+  --rail-ink: #16212e !important;
+  --rail-ink-dim: #34445a !important;
+  --rail-muted: #6b7a8e !important;
+  --rail-faint: #94a2b4 !important;
+  --rail-accent: #2fb5bd !important;
+  --rail-accent-ink: #ffffff !important;
+  --rail-alert: #ff8a78 !important;
+  --rail-panel: #f4f7fb !important;
+  --rail-panel-ink: #16212e !important;
+  --rail-panel-muted: #6b7a8e !important;
+  --rail-panel-line: #dbe3ee !important;
+  --glass-blur: 0px;
+  /* Look tokens other features read (Knapsack saucer, empty states). */
+  --look-accent: #2fb5bd;
+  --look-accent-2: #ff8a78;
+  --look-silver: linear-gradient(180deg, #ffffff 0%, #dfe6ee 55%, #b9c4d0 100%);
+  --look-card-shadow: 0 1px 2px rgba(22, 33, 46, 0.06), 0 6px 18px rgba(22, 33, 46, 0.07);
+  --look-radius: 14px;
+  --knapsack-hull: linear-gradient(180deg, #ffffff 0%, #e3e9f0 50%, #aeb9c6 100%);
+  --knapsack-rim: #c6d0db;
+  --knapsack-dome: rgba(47, 181, 189, 0.22);
+  --knapsack-glow: rgba(47, 181, 189, 0.45);
+  --knapsack-beam: rgba(47, 181, 189, 0.18);
+  --knapsack-bay-bg: #ffffff;
+  --knapsack-bay-ink: #16212e;
+  --knapsack-bay-border: #dbe3ee;
+  --knapsack-pin: #ff8a78;
+  --knapsack-shadow: 0 10px 30px rgba(22, 33, 46, 0.16);
+  color-scheme: light !important;
+  background-color: var(--color-bg) !important;
+  color: var(--color-fg) !important;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-look="illustrated"] {
+    --color-bg: #0f141b !important;
+    --color-surface: #18202b !important;
+    --color-raised: #202a37 !important;
+    --color-fg: #eef2f7 !important;
+    --color-muted: #9aa8bb !important;
+    --color-subtle: #7b899c !important;
+    --color-primary: #8fb3dd !important;
+    --color-primary-fg: #0f141b !important;
+    --color-border: #2a3646 !important;
+    --color-border-strong: #3c4b5f !important;
+    --color-ok: #3fc1b0 !important;
+    --color-warn: #e0a85a !important;
+    --color-danger: #ff8a78 !important;
+    --color-assist: #a9b6c7 !important;
+    --color-chart-1: #8fb3dd !important;
+    --color-chart-2: #3fc1c9 !important;
+    --color-chart-3: #ff8a78 !important;
+    --rail-bg: #141b24 !important;
+    --rail-ink: #eef2f7 !important;
+    --rail-ink-dim: #c7d1de !important;
+    --rail-muted: #8796a9 !important;
+    --rail-faint: #6d7b8e !important;
+    --rail-accent: #3fc1c9 !important;
+    --rail-accent-ink: #08161a !important;
+    --rail-panel: #18202b !important;
+    --rail-panel-ink: #eef2f7 !important;
+    --rail-panel-muted: #8796a9 !important;
+    --rail-panel-line: #2a3646 !important;
+    --look-accent: #3fc1c9;
+    --look-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.28);
+    --knapsack-hull: linear-gradient(180deg, #e9eef4 0%, #aab6c3 55%, #6f7c8b 100%);
+    --knapsack-rim: #8794a3;
+    --knapsack-bay-bg: #18202b;
+    --knapsack-bay-ink: #eef2f7;
+    --knapsack-bay-border: #2a3646;
+    --knapsack-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    color-scheme: dark !important;
+  }
+}
+/* Soft rounded cards and dialogs. */
+html[data-look="illustrated"] .bg-surface.border,
+html[data-look="illustrated"] [role="dialog"] {
+  box-shadow: var(--look-card-shadow);
+}
+html[data-look="illustrated"] .bg-surface.rounded-lg,
+html[data-look="illustrated"] .bg-surface.rounded-md,
+html[data-look="illustrated"] [role="dialog"] {
+  border-radius: var(--look-radius);
+}
+/* Silver detail on the primary button edge and the active nav item. */
+html[data-look="illustrated"] .bg-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(22, 33, 46, 0.12);
+}
+html[data-look="illustrated"] input:focus-visible,
+html[data-look="illustrated"] select:focus-visible,
+html[data-look="illustrated"] textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--look-accent) 60%, transparent);
+  outline-offset: 1px;
+}
+html[data-look="illustrated"] thead th {
+  background: var(--color-raised);
+}
+/* Empty-state art, shown only under this look. */
+.look-art {
+  display: none;
+}
+html[data-look="illustrated"] .look-art {
+  display: block;
+  width: 168px;
+  height: auto;
+  margin: 0 auto 10px;
+}
+html[data-look="illustrated"] .look-hero {
+  background: var(--color-bg) url("/look/hero-illustrated.webp") right center / auto 100% no-repeat;
+}
+html[data-look="illustrated"] .look-art {
+  mix-blend-mode: multiply;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-look="illustrated"] .look-art {
+    mix-blend-mode: normal;
+    background: #ffffff;
+    border-radius: var(--look-radius);
+    padding: 6px;
+    opacity: 0.92;
+  }
+}
+

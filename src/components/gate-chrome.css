@@ -1,0 +1,366 @@
+/* Shared account-gate chrome. Marketing reuses the field, button, and panel rules. */
+
+.mkt-field span,
+.gate-field > span {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.mkt-field input,
+.gate-field input,
+.gate-field select {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.3rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  padding: 0 0.8rem;
+  font: inherit;
+}
+
+.mkt-field .pw-wrap {
+  position: relative;
+  margin-top: 0.3rem;
+}
+
+.mkt-field .pw-wrap input {
+  margin-top: 0;
+  padding-right: 2.75rem;
+}
+
+.mkt-field .pw-toggle {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.mkt-field .pw-toggle:hover,
+.mkt-field .pw-toggle:focus-visible {
+  color: var(--color-fg);
+}
+
+.mkt-field .pw-toggle:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 1px;
+}
+
+.mkt-panel,
+.gate-card {
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  padding: 1.25rem 1.3rem 1.35rem;
+}
+
+.mkt-btn,
+.gate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  border: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mkt-btn-solid,
+.gate-btn-solid {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+.mkt-btn-solid:hover,
+.gate-btn-solid:hover {
+  opacity: 0.9;
+}
+
+.mkt-btn-ghost,
+.gate-btn-ghost {
+  border: 1px solid var(--color-border-strong);
+  background: color-mix(in srgb, var(--color-bg) 40%, transparent);
+  color: var(--color-fg);
+}
+
+.mkt-btn-ghost:hover,
+.gate-btn-ghost:hover {
+  border-color: var(--color-fg);
+}
+
+.gate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gate-btn:focus-visible,
+.gate-field input:focus-visible,
+.gate-field select:focus-visible,
+.gate-link:focus-visible {
+  outline: 2px solid var(--color-trace);
+  outline-offset: 2px;
+}
+
+.gate {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  padding: 0.75rem;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.gate-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gate-blob {
+  position: absolute;
+  width: min(70vw, 420px);
+  height: min(70vw, 420px);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-trace) 42%, transparent), transparent 68%);
+}
+
+.gate-blob:nth-child(1) {
+  top: -18%;
+  left: -20%;
+}
+
+.gate-blob:nth-child(2) {
+  top: -24%;
+  right: -18%;
+  width: min(50vw, 320px);
+  height: min(50vw, 320px);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-fg) 16%, transparent), transparent 70%);
+}
+
+.gate-blob:nth-child(3) {
+  bottom: -30%;
+  left: 30%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-ok) 28%, transparent), transparent 68%);
+}
+
+.gate-card {
+  position: relative;
+  z-index: 1;
+  width: min(26rem, 100%);
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  box-shadow:
+    0 24px 50px color-mix(in srgb, #000 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-fg) 8%, transparent);
+}
+
+.gate-card-wide {
+  width: min(36rem, 100%);
+}
+
+.gate-card-embed {
+  width: 100%;
+  max-height: none;
+  margin-top: 0.75rem;
+  box-shadow: none;
+}
+
+.gate-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-trace);
+}
+
+.gate-word {
+  margin: 0.4rem 0 0;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.gate-title {
+  margin: 0.8rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.gate-lede {
+  margin: 0.55rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.gate-lede p {
+  margin: 0.35rem 0 0;
+}
+
+.gate-body {
+  margin-top: 1rem;
+}
+
+.gate-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.gate-form .gate-btn {
+  width: 100%;
+}
+
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.gate-actions .gate-btn {
+  width: auto;
+  flex: 1 1 8.5rem;
+}
+
+.gate-link {
+  color: var(--color-fg);
+  font-size: 0.92rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gate-link:hover {
+  color: var(--color-trace);
+}
+
+.gate-note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.gate-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 390px) {
+  .gate {
+    padding: 0.5rem;
+  }
+  .gate-card {
+    padding: 0.9rem 0.8rem 1rem;
+  }
+  .gate-word {
+    font-size: 1.4rem;
+  }
+  .gate-title {
+    font-size: 1.2rem;
+  }
+  .gate-card {
+    max-height: calc(100dvh - 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gate-card {
+    animation: gate-in 0.55s ease;
+  }
+  .gate-blob {
+    animation: gate-drift 26s ease-in-out infinite alternate;
+  }
+  .gate-blob:nth-child(2) {
+    animation-duration: 32s;
+    animation-direction: alternate-reverse;
+  }
+  .gate-blob:nth-child(3) {
+    animation-duration: 36s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-card,
+  .gate-blob {
+    animation: none;
+  }
+  .mkt-btn,
+  .gate-btn,
+  .mkt-field .pw-toggle {
+    transition: none;
+  }
+}
+
+@keyframes gate-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gate-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(4%, 6%, 0);
+  }
+}
+
+/* Illustrated look on the sign-in pages: the office-tools art on the right, no mesh. */
+html[data-look="illustrated"] .gate {
+  background: var(--color-bg) url("/look/hero-illustrated.webp") right center / cover no-repeat;
+}
+@media (min-width: 901px) {
+  /* Card on the open left side so the art stays visible. */
+  html[data-look="illustrated"] .gate-card {
+    justify-self: start;
+    margin-left: 7vw;
+  }
+}
+html[data-look="illustrated"] .gate-mesh {
+  display: none;
+}
+html[data-look="illustrated"] .gate-card {
+  box-shadow: var(--look-card-shadow);
+}
+@media (max-width: 900px) {
+  html[data-look="illustrated"] .gate {
+    background-image: none;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  html[data-look="illustrated"] .gate {
+    background-blend-mode: soft-light;
+  }
+}

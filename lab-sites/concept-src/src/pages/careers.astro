@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { roles } from '../data/site';
+---
+<Base title="Careers">
+  <PageHero eyebrow="Careers" title="Build the controls team you would want to work for." lede="Real projects, mentors who answer, paid training and a team that looks like the people it serves." img="team" />
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Open roles</h2><p>Example roles for this concept site. The apply form below is a demo.</p></div>
+      <div class="grid g3">{roles.map(r => <article class="card"><div class="card-b"><span class="code">{r.where}</span><h3>{r.title}</h3><p>{r.text}</p><a class="more" href="#apply">Apply →</a></div></article>)}</div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap split" style="align-items:start">
+      <div><h2>What you can expect</h2><ul class="ticks"><li>Competitive pay, medical, dental, vision and retirement benefits</li><li>Paid training and certification time on the platforms you support</li><li>Mentorship and a clear growth path</li><li>Modern tools: version control, simulation and edge AI hardware</li><li>A team where every background is welcome and every voice counts</li></ul><p class="note">Northline Integration is committed to equal employment opportunity for all employees and applicants.</p></div>
+      <form class="form" id="apply" action="/thanks/" method="get" data-demo>
+        <h3>Apply (demo)</h3>
+        <div class="row"><label>Name<input name="name" autocomplete="name" required /></label><label>Email<input name="email" type="email" autocomplete="email" required /></label></div>
+        <label>Role<select name="role">{roles.map(r => <option>{r.title}</option>)}</select></label>
+        <label>Tell us about a problem you solved<textarea name="note" rows="4"></textarea></label>
+        <button class="btn" type="submit">Send application</button>
+        <p class="form-note">Demo form: it sends nothing and stores nothing.</p>
+      </form>
+    </div>
+  </section>
+</Base>

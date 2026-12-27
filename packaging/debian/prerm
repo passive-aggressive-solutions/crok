@@ -1,0 +1,34 @@
+#!/bin/sh
+set -e
+if [ -d /run/systemd/system ] && [ "$1" = remove ]; then
+  timers="crok-backup.timer crok-backup-request.path crok-backup-request.service crok-cron-price-cutover.timer crok-cron-pid-step.timer crok-cron-telemetry-prune.timer crok-cron-recruit-scan.timer crok-cron-seeker-sweep.timer crok-cron-job-feed.timer crok-cron-knox-sweep.timer crok-cron-demo-wipe.timer"
+  systemctl stop $timers crok-worker.service crok.service >/dev/null 2>&1 || true
+  systemctl disable $timers >/dev/null 2>&1 || true
+  systemctl disable crok-worker.service crok.service >/dev/null 2>&1 || true
+fi
+
+# Drop-in from crok setup proxy. Package removal and a downgrade delete it
+# and reload caddy so the packaged unit is in effect again. A forward upgrade
+# leaves the file; the new package refreshes it.
+caddy_environ_dropin=/etc/systemd/system/caddy.service.d/no-environ.conf
+remove_caddy_environ_dropin() {
+  rm -f "$caddy_environ_dropin"
+  rmdir /etc/systemd/system/caddy.service.d 2>/dev/null || true
+  if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl try-restart caddy >/dev/null 2>&1 || true
+  fi
+  return 0
+}
+case "$1" in
+  remove)
+    remove_caddy_environ_dropin
+    ;;
+  upgrade)
+    cur=$(dpkg-query -W -f '${Version}' crok 2>/dev/null || true)
+    if [ -n "${2:-}" ] && [ -n "$cur" ] && dpkg --compare-versions "$2" lt "$cur"; then
+      remove_caddy_environ_dropin
+    fi
+    ;;
+esac
+exit 0

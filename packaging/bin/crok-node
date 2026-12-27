@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the Node runtime that ships with CROK (/opt/crok/node), falling back to a system node >= 22.
+if [ -x /opt/crok/node/bin/node ]; then exec /opt/crok/node/bin/node "$@"; fi
+exec node "$@"

@@ -1,0 +1,413 @@
+{
+  "retrieved": "2026-10-29",
+  "files": [
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/LICENSE",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/LICENSE",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/README.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/README.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/get-started/first-server.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/get-started/first-server.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/get-started/packages.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/get-started/packages.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/index.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/index.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/migration/upgrade-to-v2.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/migration/upgrade-to-v2.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/serving/authorization.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/serving/authorization.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/serving/http.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/serving/http.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/serving/stdio.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/serving/stdio.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/serving/web-standard.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/serving/web-standard.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v2/docs/testing.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/39ae8e6192cf43273aaaf2de4169dfa9f7216e28/docs/testing.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "39ae8e6192cf43273aaaf2de4169dfa9f7216e28",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v1/LICENSE",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/3b73021a0a2272c0c04c3917bcdb03398b3ec63f/LICENSE",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "3b73021a0a2272c0c04c3917bcdb03398b3ec63f",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/typescript-sdk-v1/README.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/3b73021a0a2272c0c04c3917bcdb03398b3ec63f/README.md",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "commit": "3b73021a0a2272c0c04c3917bcdb03398b3ec63f",
+      "license": "Documentation CC-BY-4.0. Code Apache-2.0, with earlier MIT contributions that have not been relicensed.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/python-sdk/LICENSE",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14/LICENSE",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+      "license": "MIT",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/python-sdk/README.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14/README.md",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+      "license": "MIT",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/python-sdk/docs/get-started/index.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14/docs/get-started/index.md",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+      "license": "MIT",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/python-sdk/docs/get-started/installation.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14/docs/get-started/installation.md",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+      "license": "MIT",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/python-sdk/docs/migration.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14/docs/migration.md",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+      "license": "MIT",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/python-sdk/docs/servers/index.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14/docs/servers/index.md",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+      "license": "MIT",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/python-sdk/docs/servers/tools.md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14/docs/servers/tools.md",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+      "license": "MIT",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/LICENSE",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/LICENSE",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/architecture/index.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/architecture/index.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/authorization/authorization-server-discovery.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/authorization/authorization-server-discovery.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/authorization/client-registration.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/authorization/client-registration.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/authorization/index.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/authorization/index.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/authorization/security-considerations.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/authorization/security-considerations.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/index.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/index.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/patterns/cancellation.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/patterns/cancellation.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/patterns/index.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/patterns/index.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/patterns/mrtr.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/patterns/mrtr.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/patterns/progress.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/patterns/progress.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/patterns/subscriptions.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/patterns/subscriptions.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/transports/index.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/transports/index.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/transports/stdio.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/transports/stdio.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/transports/streamable-http.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/transports/streamable-http.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/basic/versioning.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/basic/versioning.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/changelog.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/changelog.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/client/elicitation.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/client/elicitation.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/client/roots.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/client/roots.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/client/sampling.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/client/sampling.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/deprecated.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/deprecated.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/index.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/index.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/discover.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/discover.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/index.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/index.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/prompts.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/prompts.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/resources.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/resources.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/tools.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/tools.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/utilities/caching.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/utilities/caching.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/utilities/completion.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/utilities/completion.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/utilities/logging.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/utilities/logging.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "dest": "docs/snapshots/mcp-spec/specification/draft/server/utilities/pagination.mdx",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/84d845729393f79b3fd3d392aa17cb86f5b6f95c/docs/specification/draft/server/utilities/pagination.mdx",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "commit": "84d845729393f79b3fd3d392aa17cb86f5b6f95c",
+      "license": "Specification text Apache-2.0. Other documentation CC-BY-4.0.",
+      "retrieved": "2026-10-29"
+    }
+  ]
+}

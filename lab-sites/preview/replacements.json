@@ -1,0 +1,125 @@
+{
+  "_readme": "Find-and-replace map for the Northline Integration preview at /lab/sites/preview. scripts/lab-sites.mjs applies it, top to bottom, to every text file of lab-sites/sample. Each find is a plain string (no patterns). Details are Northline's own public business details from northline.example (read 2026-12-12). No Northline photos or logo files are used: the logo mark is removed and the name shows as a text wordmark. Order matters: longer, more specific strings come first.",
+  "variant": "preview",
+  "rebase": {
+    "from": "/lab/sites/sample/",
+    "to": "/lab/sites/preview/"
+  },
+  "replacements": [
+    {
+      "why": "Privacy page contact sentence (before the generic address rule)",
+      "find": "Sample Controls Integration Co., 100 Example Way, Suite 4, Sampleville, ST 00000.",
+      "replace": "Northline Integration, 100 Example Way, Nashville, TN 37000, or 200 Sample Street, Sampletown, TN 37000."
+    },
+    {
+      "why": "Logo mark removed; the company name shows as a text wordmark",
+      "find": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 34 34\" aria-hidden=\"true\"><rect width=\"34\" height=\"34\" rx=\"8\" fill=\"#0f766e\"></rect><path d=\"M9 22l8-12 8 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"17\" cy=\"23\" r=\"2\" fill=\"#fff\"></circle></svg>",
+      "replace": ""
+    },
+    {
+      "why": "Careers page heading",
+      "find": "Join the Sample Controls team",
+      "replace": "Join our growing team at Northline Integration!"
+    },
+    {
+      "why": "Careers: benefits blurb",
+      "find": "Sample benefits text: medical, dental, vision, retirement plan with employer match, paid time off and paid training on the platforms you will support.",
+      "replace": "We offer a competitive and comprehensive benefits package that includes medical, prescription, dental, vision, life and disability insurance, 401(k), and paid time off. Our goal is to support you both professionally and personally as you grow with us."
+    },
+    {
+      "why": "Careers: equal-opportunity blurb",
+      "find": "Sample equal-opportunity statement: we welcome applicants of every background and make hiring decisions on skill and fit.",
+      "replace": "At Northline Integration, we are committed to providing equal employment opportunities to all employees and applicants for employment."
+    },
+    {
+      "why": "Free consultation: intro line",
+      "find": "Pick a date and time that suits you. No pressure, no obligation. (Sample copy.)",
+      "replace": "Choose a date and time that fits your schedule, and let’s discuss how we can help simplify your operations and drive results—no pressure, no obligations!"
+    },
+    {
+      "why": "Free consultation: what happens next",
+      "find": "After you choose a time you will receive a confirmation email with the details. It really is that simple. (Sample copy.)",
+      "replace": "Once you’ve selected your date and time, you’ll receive a confirmation email with all the details about your consultation. It’s that simple!"
+    },
+    {
+      "why": "Services: Commercial Electrical blurb",
+      "find": "Panel builds, power distribution and clean retrofits, documented so your maintenance team can follow them.",
+      "replace": "Expert wiring and installation, reliable power distribution systems, and seamless system upgrades and maintenance to ensure your operations run smoothly."
+    },
+    {
+      "why": "Services: Control Engineering blurb",
+      "find": "PLC and HMI design, networking and commissioning for lines that cannot afford surprises.",
+      "replace": "Precise wiring and installation, advanced system design, and reliable upgrades to optimize control and automation performance."
+    },
+    {
+      "why": "Services: Robotics blurb",
+      "find": "Cell layout, programming and lifecycle support for robot cells, from first install to year ten.",
+      "replace": "Efficient wiring and installation, tailored custom programming, and comprehensive lifecycle service programs to keep your robotic systems performing at their best."
+    },
+    {
+      "why": "About page history is invented sample text, so it stays generic",
+      "find": "the fictional Sample Controls grew",
+      "replace": "the company grew"
+    },
+    {
+      "why": "Company name (full)",
+      "find": "Sample Controls Integration Co.",
+      "replace": "Northline Integration"
+    },
+    {
+      "why": "Company name (short form)",
+      "find": "Sample Controls",
+      "replace": "Northline"
+    },
+    {
+      "why": "Tagline",
+      "find": "Industrial automation, wired right and kept running.",
+      "replace": "Simplifying Complex Industrial Automation Systems for Operational Efficiency"
+    },
+    {
+      "why": "Meta description",
+      "find": "Sample site: structure demo for an industrial controls integrator. All content is placeholder.",
+      "replace": "Industrial automation by Northline Integration (find-and-replace preview of the sample site)."
+    },
+    {
+      "why": "Footer note stays honest about what this is",
+      "find": "Demo site, sample content",
+      "replace": "Find-and-replace preview. Not the Northline site."
+    },
+    {
+      "why": "Email",
+      "find": "hello@example.com",
+      "replace": "sales@northline.example"
+    },
+    {
+      "why": "Phone, tel: link",
+      "find": "tel:+15550100142",
+      "replace": "tel:+15550100199"
+    },
+    {
+      "why": "Phone, shown text",
+      "find": "(555) 010-0142",
+      "replace": "(555) 010-0199"
+    },
+    {
+      "why": "Both offices (Nashville and Gallatin)",
+      "find": "100 Example Way, Suite 4, Sampleville, ST 00000",
+      "replace": "Nashville: 100 Example Way, Nashville, TN 37000<br>Gallatin: 200 Sample Street, Sampletown, TN 37000"
+    },
+    {
+      "why": "Home page hero label",
+      "find": "Sample industrial automation",
+      "replace": "Industrial automation"
+    },
+    {
+      "why": "Open-role location",
+      "find": "Sampleville, ST",
+      "replace": "Nashville, TN"
+    },
+    {
+      "why": "Lab chrome only: a small switch to flip between this current-site clone and the v2 concept (not part of either site)",
+      "find": "</body>",
+      "replace": "<div data-lab-switch role=\"group\" aria-label=\"Lab preview: switch site version\" style=\"position:fixed;left:12px;bottom:12px;z-index:90;display:flex;align-items:center;gap:2px;background:rgba(7,14,26,.92);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px;font:600 12px/1 system-ui,sans-serif\"><span style=\"color:#ffb000;padding:0 .5rem 0 .6rem;font-size:10px;letter-spacing:.1em;text-transform:uppercase\">Lab</span><a href=\"/lab/sites/preview/\" aria-current=\"true\" style=\"background:#ffb000;color:#0b1526;text-decoration:none;padding:.45rem .75rem;border-radius:999px\">Current</a><a href=\"/lab/sites/concept/\" style=\"color:#d4dceb;text-decoration:none;padding:.45rem .75rem;border-radius:999px\">v2</a></div></body>"
+    }
+  ]
+}

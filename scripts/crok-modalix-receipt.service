@@ -1,0 +1,20 @@
+[Unit]
+Description=CROK receipt reader on the EdgeKit Modalix (RapidOCR; MODALIX_RECEIPTS on the desk picks shadow or live)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=edgekit
+EnvironmentFile=/etc/crok-ingest.env
+Environment=CROK_URL=https://crok.us.com
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=4
+ExecStart=/opt/crok-receipt/venv/bin/python /usr/local/bin/crok-modalix-receipt.py
+Restart=always
+RestartSec=15
+Nice=10
+MemoryMax=900M
+
+[Install]
+WantedBy=multi-user.target

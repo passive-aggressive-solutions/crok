@@ -1,0 +1,52 @@
+name: CI install
+description: Refuse a host database, install Node 22, and install dependencies from this runner's tool cache. The job must checkout first; a self-hosted runner has no repo on disk until then.
+
+runs:
+  using: composite
+  steps:
+    - name: Refuse a host database or workspace env file
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ -n "${DATABASE_URL:-}" ]; then
+          echo "::error::Unset DATABASE_URL for user runner-ci. CI must not migrate a real database. See docs/ci-self-hosted-runner.md."
+          exit 1
+        fi
+        for f in .env .env.production .vercel/.env.production.local; do
+          if [ -f "$f" ]; then
+            echo "::error::Refusing to run with $f in the workspace. migrate would apply it."
+            exit 1
+          fi
+        done
+
+    - uses: actions/setup-node@v4
+      with:
+        # Node is unpacked into this runner's tool cache on first use and reused
+        # after that. Do not set `cache: npm`: that writes a GitHub Actions cache,
+        # which needs actions:write, and two jobs restoring one key will race.
+        node-version: "22"
+
+    - name: Install
+      shell: bash
+      run: |
+        set -euo pipefail
+        # runner.tool_cache is not a valid workflow expression (the file fails
+        # before any job starts). The runner sets RUNNER_TOOL_CACHE itself.
+        # Each listener has its own directory, so concurrent jobs do not share it.
+        if [ -z "${RUNNER_TOOL_CACHE:-}" ]; then
+          echo "::error::RUNNER_TOOL_CACHE is unset. Each runner install must keep its own tool cache. See docs/ci-self-hosted-runner.md."
+          exit 1
+        fi
+        export NPM_CONFIG_CACHE="${RUNNER_TOOL_CACHE}/crok-npm"
+        mkdir -p "$NPM_CONFIG_CACHE"
+        # --no-audit and --no-fund skip two registry round trips per install.
+        # The audit is not a gate here: security.yml runs osv-scanner on the lockfile.
+        npm ci --prefer-offline --no-audit --no-fund
+
+    - name: Runner capacity
+      shell: bash
+      run: |
+        echo "tool_cache=${RUNNER_TOOL_CACHE:-}"
+        echo "npm_cache=${RUNNER_TOOL_CACHE:-}/crok-npm"
+        node -e 'const os=require("os"); console.log("cpus", os.cpus().length, "availableParallelism", os.availableParallelism())'
+        nproc || true

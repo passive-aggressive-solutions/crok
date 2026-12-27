@@ -1,0 +1,33 @@
+title = "CROK gitleaks allowlist"
+
+[extend]
+useDefault = true
+
+# Findings already in the tree. Each block is one accepted case from the
+# first scan. A credential that does not match these still fails the job.
+
+[[allowlists]]
+description = "Preview OAuth client constant. Rotation is a follow-up that has to change the broker and this file together."
+targetRules = ["generic-api-key"]
+paths = ['''src/lib/auth/preview\.ts''']
+
+[[allowlists]]
+description = "Unit-test placeholder passed as the auth signing value."
+targetRules = ["generic-api-key"]
+regexes = ['''crok-test-secret-key-0123456789''']
+
+[[allowlists]]
+description = "Mail settings test uses a stand-in verification value."
+targetRules = ["generic-api-key"]
+regexes = ['''crok-verify=x''']
+
+[[allowlists]]
+description = "Browser storage key for nav pins. Not a credential."
+targetRules = ["generic-api-key"]
+regexes = ['''crok\.nav-pins\.v1''']
+
+[[allowlists]]
+description = "Mail runbook curl example uses the placeholder password PASS."
+targetRules = ["curl-auth-user"]
+paths = ['''ops/mail/RUNBOOK\.md''']
+regexes = [''':PASS\b''']

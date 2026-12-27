@@ -1,0 +1,7 @@
+# Install torch first from the CUDA index in README. Do not let this file replace it.
+diffusers>=0.30
+transformers>=4.44
+accelerate>=0.33
+safetensors>=0.4
+protobuf>=4.25
+sentencepiece>=0.2

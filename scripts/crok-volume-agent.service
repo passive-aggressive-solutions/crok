@@ -1,0 +1,24 @@
+[Unit]
+Description=CROK volume agent (owner-approved ZFS jobs; repl ssh key in /etc/crok-volume-agent, not /root/.ssh)
+After=network-online.target zfs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/crok-volume-agent.py
+# Do not set PrivateTmp, ProtectHome, ProtectSystem, PrivateDevices, PrivateMounts,
+# ProtectKernelTunables, ProtectControlGroups, ReadOnlyPaths, or InaccessiblePaths.
+# Each of those puts this oneshot in its own mount namespace. zfs create then mounts
+# only inside the unit, and the mount is gone when the process exits.
+# Leave ProtectClock unset. It was not the mount bug. On systemd 252 it adds a
+# clock device rule only when DevicePolicy or DeviceAllow is already set.
+# Do not set DeviceAllow or DevicePolicy. Once any device rule exists, only that
+# list is allowed, and /dev/zfs is not on it. The options below do not open a
+# mount namespace or a device allow-list. ProtectHostname is a UTS namespace only.
+NoNewPrivileges=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+ProtectHostname=yes
+UMask=0077

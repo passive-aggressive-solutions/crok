@@ -1,0 +1,239 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3-coder-30b-q4",
+  "default_agent": "build",
+  "enabled_providers": ["ollama"],
+  "instructions": ["AGENTS.md", "docs/ui-save-standard.md", "docs/ui-reuse.md"],
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "{env:OLLAMA_BASE_URL}",
+        "apiKey": "{env:OLLAMA_GATEWAY_TOKEN}",
+        "chunkTimeout": 3600000,
+        "headerTimeout": 3600000,
+        "timeout": false,
+        "maxRetries": 8
+      },
+      "models": {
+        "qwen3-coder-30b-q4": {
+          "name": "Qwen3-Coder 30B Q4 (fast)",
+          "limit": { "context": 65536, "output": 16384 }
+        },
+        "qwen3-coder-30b-q5": {
+          "name": "Qwen3-Coder 30B Q5",
+          "limit": { "context": 65536, "output": 16384 }
+        },
+        "glm-4.5-air-q4": {
+          "name": "GLM 4.5 Air Q4 (heavy)",
+          "limit": { "context": 65536, "output": 16384 }
+        },
+        "gpt-oss-120b-mxfp4": {
+          "name": "GPT-OSS 120B (heavy)",
+          "limit": { "context": 65536, "output": 16384 }
+        },
+        "qwen3-coder-480b-udq2": {
+          "name": "Qwen3-Coder 480B (big)",
+          "limit": { "context": 65536, "output": 16384 }
+        },
+        "qwen4-code": {
+          "name": "Qwen4 code (opt-in)",
+          "limit": { "context": 98304, "output": 16384 }
+        },
+        "strata-qwen38-flash-125b": {
+          "name": "Strata Qwen3.8 Flash 125B (opt-in)",
+          "limit": { "context": 131072, "output": 16384 }
+        },
+        "strata-qwen4-35b": {
+          "name": "Strata Qwen4 35B (opt-in)",
+          "limit": { "context": 65536, "output": 16384 }
+        }
+      }
+    }
+  },
+  "permission": {
+    "edit": {
+      "*": "ask",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      ".env": "deny",
+      ".env.*": "deny",
+      "**/.env": "deny",
+      "**/.env.*": "deny",
+      ".github/workflows/*": "deny",
+      ".github/workflows/**": "deny",
+      ".github/actions/*": "deny",
+      ".github/actions/**": "deny",
+      ".forgejo/workflows/*": "deny",
+      ".forgejo/workflows/**": "deny"
+    },
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      ".env": "deny",
+      ".env.*": "deny",
+      "**/.env": "deny",
+      "**/.env.*": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "git status *": "allow",
+      "git diff *": "allow",
+      "git log *": "allow",
+      "git show *": "allow",
+      "git rev-parse *": "allow",
+      "git ls-files *": "allow",
+      "git blame *": "allow",
+      "git remote -v *": "allow",
+      "npm run typecheck *": "allow",
+      "npm run test *": "allow",
+      "npm run test:app *": "allow",
+      "npm run build *": "allow",
+      "npm test *": "allow",
+      "node --experimental-strip-types --import ./scripts/register-pglite-close.mjs --test scripts/schema-drift.test.mjs *": "allow",
+      "git push --force*": "deny",
+      "git push --force-with-lease*": "deny",
+      "git push -f*": "deny",
+      "git push -uf*": "deny",
+      "git push -fu*": "deny",
+      "git push * --force*": "deny",
+      "git push * --force-with-lease*": "deny",
+      "git push * -f*": "deny",
+      "git push * -uf*": "deny",
+      "git push * -fu*": "deny",
+      "git merge *": "deny",
+      "rm -rf*": "deny",
+      "rm -fr*": "deny",
+      "rm -r -f *": "deny",
+      "rm --recursive --force*": "deny",
+      "*seed-sample*": "deny",
+      "*DATABASE_URL*": "deny",
+      "*TOKEN*": "deny",
+      "*SECRET*": "deny",
+      "printenv*": "deny",
+      "*printenv*": "deny",
+      "env *": "deny",
+      "* env *": "deny",
+      "*/env *": "deny",
+      "*/printenv*": "deny",
+      "*.env*": "deny"
+    },
+    "webfetch": "deny",
+    "websearch": "deny",
+    "external_directory": "deny"
+  },
+  "agent": {
+    "title": {
+      "disable": true
+    },
+    "summary": {
+      "disable": true
+    },
+    "crok-headless": {
+      "description": "Unattended CROK edits. Use with opencode run --agent crok-headless. Do not pass --auto. Allows edits inside this repo and an explicit command list. Everything else is denied.",
+      "mode": "primary",
+      "prompt": "You are the unattended CROK agent. Follow AGENTS.md. If the skill tool lists a skill, load it before you edit. Do not commit unless npm run typecheck and the relevant tests from that file ran in this session and exited 0. If node or npm cannot start, stop and report the missing tool. Do not commit. Commit with git commit -m \"message\" as its own command. Do not push, merge, or put a token or secret in a command.",
+      "permission": {
+        "*": "deny",
+        "read": {
+          "*": "allow",
+          "*.env": "deny",
+          "*.env.*": "deny",
+          ".env": "deny",
+          ".env.*": "deny",
+          "**/.env": "deny",
+          "**/.env.*": "deny"
+        },
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "todowrite": "allow",
+        "edit": {
+          "*": "allow",
+          ".github/**": "deny",
+          ".github/workflows/**": "deny",
+          ".github/actions/**": "deny",
+          ".forgejo/**": "deny",
+          ".forgejo/workflows/**": "deny",
+          "migrations/**": "deny",
+          "*.env": "deny",
+          "*.env.*": "deny",
+          ".env": "deny",
+          ".env.*": "deny",
+          "**/.env": "deny",
+          "**/.env.*": "deny",
+          "opencode.json": "deny",
+          "AGENTS.md": "deny"
+        },
+        "bash": {
+          "*": "deny",
+          "git status *": "allow",
+          "git diff *": "allow",
+          "git log *": "allow",
+          "git show *": "allow",
+          "git rev-parse *": "allow",
+          "git ls-files *": "allow",
+          "git blame *": "allow",
+          "git remote -v *": "allow",
+          "git checkout -b *": "allow",
+          "git add *": "allow",
+          "git commit *": "allow",
+          "npm ci *": "allow",
+          "npm run typecheck *": "allow",
+          "npm run test *": "allow",
+          "npm run test:app *": "allow",
+          "npm test *": "allow",
+          "npm run build *": "allow",
+          "node --experimental-strip-types --import ./scripts/register-pglite-close.mjs --test *.test.ts*": "allow",
+          "node --experimental-strip-types --import ./scripts/register-pglite-close.mjs --test *.test.mjs*": "allow",
+          "node --import ./scripts/register-pglite-close.mjs --experimental-strip-types --test *.test.ts*": "allow",
+          "node --import ./scripts/register-pglite-close.mjs --experimental-strip-types --test *.test.mjs*": "allow",
+          "node scripts/ai-map.mjs *": "allow",
+          "node --experimental-strip-types --import ./scripts/register-pglite-close.mjs --test scripts/ai-map-drift.test.mjs *": "allow",
+          "git commit": "deny",
+          "git add -A *": "deny",
+          "git add --all *": "deny",
+          "git add -u *": "deny",
+          "git add . *": "deny",
+          "git add *.github*": "deny",
+          "git add *.forgejo*": "deny",
+          "git add *migrations/*": "deny",
+          "git add *opencode.json*": "deny",
+          "git add *AGENTS.md*": "deny",
+          "git add *.env*": "deny",
+          "git push *": "deny",
+          "git merge *": "deny",
+          "rm -rf*": "deny",
+          "rm -fr*": "deny",
+          "rm -r -f *": "deny",
+          "rm --recursive --force*": "deny",
+          "*seed-sample*": "deny",
+          "printenv*": "deny",
+          "*printenv*": "deny",
+          "env *": "deny",
+          "*/env *": "deny",
+          "*--amend*": "deny",
+          "*--no-verify*": "deny",
+          "*TOKEN*": "deny",
+          "*token*": "deny",
+          "*SECRET*": "deny",
+          "*secret*": "deny",
+          "*DATABASE_URL*": "deny",
+          "*.env*": "deny"
+        },
+        "webfetch": "deny",
+        "websearch": "deny",
+        "external_directory": "deny",
+        "question": "deny",
+        "task": "deny",
+        "skill": {
+          "*": "deny"
+        },
+        "lsp": "deny",
+        "doom_loop": "deny"
+      }
+    }
+  }
+}

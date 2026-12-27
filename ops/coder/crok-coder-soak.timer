@@ -1,0 +1,10 @@
+[Unit]
+Description=Start the next CROK coder soak run a few minutes after the last one ends
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=5min
+Unit=crok-coder-soak.service
+
+[Install]
+WantedBy=timers.target

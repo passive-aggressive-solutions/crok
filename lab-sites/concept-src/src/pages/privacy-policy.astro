@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { company } from '../data/site';
+---
+<Base title="Privacy policy">
+  <PageHero eyebrow="Privacy" title="Privacy policy" lede="Concept-site placeholder. The real policy would be written and reviewed by Northline." />
+  <section><div class="wrap" style="max-width:48rem">
+    <p>This concept site collects nothing: there are no analytics, no cookies, no third-party scripts and no outside fonts, and its forms send nothing and store nothing.</p>
+    <p>Questions: {company.name}, {company.offices[0].address}, or <a href={'mailto:' + company.email}>{company.email}</a>.</p>
+  </div></section>
+</Base>

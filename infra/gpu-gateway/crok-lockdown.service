@@ -1,0 +1,13 @@
+[Unit]
+Description=CROK the GPU container port lockdown (nftables table crok_lockdown)
+After=network-pre.target docker.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/crok-lockdown.nft
+ExecStop=/usr/sbin/nft delete table inet crok_lockdown
+
+[Install]
+WantedBy=multi-user.target

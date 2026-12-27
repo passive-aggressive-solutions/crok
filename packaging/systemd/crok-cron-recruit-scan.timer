@@ -1,0 +1,10 @@
+[Unit]
+Description=CROK scheduled job recruit-scan (hourly resume scan; Recruit module)
+
+[Timer]
+OnCalendar=*-*-* *:15:00
+Persistent=true
+Unit=crok-cron@recruit-scan.service
+
+[Install]
+WantedBy=timers.target
