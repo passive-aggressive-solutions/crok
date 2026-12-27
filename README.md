@@ -1,16 +1,28 @@
 # CROK
 
-CROK is a self-hosted, open-source ERP and business operations platform. It covers CRM, estimating, projects, manufacturing, inventory, financials, time, the document vault, mail, and local AI, and it runs on your own server. There is no subscription lock-in.
+**Status: `v1.0-beta`** — **Production-ready:** Estimating, Sandbox, Diagnostics. Other modules are in **Beta** (implemented and usable, not yet battle-tested end-to-end in full production).
+
+CROK is a self-hosted, open-source ERP and business operations platform. It covers estimating, CRM, projects, manufacturing, inventory, financials, time, the document vault, mail, and local AI, and it runs on your own server. There is no subscription lock-in.
 
 Source: [github.com/passive-aggressive-solutions/crok](https://github.com/passive-aggressive-solutions/crok)
 
-## What it includes
+## Module status
 
-- CRM, estimates, jobs, and proposals
-- Projects, manufacturing, inventory, and purchasing
-- Financials, time, and approvals
-- Document vault, office files, and mail
-- Optional local AI on hardware you control
+### Production-ready
+
+- **Estimating** — Full estimate builder, sections, prints, and proposals, used end-to-end in real production work.
+- **Sandbox** — Isolated staging and file-drop workspace, proven in daily production use.
+- **Diagnostics** — System health, status, and operational checks, proven in production.
+
+### Beta
+
+- **CRM** — Account, contact, and lead tracking; functional, still being validated through full sales cycles.
+- **Projects & Field Jobs** — Project tracking, scheduling, and job management; built out, not yet run end-to-end across full project lifecycles.
+- **Manufacturing** — Work orders, QC checks, NCRs, and shipping; recently built and under active testing.
+- **Inventory & Purchasing** — Stock tracking, receiving, and purchase requests; implemented, awaiting full real-world workflow validation.
+- **Financials, Time & Approvals** — Time tracking, expenses, and approval flows; working in staging, not yet exercised end-to-end in production.
+- **Document Vault, Office Files & Mail** — Local file storage, document editing, and integrated mail; functional, still undergoing live operational testing.
+- **Optional Local AI** — Self-hosted AI integration on hardware you control; experimental and evolving.
 
 ## Security and architecture
 
